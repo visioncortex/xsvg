@@ -8,6 +8,7 @@ readme = "README.md"
 description = "Boolean operations on SVG paths with the curves kept — the algebra behind xsvg's convert-to-path of an <x:boolean>."
 
 [dependencies]
+flo_curves = "0.8"
 kurbo = "0.13.1"
 # Pinned exactly: the passes around the sweep (normalised frame, near-coincidence
 # pre-check, snap, prune) were tuned by fuzzing this release (FUZZ.md), and a
