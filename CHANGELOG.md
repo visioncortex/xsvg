@@ -6,6 +6,10 @@ the npm packages and every published crate — and releases together via `script
 
 ## [Unreleased]
 
+### Fixed
+
+- **A mesh-filled shape keeps its blend mode and opacity from `style`.** `mix-blend-mode`, `opacity` and other non-paint declarations in a mesh-filled shape's `style` now apply to the whole shape instead of being dropped or applied to its stroke alone. ([477a5e7](https://github.com/visioncortex/xsvg/commit/477a5e7))
+
 ## [0.3.0] — 2026-11-19
 
 Meshes as any paint, live corners, outlined text that matches live text, richer text blocks, and editor queries with convert-to-path; the breaking API changes are listed under Changed.
