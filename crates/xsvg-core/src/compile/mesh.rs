@@ -555,10 +555,51 @@ const GROUP_ATTRS: &[&str] = &[
     "opacity",
     "clip-path",
     "mask",
+    "mix-blend-mode",
+    "isolation",
     "display",
     "visibility",
     "pointer-events",
 ];
+
+/// An element's `style` split in two: the declarations that are paint (named
+/// in [`PAINT_ATTRS`]) for the path that carries the rest of the paint, and
+/// everything else — opacity, blending, clipping — for the group, which is the
+/// element now. Declarations split on `;` outside quotes and parentheses, so a
+/// `url(data:…;base64,…)` stays whole.
+pub(super) fn split_style(style: &str) -> (String, String) {
+    let (mut paint, mut group) = (Vec::new(), Vec::new());
+    let (mut depth, mut quote, mut start) = (0usize, None, 0);
+    let mut decls = Vec::new();
+    for (i, c) in style.char_indices() {
+        match (quote, c) {
+            (Some(q), c) if c == q => quote = None,
+            (Some(_), _) => {}
+            (None, '"' | '\'') => quote = Some(c),
+            (None, '(') => depth += 1,
+            (None, ')') => depth = depth.saturating_sub(1),
+            (None, ';') if depth == 0 => {
+                decls.push(&style[start..i]);
+                start = i + 1;
+            }
+            _ => {}
+        }
+    }
+    decls.push(&style[start..]);
+    for decl in decls {
+        let decl = decl.trim();
+        let Some((prop, _)) = decl.split_once(':') else {
+            continue;
+        };
+        let prop = prop.trim().to_ascii_lowercase();
+        if prop != "style" && PAINT_ATTRS.contains(&prop.as_str()) {
+            paint.push(decl);
+        } else {
+            group.push(decl);
+        }
+    }
+    (paint.join(";"), group.join(";"))
+}
 
 /// Lower an element painted with a mesh — its `fill`, its `stroke`, or both
 /// (§8.2). The element becomes a group carrying its identity, transform and
@@ -638,6 +679,7 @@ pub(super) fn emit_mesh_paint(node: roxmltree::Node, out: &mut String, ctx: &Ctx
 
     let pos = gen_id_seed(node, ctx);
     let filter = effect_attr(node, out, ctx, || bbox);
+    let (paint_style, group_style) = split_style(node.attribute("style").unwrap_or(""));
     out.push_str("<g");
     if bearer == Bearer::Shape {
         let mut skip = [SHAPE_GEOMETRY, PAINT_ATTRS].concat();
@@ -649,6 +691,9 @@ pub(super) fn emit_mesh_paint(node: roxmltree::Node, out: &mut String, ctx: &Ctx
                 push_attr(out, a.name(), &ctx.resolve_var(a.value()));
             }
         }
+    }
+    if !group_style.is_empty() {
+        push_attr(out, "style", &ctx.resolve_var(&group_style));
     }
     out.push_str(&ctx.carry_x(node));
     out.push_str(&filter);
@@ -671,7 +716,11 @@ pub(super) fn emit_mesh_paint(node: roxmltree::Node, out: &mut String, ctx: &Ctx
                 || (name == "stroke" && stroke_mesh.is_some());
             // an outline's `fill-rule` was its operands' winding, now resolved
             let spent = name == "fill-rule" && bearer != Bearer::Shape;
-            if a.namespace().is_none() && PAINT_ATTRS.contains(&name) && !lowered && !spent {
+            if name == "style" {
+                if a.namespace().is_none() && !paint_style.is_empty() {
+                    push_attr(out, name, &ctx.resolve_var(&paint_style));
+                }
+            } else if a.namespace().is_none() && PAINT_ATTRS.contains(&name) && !lowered && !spent {
                 push_attr(out, name, &ctx.resolve_var(a.value()));
             }
         }

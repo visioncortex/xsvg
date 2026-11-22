@@ -1838,8 +1838,9 @@ a reference there is left as written.
 
 **Lowering (normative).** The element becomes a `<g>` that carries its identity and everything
 that is not paint — `id`, `class`, `transform`, `opacity`, `clip-path`, `mask`, `filter`,
-`display`, `visibility` (and, for a basic shape, any attribute that is not its geometry). Inside,
-in paint order:
+`mix-blend-mode`, `isolation`, `display`, `visibility` (and, for a basic shape, any attribute that
+is not its geometry). A `style` attribute is split the same way: its paint declarations stay with
+the paint, the rest go on the `<g>`. Inside, in paint order:
 
 - a **fill** that is a mesh → the mesh's own paint (the regions, textures and clips it emits
   where it is drawn) inside a `<clipPath>` of the element's geometry, with `clip-rule` from the

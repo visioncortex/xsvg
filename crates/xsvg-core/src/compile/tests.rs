@@ -12642,6 +12642,42 @@ fn an_unstroked_mesh_filled_shape_keeps_its_identity() {
 }
 
 #[test]
+fn a_mesh_filled_shape_keeps_its_blending_and_opacity_in_style() {
+    // `style` used to go whole to the path that carries the leftover paint:
+    // dropped with no stroke, and applied to the stroke alone with one
+    let out = compile_test(&format!(
+        r##"{XW}<defs>{WASH}</defs><circle cx="20" cy="20" r="9" fill="url(#w)" style="mix-blend-mode:multiply; opacity:.5"/><rect width="9" height="9" fill="url(#w)" stroke="#000" style="stroke-width:2;isolation:isolate;mask:url(data:image/svg+xml;base64,AA==)"/><rect width="9" height="9" fill="url(#w)" mix-blend-mode="screen" isolation="isolate"/></svg>"##
+    ));
+    assert!(
+        out.contains(r#"<g style="mix-blend-mode:multiply;opacity:.5"><clipPath id="x-mgc-"#),
+        "{out}"
+    );
+    assert!(
+        out.contains(
+            r#"<g style="isolation:isolate;mask:url(data:image/svg+xml;base64,AA==)"><clipPath"#
+        ),
+        "{out}"
+    );
+    assert!(
+        out.contains(r##"<path stroke="#000" style="stroke-width:2" fill="none""##),
+        "{out}"
+    );
+    assert!(
+        out.contains(r#"<g mix-blend-mode="screen" isolation="isolate"><clipPath"#),
+        "{out}"
+    );
+}
+
+#[test]
+fn split_style_keeps_paint_apart_from_the_rest() {
+    let (paint, group) = super::mesh::split_style(
+        r#" fill-opacity:.4 ; Opacity: .5;font-family:"a;b";stroke:red;filter:url(#f);bad "#,
+    );
+    assert_eq!(paint, "fill-opacity:.4;stroke:red");
+    assert_eq!(group, r#"Opacity: .5;font-family:"a;b";filter:url(#f)"#);
+}
+
+#[test]
 fn paint_order_stacks_the_pieces() {
     let order = |attrs: &str| {
         let out = compile_test(&format!(
