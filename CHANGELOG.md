@@ -13,6 +13,7 @@ the npm packages and every published crate — and releases together via `script
 ### Fixed
 
 - **A mesh-filled shape keeps its blend mode and opacity from `style`.** `mix-blend-mode`, `opacity` and other non-paint declarations in a mesh-filled shape's `style` now apply to the whole shape instead of being dropped or applied to its stroke alone. ([477a5e7](https://github.com/visioncortex/xsvg/commit/477a5e7))
+- **A mirror-symmetric mesh no longer compiles to one flat colour.** A mesh whose colours rise and fall evenly, such as blue, white, blue across two equal patches, was fitted as a single solid fill and now keeps its gradient. ([c7f1fea](https://github.com/visioncortex/xsvg/commit/c7f1fea))
 
 ## [0.3.0] — 2026-11-19
 
