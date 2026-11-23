@@ -3095,8 +3095,70 @@ fn meshgradient_object_bounding_box_units_scale_to_the_shape() {
     assert!(attr("width") > 150.0, "oBB mesh must span the shape: {out}");
 }
 
+/// The red of a compiled mesh's first texture at user-space `x`, along its
+/// middle row: what a renderer's smooth scaling shows there.
+fn texture_red_at(out: &str, x: f64) -> f64 {
+    let k = out.find("<image").unwrap();
+    let attr = |name: &str| -> f64 {
+        let j = out[k..].find(&format!(" {name}=\"")).unwrap() + k + name.len() + 3;
+        out[j..j + out[j..].find('"').unwrap()].parse().unwrap()
+    };
+    let (w, h, c, px) = decode_png(&first_png(out));
+    // texel `i`'s centre sits at `x0 + (i + 0.5) · width / w`
+    let at = ((x - attr("x")) / attr("width") * w as f64 - 0.5).clamp(0.0, (w - 1) as f64);
+    let (i, f) = (
+        (at.floor() as usize).min(w - 2),
+        at - at.floor().min((w - 2) as f64),
+    );
+    let red = |i: usize| px[(h / 2 * w + i) * c] as f64;
+    red(i) * (1.0 - f) + red(i + 1) * f
+}
+
 #[test]
-fn bicubic_meshgradients_differ_from_bilinear() {
+fn a_bicubic_meshgradient_runs_its_colour_smoothly_through_the_nodes() {
+    // two patches side by side: blue down the outer sides, white down the
+    // side they share (docs/importer-samples/mesh-smooth-probe.xsvg)
+    let mk = |attrs: &str| {
+        format!(
+            r##"{XW}<meshgradient id="m" gradientUnits="userSpaceOnUse" x="0" y="0"{attrs}><meshrow><meshpatch><stop path="l 100 0" stop-color="#1657b5"/><stop path="l 0 100" stop-color="#ffffff"/><stop path="l -100 0" stop-color="#ffffff"/><stop path="l 0 -100" stop-color="#1657b5"/></meshpatch><meshpatch><stop path="l 150 0" stop-color="#1657b5"/><stop path="l 0 100" stop-color="#1657b5"/><stop path="l -150 0" stop-color="#ffffff"/></meshpatch></meshrow></meshgradient><rect x="0" y="0" width="250" height="100" fill="url(#m)"/></svg>"##
+        )
+    };
+    let near = |out: &str, x: f64, want: f64| {
+        let got = texture_red_at(out, x);
+        assert!(
+            (got - want).abs() <= 4.0,
+            "red at x={x}: {got}, want {want}"
+        );
+    };
+    // bilinear: a straight ramp from 22 to 255 and back
+    let bilinear = compile_test(&mk(""));
+    near(&bilinear, 50.0, 138.5);
+    // bicubic: the white share is 1 − s², s the distance from the white side
+    // in patch widths — flat at the white nodes, steepest at the blue ones
+    let bicubic = compile_test(&mk(r##" type="bicubic""##));
+    for (x, s) in [(25.0, 0.75), (50.0, 0.5), (75.0, 0.25), (100.0, 0.0)] {
+        near(&bicubic, x, 22.0 + 233.0 * (1.0 - s * s));
+    }
+    // the same on the wider patch to the right
+    for (x, s) in [(137.5, 0.25), (175.0, 0.5), (212.5, 0.75)] {
+        near(&bicubic, x, 22.0 + 233.0 * (1.0 - s * s));
+    }
+    // the slopes are of the colours as they blend: in linear light the same
+    // parabola holds for the light, so the encoded value is another
+    let linear = compile_test(&mk(r##" type="bicubic" color-interpolation="linearRGB""##));
+    let (lo, hi) = (0.0080232, 1.0); // #16 and #ff in linear light
+    let light = lo + (hi - lo) * 0.75f64;
+    let encoded = 255.0 * (1.055 * light.powf(1.0 / 2.4) - 0.055);
+    near(&linear, 50.0, encoded);
+    assert!(
+        encoded > 215.0,
+        "and that is not the sRGB answer: {encoded}"
+    );
+}
+
+#[test]
+fn a_lone_bicubic_patch_is_the_bilinear_one() {
+    // a mesh line with only its two end nodes is a straight ramp
     let mk = |ty: &str| {
         format!(
             r##"{XW}<meshgradient id="m" x="0" y="0"{ty}><meshrow><meshpatch><stop path="l 100,0" stop-color="#000"/><stop path="l 0,50" stop-color="#000"/><stop path="l -100,0" stop-color="#fff"/><stop path="l 0,-50" stop-color="#fff"/></meshpatch></meshrow></meshgradient><rect x="0" y="0" width="100" height="50" fill="url(#m)"/></svg>"##
@@ -3109,7 +3171,7 @@ fn bicubic_meshgradients_differ_from_bilinear() {
         let k = o.find("base64,").unwrap();
         o[k..k + o[k..].find('"').unwrap()].to_string()
     };
-    assert_ne!(uri(&bilinear), uri(&bicubic), "easing must change the fit");
+    assert_eq!(uri(&bilinear), uri(&bicubic));
 }
 
 #[test]

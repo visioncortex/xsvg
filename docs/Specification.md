@@ -1922,9 +1922,17 @@ attribute or inside `style` (hex, alpha forms included) with **`stop-opacity`** 
 (feathering), the standard edge/corner **inheritance** (a patch after the
 first inherits its left edge reversed from its neighbour, later rows inherit top edges from
 above), `gradientTransform`, **`gradientUnits="objectBoundingBox"`** (patch coordinates in the
-shape's unit bbox), and **`type="bicubic"`** — approximated by smoothstep-easing `(u, v)` inside
-each patch, which zeroes the tangential derivative at every patch boundary so adjacent patches
-meet C¹ and the bilinear Mach bands at seams disappear. Adjacent patches join smoothly by
+shape's unit bbox), and **`type="bicubic"`** — the colour is a bicubic Hermite surface through
+the corner colours instead of their bilinear blend, in the mesh's blend space. Along each mesh
+line it is the cubic Hermite curve through the nodes, one parameter unit per patch, with these
+slopes: an inner node takes half the difference of its two neighbours, held to three times the
+smaller step either side and to zero at a peak or a trough, so the colour never leaves the range
+of the two nodes it runs between; an end node takes the slope that leaves its span a parabola,
+held the same way; a line with only its two end nodes is a straight ramp, so a lone patch is
+bilinear. A node's twist is the same rule run over the slopes (the mean of the across-slopes
+taken down and the down-slopes taken across). Neighbouring patches share their nodes' slopes, so
+the colour is C¹ across every seam: a bright node spreads as `1 − s²` rather than `1 − s`, and
+there is no crease where patches meet. Adjacent patches join smoothly by
 construction (shared edges tessellate to shared vertices with matching colors). The reference is
 **compile-time baked**, so the incremental `dependents` scan treats `fill="url(#mesh)"` and
 `stroke="url(#mesh)"` like an `in=` edge. The `<meshgradient>` element itself is a **definition the compiler consumes**: like
@@ -1990,7 +1998,7 @@ Enforced by the §5 deny list (script/animation elements drop with markers; `on*
 | `<x:mesh units="objectBoundingBox">` — a paint in fractions of the painted element's box (§8.2) | implemented |
 | `<x:mesh>` — per-corner alpha / feathering (`#rrggbbaa`, `stop-opacity`, RGBA texel PNGs) | implemented |
 | `<x:mesh>` — smooth-interior T-junctions (color-consistent hanging nodes join regions) | implemented |
-| SVG 2 `<meshgradient>` — `objectBoundingBox` units + `type="bicubic"` (eased approximation) | implemented |
+| SVG 2 `<meshgradient>` — `objectBoundingBox` units + `type="bicubic"` (Hermite, slopes from the neighbouring nodes) | implemented |
 | `<x:boolean>` — stroke expansion incl. dashes; evenodd operands pre-resolve fill ∪ stroke | implemented |
 | Mesh grid fits — banded conjugate-gradient solver (fidelity-identical, no dense-solve cliff — [Bench.md](Bench.md)) | implemented |
 | Static-subset enforcement — script/animation elements dropped, `on*` attributes stripped (Plan R6) | implemented |

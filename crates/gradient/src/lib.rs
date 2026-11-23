@@ -39,7 +39,9 @@ pub mod png;
 
 pub use color::{linear_to_srgb8, srgb8_to_linear, LinRgb, RgbColor};
 pub use contour::{region_contours, Loop};
-pub use coons::{cubic, line_edge, reverse_edge, CoonsPatch};
+pub use coons::{
+    cubic, line_edge, line_slopes, reverse_edge, smooth_colors, CoonsPatch, NodeSlopes,
+};
 pub use emit::texel_placement;
 pub use field::{fit_field, fit_grid, fit_grid_lin, ColorField, Dof, GridField, Rect};
 pub use mesh::{Face, Mesh, Raster};

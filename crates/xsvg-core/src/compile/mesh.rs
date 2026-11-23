@@ -1084,17 +1084,17 @@ fn paint_mesh(
 /// (reversed) from the neighbour, rows after the first inherit top edges from
 /// the row above, and inherited corners keep their colors. Colors attach to
 /// each stop edge's START corner on the very first patch, and to the END
-/// corner elsewhere (inherited corners win). `gradientTransform` is honored;
-/// `gradientUnits="objectBoundingBox"` and `type="bicubic"` degrade (bicubic
-/// renders as bilinear). Returns `None` if anything fails to parse.
+/// corner elsewhere (inherited corners win). `gradientTransform` is honored.
+/// `type="bicubic"` runs the color smoothly through the nodes, with slopes
+/// taken from each node's neighbours (`gradient::smooth_colors`), in the
+/// mesh's blend space. Returns `None` if anything fails to parse.
 pub(super) fn parse_meshgradient(
     mg: roxmltree::Node,
     tess: usize,
     unit_map: crate::kurbo::Affine,
     ctx: &Ctx,
 ) -> Option<crate::gradient::Mesh> {
-    use crate::gradient::{reverse_edge, CoonsPatch, LinRgb, Mesh};
-    let eased = mg.attribute("type") == Some("bicubic");
+    use crate::gradient::{reverse_edge, smooth_colors, CoonsPatch, LinRgb, Mesh};
     let origin = (attr_num(mg, "x", 0.0) as f32, attr_num(mg, "y", 0.0) as f32);
     let affine = unit_map
         * mg.attribute("gradientTransform")
@@ -1174,7 +1174,7 @@ pub(super) fn parse_meshgradient(
                 edges: [edges[0]?, edges[1]?, edges[2]?, edges[3]?],
                 colors: [colors[0]?.0, colors[1]?.0, colors[2]?.0, colors[3]?.0],
                 alpha: [colors[0]?.1, colors[1]?.1, colors[2]?.1, colors[3]?.1],
-                eased,
+                smooth: None,
             });
         }
         if row.is_empty() {
@@ -1188,6 +1188,15 @@ pub(super) fn parse_meshgradient(
 
     // in sRGB the patch blends the encoded values, at tessellation too
     let srgb = blends_in_srgb(mg);
+    if srgb {
+        for p in rows.iter_mut().flatten() {
+            p.colors = p.colors.map(LinRgb::to_srgb_unit);
+        }
+    }
+    // the slopes are of the colors as they blend, so they come after
+    if mg.attribute("type") == Some("bicubic") {
+        smooth_colors(&mut rows);
+    }
     let mut mesh = Mesh {
         srgb,
         ..Mesh::default()
@@ -1196,9 +1205,6 @@ pub(super) fn parse_meshgradient(
     for row in &rows {
         for patch in row {
             let mut p = *patch;
-            if srgb {
-                p.colors = p.colors.map(LinRgb::to_srgb_unit);
-            }
             if affine != crate::kurbo::Affine::IDENTITY {
                 for e in &mut p.edges {
                     for pt in e.iter_mut() {
