@@ -16,7 +16,7 @@ use std::sync::{Arc, Mutex};
 
 /// Bumped whenever [`fit`] would answer differently for the same mesh, so a
 /// key minted by one fitter never names another's result.
-const FIT_VERSION: u64 = 3;
+const FIT_VERSION: u64 = 4;
 
 /// The most elongated a mesh is fitted at. The raster gives the short axis a
 /// minimum of rows, so the long axis of a sliver would otherwise cost pixels
@@ -310,8 +310,11 @@ pub(super) fn fit(mesh: &Mesh, class: FitClass) -> Option<FittedMesh> {
         let mut clip_d = String::new();
         super::mesh::append_outline(user, &outlines[r], &mut clip_d);
 
+        // One colour only when the flat fit also FITS: a field that rises and
+        // falls evenly (blue, white, blue) has no slope either, and its
+        // residual is what tells it from a flat one.
         let single = fit_field(&region_px[r], w, &rgba, 2.0);
-        if single.dof == Dof::Solid {
+        if single.dof == Dof::Solid && single.rmse <= tol {
             let c = single.corners[0];
             regions.push(FittedRegion {
                 index: r,
@@ -744,6 +747,63 @@ mod tests {
         }
         assert!(fit(&flat, FitClass::Balanced).is_none());
         assert!(fit(&Mesh::default(), FitClass::Fast).is_none());
+    }
+
+    /// Two equal quads side by side, `edge` down the outer sides and `mid`
+    /// down the side they share.
+    fn mirrored(edge: LinRgb, mid: LinRgb) -> Mesh {
+        let mut m = Mesh::default();
+        for p in [
+            (0.0, 0.0),
+            (10.0, 0.0),
+            (20.0, 0.0),
+            (0.0, 10.0),
+            (10.0, 10.0),
+            (20.0, 10.0),
+        ] {
+            m.add_vertex(p.0, p.1);
+        }
+        m.add_quad_a([0, 1, 4, 3], [edge, mid, mid, edge], [1.0; 4]);
+        m.add_quad_a([1, 2, 5, 4], [mid, edge, edge, mid], [1.0; 4]);
+        m
+    }
+
+    #[test]
+    fn a_mirror_symmetric_mesh_is_not_one_colour() {
+        let (blue, white) = (
+            LinRgb {
+                r: 0.0,
+                g: 0.1,
+                b: 0.5,
+            },
+            LinRgb {
+                r: 1.0,
+                g: 1.0,
+                b: 1.0,
+            },
+        );
+        // its least-squares plane is level, yet it is anything but flat
+        for class in [FitClass::Fast, FitClass::Balanced, FitClass::Highest] {
+            for srgb in [false, true] {
+                let mut m = mirrored(blue, white);
+                if srgb {
+                    m.blend_in_srgb();
+                }
+                let f = fit(&m, class).unwrap();
+                assert_eq!(f.regions.len(), 1);
+                let RegionPaint::Texture { texels, size, .. } = &f.regions[0].paint else {
+                    panic!("{class:?} srgb={srgb}: fitted as one colour");
+                };
+                // white down the middle, blue at both ends
+                let row = &texels[..size.0 * 3];
+                let red = |x: usize| row[x * 3];
+                assert!(red(size.0 / 2) > 240, "{class:?}: {row:?}");
+                assert!(red(0) < 80 && red(size.0 - 1) < 80, "{class:?}: {row:?}");
+            }
+        }
+        // and a mesh that IS one colour still fits as one
+        let f = fit(&mirrored(blue, blue), FitClass::Highest).unwrap();
+        assert!(matches!(f.regions[0].paint, RegionPaint::Solid { .. }));
     }
 
     fn blob(bytes: usize) -> Arc<FittedMesh> {
