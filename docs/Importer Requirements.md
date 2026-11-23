@@ -18,7 +18,7 @@
 | 5 | Gradient midpoints | a new attribute on `<stop>` | Kept in appearance only, as an extra stop | Low |
 | 6 | Locked layers | `x:locked` beside `x:hidden` (§5.1) | Read, not written | Low |
 | 7 | Knockout groups | undecided | In 93 files; effect on the picture not measured | Unknown |
-| 8 | Mesh colour that runs smoothly through the nodes | `type="bicubic"` on `<meshgradient>` (§8.2) | Highlights in a sparse mesh come out narrow and creased | Medium |
+| 8 | Mesh colour that runs smoothly through the nodes | `type="bicubic"` on `<meshgradient>` (§8.2) | Highlights in a sparse mesh come out narrow and creased | Low: accepted as a known difference |
 
 One earlier request is already met at `477a5e7`: a mesh-filled shape now keeps `mix-blend-mode`
 and `opacity` from its `style`. The importer no longer wraps each mesh in a `<g>` to carry them:
@@ -239,6 +239,10 @@ flag. Nothing in the comparison points at it as a cause of a visible difference,
 measured on its own. Listed so it is not forgotten; no request yet.
 
 ## 8. Mesh colour that runs smoothly through the nodes
+
+**Standing.** Mesh shading is accepted as something an import will not reproduce exactly. This
+item is recorded so the difference is understood; it is not being pursued, and the importer's
+checks leave mesh shading out when they look for structural faults.
 
 **The source.** Illustrator does not blend a patch's four corner colours bilinearly. Along each
 mesh line the colour is a smooth curve through the nodes, so a bright node spreads further than a
