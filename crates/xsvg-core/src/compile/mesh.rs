@@ -32,8 +32,18 @@ pub(super) fn emit_mesh(node: roxmltree::Node, out: &mut String, ctx: &Ctx) {
             node,
             out,
             &[
-                "cols", "rows", "x", "y", "width", "height", "fill", "points", "units", "filter",
+                "cols",
+                "rows",
+                "x",
+                "y",
+                "width",
+                "height",
+                "fill",
+                "points",
+                "units",
+                "filter",
                 "opacity",
+                "color-interpolation",
             ],
             ctx,
         );
@@ -53,7 +63,16 @@ pub(super) fn emit_mesh(node: roxmltree::Node, out: &mut String, ctx: &Ctx) {
         "g",
         out,
         &[
-            "cols", "rows", "x", "y", "width", "height", "fill", "points", "units",
+            "cols",
+            "rows",
+            "x",
+            "y",
+            "width",
+            "height",
+            "fill",
+            "points",
+            "units",
+            "color-interpolation",
         ],
         ctx,
         || None,
@@ -184,7 +203,46 @@ pub(super) fn parse_mesh(
     if mesh.faces.is_empty() {
         return Err("<!-- xsvg: <x:mesh> no usable faces -->");
     }
+    if blends_in_srgb(node) {
+        mesh.blend_in_srgb();
+    }
     Ok(mesh)
+}
+
+/// Whether a mesh blends its corner colors in sRGB — SVG's
+/// `color-interpolation`, an inherited property, as an attribute or a `style`
+/// declaration on the mesh or an ancestor. `sRGB` (the initial value) and
+/// `auto` blend the encoded values, as SVG 2, PDF and design tools do;
+/// `linearRGB` blends in linear light.
+pub(super) fn blends_in_srgb(node: roxmltree::Node) -> bool {
+    use super::elements::ColorInterpolation;
+    use xsvg_schema::ParamEnum;
+    // a keyword is ASCII case-insensitive; an invalid value is ignored, as CSS
+    // ignores an invalid declaration, and the inherited one applies
+    let parse = |v: &str| {
+        let v = v.trim();
+        ColorInterpolation::VALUES
+            .iter()
+            .find(|k| k.eq_ignore_ascii_case(v))
+            .and_then(|k| ColorInterpolation::parse(k))
+    };
+    let declared = |n: roxmltree::Node| {
+        let from_style = n.attribute("style").and_then(|style| {
+            style.split(';').rev().find_map(|decl| {
+                let (k, v) = decl.split_once(':')?;
+                k.trim()
+                    .eq_ignore_ascii_case("color-interpolation")
+                    .then(|| parse(v))
+                    .flatten()
+            })
+        });
+        from_style.or_else(|| n.attribute("color-interpolation").and_then(parse))
+    };
+    let space = node
+        .ancestors()
+        .filter(|n| n.is_element())
+        .find_map(declared);
+    space != Some(ColorInterpolation::LinearRgb)
 }
 
 /// The shared mesh lowering (§8.2 stage 1 + 2): fit the mesh — or take the
@@ -1128,11 +1186,19 @@ pub(super) fn parse_meshgradient(
         return None;
     }
 
-    let mut mesh = Mesh::default();
+    // in sRGB the patch blends the encoded values, at tessellation too
+    let srgb = blends_in_srgb(mg);
+    let mut mesh = Mesh {
+        srgb,
+        ..Mesh::default()
+    };
     let mut dedup = std::collections::HashMap::new();
     for row in &rows {
         for patch in row {
             let mut p = *patch;
+            if srgb {
+                p.colors = p.colors.map(LinRgb::to_srgb_unit);
+            }
             if affine != crate::kurbo::Affine::IDENTITY {
                 for e in &mut p.edges {
                     for pt in e.iter_mut() {

@@ -16,7 +16,7 @@ use std::sync::{Arc, Mutex};
 
 /// Bumped whenever [`fit`] would answer differently for the same mesh, so a
 /// key minted by one fitter never names another's result.
-const FIT_VERSION: u64 = 2;
+const FIT_VERSION: u64 = 3;
 
 /// The most elongated a mesh is fitted at. The raster gives the short axis a
 /// minimum of rows, so the long axis of a sliver would otherwise cost pixels
@@ -86,6 +86,7 @@ impl MeshKey {
         // counts first, so no run of vertices can be read as faces
         f.word(mesh.verts.len() as u64);
         f.word(mesh.faces.len() as u64);
+        f.word(mesh.srgb as u64);
         let pair = |a: u32, b: u32| (a as u64) << 32 | b as u64;
         for &(x, y) in &mesh.verts {
             f.word(pair(x.to_bits(), y.to_bits()));

@@ -1761,8 +1761,11 @@ The Pillar 3 headline: **corner colors on a quad-dominant mesh**, the representa
 of corner colors in `fill` (`#rgb`/`#rrggbb`, or with **alpha** as `#rgba`/`#rrggbbaa` — per-corner
 transparency is **feathering**; one color replicates to all corners). Quad corners
 map to local `(u,v)` as `0→(0,0) 1→(1,0) 2→(1,1) 3→(0,1)`; color interpolates bilinearly
-(inverse-bilinear for non-rectangular quads), barycentrically for triangles, in **linear-light
-RGB**. An edge shared by two faces is **smooth** iff both agree on the color *and alpha* at each shared
+(inverse-bilinear for non-rectangular quads), barycentrically for triangles, in the space SVG's
+**`color-interpolation`** names: **sRGB** by default (and for `auto`) — the encoded values blend,
+as SVG gradients, PDF shadings and design tools blend — or **linear light** for `linearRGB`. It is
+inherited, read as an attribute or a `style` declaration, and applies to `<meshgradient>` alike,
+there at tessellation too. An edge shared by two faces is **smooth** iff both agree on the color *and alpha* at each shared
 endpoint — a mismatch is a **crack**, a hard discontinuity; a *region* is a maximal set of faces
 connected through smooth edges. Cracks need no extra markup: they fall out of the colors.
 
@@ -1775,7 +1778,7 @@ outside 1..64, non-positive extent) degrades with a marker.
 
 **Lowering (normative): render → refit.** (1) The mesh is rasterized in memory at a
 profile-graded resolution (fast/balanced/highest → 64/128/384 px across the long axis, and at
-least 24/32/48 px across the short one), in linear-light, with per-pixel region labels. (2) Each region is refit with a **seam-free
+least 24/32/48 px across the short one), in the mesh's blend space, with per-pixel region labels. (2) Each region is refit with a **seam-free
 shared-vertex grid field** — one global least squares per region, grown (up to 10/24/48 per axis
 by profile) until the sRGB residual passes the profile tolerance (4/1.5/0.5 RMSE), with the
 grid's aspect set by the **field's measured directional variation** (Σ|∂/∂x| vs Σ|∂/∂y|), so a

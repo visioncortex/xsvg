@@ -11641,6 +11641,71 @@ fn first_png(svg: &str) -> Vec<u8> {
     b64_prefix(svg, usize::MAX)
 }
 
+/// The middle texel of the middle row of a compiled mesh's first texture —
+/// for a black-to-white ramp, the colour half-way across.
+fn mid_texel(svg: &str) -> u8 {
+    let (w, h, c, px) = decode_png(&first_png(svg));
+    assert!(w % 2 == 1, "an odd width has a middle texel: {w}");
+    px[(h / 2 * w + w / 2) * c]
+}
+
+#[test]
+fn a_mesh_blends_in_srgb_unless_it_asks_for_linear_light() {
+    let ramp = |mesh_attr: &str, root_attr: &str| {
+        let x = format!(
+            r##"<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="{XSVG_NS}"{root_attr}><x:mesh x="0" y="0" width="200" height="100" cols="1" rows="1" fill="#000 #fff #000 #fff"{mesh_attr}/></svg>"##
+        );
+        let g = format!(
+            r##"<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="{XSVG_NS}"{root_attr}><defs><meshgradient id="m" gradientUnits="userSpaceOnUse" x="0" y="0"{mesh_attr}><meshrow><meshpatch><stop path="l 200 0" stop-color="#000"/><stop path="l 0 100" stop-color="#fff"/><stop path="l -200 0" stop-color="#fff"/><stop path="l 0 -100" stop-color="#000"/></meshpatch></meshrow></meshgradient></defs><rect width="200" height="100" fill="url(#m)"/></svg>"##
+        );
+        (mid_texel(&compile_test(&x)), mid_texel(&compile_test(&g)))
+    };
+    let near = |got: (u8, u8), want: u8| got.0.abs_diff(want) <= 3 && got.1.abs_diff(want) <= 3;
+    // SVG's initial value, as PDF and design tools blend
+    for (mesh, root) in [("", ""), (r#" color-interpolation="auto""#, "")] {
+        let got = ramp(mesh, root);
+        assert!(near(got, 128), "{mesh}{root}: {got:?}");
+    }
+    for (mesh, root) in [
+        (r#" color-interpolation="linearRGB""#, ""),
+        (r#" style="color-interpolation: linearRGB""#, ""),
+        ("", r#" color-interpolation="linearRGB""#),
+        (r#" color-interpolation="LINEARRGB""#, ""),
+        // an invalid value is ignored, and the inherited one applies
+        (
+            r#" color-interpolation="bogus""#,
+            r#" color-interpolation="linearRGB""#,
+        ),
+    ] {
+        let got = ramp(mesh, root);
+        assert!(near(got, 188), "{mesh}{root}: {got:?}");
+    }
+    // the mesh's own value beats what it inherits
+    let got = ramp(
+        r#" color-interpolation="sRGB""#,
+        r#" color-interpolation="linearRGB""#,
+    );
+    assert!(near(got, 128), "{got:?}");
+}
+
+#[test]
+fn the_blend_space_is_part_of_a_meshes_key() {
+    let mut m = crate::gradient::Mesh::default();
+    let v = [
+        m.add_vertex(0.0, 0.0),
+        m.add_vertex(1.0, 0.0),
+        m.add_vertex(1.0, 1.0),
+    ];
+    let c = crate::gradient::LinRgb::new(0.0, 0.0, 0.0); // the same in both spaces
+    m.add_tri(v, [c; 3]);
+    let mut srgb = m.clone();
+    srgb.srgb = true;
+    let key = |m: &crate::gradient::Mesh| {
+        super::mesh_fit::MeshKey::of_quality(m, crate::QualityProfile::default())
+    };
+    assert_ne!(key(&m), key(&srgb));
+}
+
 fn display_options(density: f64) -> Options<'static> {
     Options {
         rasterize_at_display_resolution: Some(density),

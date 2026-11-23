@@ -57,7 +57,7 @@ unfiltered until compiled — degradation, never breakage.
 
 The pillar headline ([Specification.md §8.2](Specification.md)): corner colors on an indexed
 quad/tri mesh, cracks derived from color disagreement, triangles first-class. Lowered by
-**render → refit**: rasterize in linear-light, fit each crack region with a seam-free
+**render → refit**: rasterize in the mesh's blend space (sRGB unless `color-interpolation` says `linearRGB`), fit each crack region with a seam-free
 shared-vertex grid field (grow until the residual passes the profile tolerance), and serialize
 each region as a **texel-aligned tiny PNG** — placed so its texel centers land on the grid
 vertices, the renderer's own bilinear image filter reconstructs the field exactly (a single patch

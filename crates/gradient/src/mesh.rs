@@ -40,6 +40,12 @@ impl Face {
 pub struct Mesh {
     pub verts: Vec<(f32, f32)>,
     pub faces: Vec<Face>,
+    /// The space the corner colors blend in — SVG's `color-interpolation`.
+    /// `false` (the default): they are linear-light and blend as light does.
+    /// `true`: they are the sRGB-encoded values themselves, in [0,1], and blend
+    /// as SVG 2, PDF and every design tool blend a gradient. Set it with
+    /// [`Mesh::blend_in_srgb`] once the faces are in.
+    pub srgb: bool,
 }
 
 /// A rasterized mesh: per-pixel linear-light RGB plus the region label (or
@@ -59,16 +65,24 @@ pub struct Raster {
     pub face_regions: Vec<u32>,
     /// straight alpha per pixel, [0,1]
     pub alpha: Vec<f32>,
+    /// `lin` holds sRGB-encoded values, not linear light ([`Mesh::srgb`])
+    pub srgb: bool,
 }
 
 impl Raster {
     /// The linear-light image encoded to interleaved sRGB8 RGB (`w*h*3`).
     /// Uncovered pixels encode as black; consult `labels` for coverage.
     pub fn to_srgb8(&self) -> Vec<u8> {
-        self.lin
-            .iter()
-            .map(|&v| crate::color::linear_to_srgb8(v))
-            .collect()
+        self.lin.iter().map(|&v| self.encode(v)).collect()
+    }
+
+    /// One channel of `lin` as an sRGB8 code value.
+    fn encode(&self, v: f32) -> u8 {
+        if self.srgb {
+            crate::color::unit_to_u8(v)
+        } else {
+            crate::color::linear_to_srgb8(v)
+        }
     }
 
     /// Interleaved sRGB8 + straight alpha (`w*h*4`).
@@ -76,7 +90,7 @@ impl Raster {
         let mut out = Vec::with_capacity(self.w * self.h * 4);
         for i in 0..self.w * self.h {
             for c in 0..3 {
-                out.push(crate::color::linear_to_srgb8(self.lin[i * 3 + c]));
+                out.push(self.encode(self.lin[i * 3 + c]));
             }
             out.push((self.alpha[i] * 255.0 + 0.5).clamp(0.0, 255.0) as u8);
         }
@@ -93,6 +107,22 @@ impl Raster {
 }
 
 impl Mesh {
+    /// Blend this mesh's corner colors in sRGB (SVG `color-interpolation:
+    /// sRGB`): re-express every corner color, given in linear light, as its
+    /// sRGB-encoded value, so every blend after this — rasterizing, a hanging
+    /// node's interpolation — runs on encoded values. Idempotent.
+    pub fn blend_in_srgb(&mut self) {
+        if self.srgb {
+            return;
+        }
+        for face in &mut self.faces {
+            for c in &mut face.colors {
+                *c = c.to_srgb_unit();
+            }
+        }
+        self.srgb = true;
+    }
+
     pub fn add_vertex(&mut self, x: f32, y: f32) -> u32 {
         self.verts.push((x, y));
         (self.verts.len() - 1) as u32
@@ -228,7 +258,14 @@ impl Mesh {
         // the interpolation, so the junction is smooth.
         let within_8bit = |want: (LinRgb, f32), got: (LinRgb, f32)| {
             const HALF: f32 = 0.5 + 1e-3; // a rounding tie, with f32 slack
-            let q = crate::color::linear_to_srgb_quanta;
+            let srgb = self.srgb;
+            let q = |v: f32| {
+                if srgb {
+                    (v * 255.0).clamp(0.0, 255.0)
+                } else {
+                    crate::color::linear_to_srgb_quanta(v)
+                }
+            };
             (q(want.0.r) - q(got.0.r)).abs() <= HALF
                 && (q(want.0.g) - q(got.0.g)).abs() <= HALF
                 && (q(want.0.b) - q(got.0.b)).abs() <= HALF
@@ -476,6 +513,7 @@ impl Mesh {
             regions,
             face_regions: face_regions_out,
             alpha,
+            srgb: self.srgb,
         }
     }
 }
@@ -616,6 +654,30 @@ mod tests {
 
     fn lin(r: u8, g: u8, b: u8) -> LinRgb {
         RgbColor::new(r, g, b).to_linear()
+    }
+
+    #[test]
+    fn a_mesh_blends_in_srgb_or_in_linear_light() {
+        // black down the left, white down the right: half-way is 50% grey in
+        // sRGB, 73.5% (188) in linear light
+        let ramp = |srgb: bool| {
+            let mut m = Mesh::default();
+            let v = [
+                m.add_vertex(0.0, 0.0),
+                m.add_vertex(2.0, 0.0),
+                m.add_vertex(2.0, 2.0),
+                m.add_vertex(0.0, 2.0),
+            ];
+            let (k, w) = (lin(0, 0, 0), lin(255, 255, 255));
+            m.add_quad(v, [k, w, w, k]);
+            if srgb {
+                m.blend_in_srgb();
+                m.blend_in_srgb(); // idempotent
+            }
+            m.rasterize(1, 1, (0.5, 0.5), 1.0, 1e-3).to_srgb8() // samples (1, 1)
+        };
+        assert_eq!(ramp(true), vec![128; 3]);
+        assert_eq!(ramp(false), vec![188; 3]);
     }
 
     #[test]

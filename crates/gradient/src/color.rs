@@ -50,6 +50,18 @@ impl LinRgb {
         }
     }
 
+    /// The same color as sRGB-encoded values in [0,1] — what a blend in sRGB
+    /// (SVG `color-interpolation: sRGB`) interpolates. Rounded to the 8-bit
+    /// code value, so a color that came from 8-bit sRGB comes back exactly.
+    pub fn to_srgb_unit(self) -> LinRgb {
+        let unit = |l: f32| linear_to_srgb8(l) as f32 / 255.0;
+        LinRgb {
+            r: unit(self.r),
+            g: unit(self.g),
+            b: unit(self.b),
+        }
+    }
+
     /// Component-wise linear interpolation (correct in linear-light space).
     pub fn lerp(self, other: LinRgb, t: f32) -> LinRgb {
         LinRgb {
@@ -81,6 +93,11 @@ pub fn linear_to_srgb_quanta(l: f32) -> f32 {
         1.055 * l.powf(1.0 / 2.4) - 0.055
     };
     (s * 255.0).clamp(0.0, 255.0)
+}
+
+/// An sRGB-encoded float in [0,1] -> its 8-bit code value (clamped, rounded).
+pub fn unit_to_u8(v: f32) -> u8 {
+    (v * 255.0 + 0.5).clamp(0.0, 255.0) as u8
 }
 
 /// linear-light float -> sRGB8 channel (clamped, rounded).

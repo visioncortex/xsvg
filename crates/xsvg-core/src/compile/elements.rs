@@ -207,6 +207,25 @@ pub(super) struct Mesh {
         doc = "as a paint: its coordinates in the painted element's user space, or as fractions of its bounding box"
     )]
     pub units: MeshUnits,
+    #[param(
+        default = "sRGB",
+        doc = "the space the corner colors blend in: sRGB as SVG, PDF and design tools blend, or linearRGB (linear light); inherited"
+    )]
+    // read by `mesh::blends_in_srgb`, which also takes `style` and what is inherited
+    #[allow(dead_code)]
+    pub color_interpolation: ColorInterpolation,
+}
+
+/// SVG's `color-interpolation` as a mesh reads it (`auto` is `sRGB`).
+#[derive(ParamEnum, Clone, Copy, PartialEq, Default, Debug)]
+pub(super) enum ColorInterpolation {
+    #[default]
+    #[value("sRGB")]
+    Srgb,
+    #[value("linearRGB")]
+    LinearRgb,
+    #[value("auto")]
+    Auto,
 }
 
 /// The coordinate system of a mesh used as a paint (`fill`/`stroke`), spelled
