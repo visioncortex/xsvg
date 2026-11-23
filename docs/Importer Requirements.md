@@ -18,7 +18,7 @@
 | 5 | Gradient midpoints | a new attribute on `<stop>` | Kept in appearance only, as an extra stop | Low |
 | 6 | Locked layers | `x:locked` beside `x:hidden` (§5.1) | Read, not written | Low |
 | 7 | Knockout groups | undecided | In 93 files; effect on the picture not measured | Unknown |
-| 8 | Mesh colour that runs smoothly through the nodes | `type="bicubic"` on `<meshgradient>` (§8.2) | Highlights in a sparse mesh come out narrow and creased | Low: accepted as a known difference |
+| 8 | Mesh colour that runs smoothly through the nodes | `type="bicubic"` on `<meshgradient>` (§8.2) | Highlights in a sparse mesh come out narrow and creased | Done in the compiler at `e55278d`; the importer does not write it yet |
 
 One earlier request is already met at `477a5e7`: a mesh-filled shape now keeps `mix-blend-mode`
 and `opacity` from its `style`. The importer no longer wraps each mesh in a `<g>` to carry them:
@@ -240,9 +240,11 @@ measured on its own. Listed so it is not forgotten; no request yet.
 
 ## 8. Mesh colour that runs smoothly through the nodes
 
-**Standing.** Mesh shading is accepted as something an import will not reproduce exactly. This
-item is recorded so the difference is understood; it is not being pursued, and the importer's
-checks leave mesh shading out when they look for structural faults.
+**Standing.** The compiler implements the request below as of `e55278d`: `type="bicubic"` is the
+Hermite blend with slopes from the neighbouring nodes, and the probe sample passes. The importer
+does not write `type="bicubic"` yet and the corpus has not been re-scored with it. Until then
+mesh shading stays an accepted difference, and the importer's checks leave it out when they look
+for structural faults.
 
 **The source.** Illustrator does not blend a patch's four corner colours bilinearly. Along each
 mesh line the colour is a smooth curve through the nodes, so a bright node spreads further than a
@@ -269,10 +271,10 @@ difference between its two neighbours (zero at a peak), and an end node takes th
 leaves its span a parabola. This reading rests on that one file; a mesh with inner nodes in both
 directions has not been checked.
 
-**Today.** §8.2 accepts `type="bicubic"` and approximates it by easing `(u, v)` with smoothstep
-inside each patch. That forces a zero slope at every node, which is right at a peak and wrong
-everywhere else. Adding `type="bicubic"` to every imported mesh made 2 of 59 mesh files better
-and 9 worse, so the importer does not write it.
+**Before `e55278d`.** §8.2 accepted `type="bicubic"` and approximated it by easing `(u, v)` with
+smoothstep inside each patch. That forced a zero slope at every node, which is right at a peak
+and wrong everywhere else. Adding `type="bicubic"` to every imported mesh made 2 of 59 mesh files
+better and 9 worse, so the importer did not write it.
 
 **Asked for.** `type="bicubic"` to mean a Hermite blend of the corner colours with slopes taken
 from the neighbouring nodes, as above, in the mesh's `color-interpolation` space. The importer
@@ -285,8 +287,9 @@ mesh no longer the one the author drew.
 **Check.** `importer-samples/mesh-smooth-probe.xsvg` holds two patches side by side, blue down
 the left and right sides and white down the side they share, so the colour depends only on `s`.
 Half-way across the left patch (x = 50) the pixel should be three quarters white: red 197 ± 3.
-It renders 140 as bilinear and with today's `bicubic`. A quarter of the way across (x = 25) it
-should be 124, and three quarters (x = 75) 240.
+It rendered 140 as bilinear and with the old `bicubic`. A quarter of the way across (x = 25) it
+should be 124, and three quarters (x = 75) 240. Since `e55278d` it renders 122, 198 and 240 at
+`balanced`.
 
 ## Samples
 
@@ -295,7 +298,7 @@ Hand-made, in [`importer-samples/`](importer-samples/). None of it is corpus art
 | File | For | Compiles today |
 |---|---|---|
 | `mesh-srgb-probe.xsvg` | Item 1: one patch, black to white | Yes; centre is 129 since `836678a` (was 188) |
-| `mesh-smooth-probe.xsvg` | Item 8: two patches, blue, white, blue | Yes; red at x = 50 is 140, should be 197 |
+| `mesh-smooth-probe.xsvg` | Item 8: two patches, blue, white, blue | Yes; red at x = 50 is 198 since `e55278d` (was 140) |
 | `mesh-side-peak.xsvg` | Item 2: one patch, one side with a single anchor | No: multi-segment `path` |
 | `mesh-side-peak.cut.xsvg` | The same mesh cut by the importer into 2 patches | Yes |
 | `mesh-side-cloud.xsvg` | Item 2: 3 by 2 patches, 0 to 4 anchors a side, none lined up | No |

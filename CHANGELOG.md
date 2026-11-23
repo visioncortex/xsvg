@@ -9,6 +9,7 @@ the npm packages and every published crate — and releases together via `script
 ### Changed
 
 - **Meshes blend in sRGB by default.** `<x:mesh>` and `<meshgradient>` blend corner colours in sRGB, as SVG, PDF and design tools do, unless `color-interpolation="linearRGB"` asks for linear light, so mid-tones come out darker than before. ([836678a](https://github.com/visioncortex/xsvg/commit/836678a))
+- **`type="bicubic"` on a `<meshgradient>` runs the colour smoothly through the nodes.** It is now a bicubic Hermite blend with each node's slope taken from its neighbours, replacing the smoothstep easing, so a bright node spreads further and a lone patch stays bilinear; `CoonsPatch::eased` in `xsvg-gradient` becomes `CoonsPatch::smooth`. ([e55278d](https://github.com/visioncortex/xsvg/commit/e55278d))
 
 ### Fixed
 
