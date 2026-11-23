@@ -6,6 +6,10 @@ the npm packages and every published crate — and releases together via `script
 
 ## [Unreleased]
 
+### Changed
+
+- **Meshes blend in sRGB by default.** `<x:mesh>` and `<meshgradient>` blend corner colours in sRGB, as SVG, PDF and design tools do, unless `color-interpolation="linearRGB"` asks for linear light, so mid-tones come out darker than before. ([836678a](https://github.com/visioncortex/xsvg/commit/836678a))
+
 ### Fixed
 
 - **A mesh-filled shape keeps its blend mode and opacity from `style`.** `mix-blend-mode`, `opacity` and other non-paint declarations in a mesh-filled shape's `style` now apply to the whole shape instead of being dropped or applied to its stroke alone. ([477a5e7](https://github.com/visioncortex/xsvg/commit/477a5e7))
