@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="https://xsvg.visioncortex.org" width="300" height="200" viewBox="0 0 300 200">
+<!-- Proposed syntax. Two screen-blended rays in a group at 30% opacity. The
+     group does not isolate them, so they lighten the blue beneath and their
+     black ends vanish. -->
+<defs>
+<radialGradient id="ray" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#f2b90d"/><stop offset="1" stop-color="#000000"/></radialGradient>
+</defs>
+<rect width="300" height="200" fill="#2a6fd6"/>
+<g opacity="0.3" x:isolation="none">
+<ellipse cx="150" cy="100" rx="130" ry="14" fill="url(#ray)" style="mix-blend-mode:screen"/>
+<ellipse cx="150" cy="100" rx="14" ry="90" fill="url(#ray)" style="mix-blend-mode:screen"/>
+</g>
+</svg>

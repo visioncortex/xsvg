@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="https://xsvg.visioncortex.org" width="200" height="100" viewBox="0 0 200 100">
+<!-- One patch, black down the left side and white down the right.
+     Blended in sRGB the centre pixel is 128; in linear light it is 188. -->
+<defs>
+<meshgradient id="m" gradientUnits="userSpaceOnUse" x="0" y="0">
+<meshrow><meshpatch><stop path="C 66 0 133 0 200 0" stop-color="#000000"/><stop path="C 200 33 200 66 200 100" stop-color="#ffffff"/><stop path="C 133 100 66 100 0 100" stop-color="#ffffff"/><stop path="C 0 66 0 33 0 0" stop-color="#000000"/></meshpatch></meshrow>
+</meshgradient>
+</defs>
+<path d="M0 0H200V100H0Z" fill="url(#m)"/>
+</svg>

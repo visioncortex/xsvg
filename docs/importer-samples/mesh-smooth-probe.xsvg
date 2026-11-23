@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="https://xsvg.visioncortex.org" width="250" height="100" viewBox="0 0 250 100">
+<!-- Two patches side by side: blue down the left and right sides, white down the side they share.
+     Illustrator runs the colour smoothly through the white nodes, so the pixel half-way across
+     the left patch (x = 50) is three quarters white: red 197. Bilinear gives one half: red 139. -->
+<defs>
+<meshgradient id="m" gradientUnits="userSpaceOnUse" x="0" y="0" type="bicubic">
+<meshrow><meshpatch><stop path="C 33.333 0 66.667 0 100 0" stop-color="#1657b5"/><stop path="C 100 33.333 100 66.667 100 100" stop-color="#ffffff"/><stop path="C 66.667 100 33.333 100 0 100" stop-color="#ffffff"/><stop path="C 0 66.667 0 33.333 0 0" stop-color="#1657b5"/></meshpatch><meshpatch><stop path="C 150 0 200 0 250 0" stop-color="#1657b5"/><stop path="C 250 33.333 250 66.667 250 100" stop-color="#1657b5"/><stop path="C 200 100 150 100 100 100" stop-color="#ffffff"/></meshpatch></meshrow>
+</meshgradient>
+</defs>
+<path d="M0 0H250V100H0Z" fill="url(#m)"/>
+</svg>

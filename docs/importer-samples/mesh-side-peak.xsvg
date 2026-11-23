@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="https://xsvg.visioncortex.org" width="240" height="160" viewBox="0 0 240 160">
+<defs>
+<meshgradient id="mesh" gradientUnits="userSpaceOnUse" x="30" y="130">
+<meshrow><meshpatch><stop path="C 60 116.667 90 90 120 90 C 150 90 180 116.667 210 130" stop-color="#ffffff"/><stop path="C 210 96.667 210 63.333 210 30" stop-color="#9ed1fa"/><stop path="C 150 30 90 30 30 30" stop-color="#388feb"/><stop path="C 30 63.333 30 96.667 30 130" stop-color="#388feb"/></meshpatch></meshrow>
+</meshgradient>
+</defs>
+<rect width="240" height="160" fill="#0f1729"/>
+<path d="M30 130 C 60 116.667 90 90 120 90 C 150 90 180 116.667 210 130 C 210 96.667 210 63.333 210 30 C 150 30 90 30 30 30 C 30 63.333 30 96.667 30 130 Z" fill="url(#mesh)"/>
+</svg>

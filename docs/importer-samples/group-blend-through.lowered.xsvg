@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="https://xsvg.visioncortex.org" width="300" height="200" viewBox="0 0 300 200">
+<!-- What group-blend-through.xsvg should compile to, written by hand: the
+     group's opacity moved onto each child. This compiles today. -->
+<defs>
+<radialGradient id="ray" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#f2b90d"/><stop offset="1" stop-color="#000000"/></radialGradient>
+</defs>
+<rect width="300" height="200" fill="#2a6fd6"/>
+<g>
+<ellipse cx="150" cy="100" rx="130" ry="14" fill="url(#ray)" opacity="0.3" style="mix-blend-mode:screen"/>
+<ellipse cx="150" cy="100" rx="14" ry="90" fill="url(#ray)" opacity="0.3" style="mix-blend-mode:screen"/>
+</g>
+</svg>
