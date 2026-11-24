@@ -38,7 +38,15 @@ export type { ElementSpec, ParamSpec, PluginSchemas } from "./params.js";
 let initialized: Promise<unknown> | null = null;
 
 function ensureReady(): Promise<unknown> {
-  if (!initialized) initialized = init();
+  if (!initialized) {
+    // A failed load (the .wasm did not arrive) is not remembered: the next call
+    // tries again instead of failing for the life of the page.
+    const attempt = init();
+    initialized = attempt;
+    attempt.catch(() => {
+      if (initialized === attempt) initialized = null;
+    });
+  }
   return initialized;
 }
 
@@ -123,6 +131,10 @@ function probe(): SVGPathElement {
     svg.appendChild(probePath);
     document.body.appendChild(svg);
   }
+  // A host that rebuilds its <body> (replaceChildren, innerHTML) detaches the
+  // probe, and a detached path's getBBox answers nothing: every later rasterize
+  // would fail and text flowed into a shape would compile to nothing.
+  if (!probePath.isConnected && probePath.parentNode) document.body.appendChild(probePath.parentNode);
   return probePath;
 }
 
@@ -241,9 +253,14 @@ function ensureGoogleFont(family: string): Promise<void> {
       const url = pickLatinWoff2(css);
       if (!url) throw new Error("no usable @font-face in css2 response");
       await registerOutlineFont(family, url);
-    })().catch((e) => {
-      console.warn(`xsvg: Google font "${family}" could not be outlined —`, e);
-    });
+    })()
+      .catch((e) => {
+        console.warn(`xsvg: Google font "${family}" could not be outlined —`, e);
+      })
+      // Only in-flight work is remembered. A family that registered is found in
+      // `outlineFonts`; one that failed is fetched again by the next compile
+      // rather than staying unoutlined for the life of the page.
+      .finally(() => pending.delete(key));
     pending.set(key, p);
   }
   return p;
@@ -640,7 +657,9 @@ function builtInElements(): Record<string, import("./params.js").ElementSpec> {
     try {
       builtIns = JSON.parse(describe()).elements ?? {};
     } catch {
-      builtIns = {};
+      // not remembered: a call before the wasm is ready must not leave every
+      // later caller without the built-in schemas
+      return {};
     }
   }
   return builtIns as Record<string, import("./params.js").ElementSpec>;

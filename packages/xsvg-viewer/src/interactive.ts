@@ -418,6 +418,13 @@ export class XsvgViewInteractive extends HTMLElement {
         if (mine !== this.token) return;
         this.keys.sync(nodeSpans(normalizeSource(source)));
       }
+      // Held here until the compile lands: a compile that issues no session (its
+      // loader never converged) must not leave the previous document's session,
+      // and its source text, standing in for this one's.
+      const got: { session: CompileSession | null; schemas: PluginSchemas | null } = {
+        session: null,
+        schemas: null,
+      };
       const svg = await compileXsvg(source, {
         quality,
         sourcemap: withInspector,
@@ -426,12 +433,14 @@ export class XsvgViewInteractive extends HTMLElement {
         resolve: this.resolveFn ?? undefined,
         loader: this.loaderObj ?? undefined,
         plugins: this.pluginsObj ?? undefined,
-        // Guarded on the token: a superseded compile must not leave its schemas or
-        // its incremental handle behind for the current document to edit through.
-        onPlugins: (s) => { if (mine === this.token) this.pluginSchemas = s; },
-        onSession: (s) => { if (mine === this.token) this.session = s; },
+        onPlugins: (s) => { got.schemas = s; },
+        onSession: (s) => { got.session = s; },
       });
+      // A superseded compile leaves neither its schemas nor its incremental
+      // handle behind for the current document to edit through.
       if (mine !== this.token) return;
+      this.pluginSchemas = got.schemas;
+      this.session = got.session;
 
       // The source of record is what the compiler actually saw, not what we handed
       // it: `-x-google-` font markers are resolved away first, which shifts every

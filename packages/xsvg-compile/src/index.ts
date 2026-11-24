@@ -9,8 +9,8 @@
 //!   import { compile } from "@visioncortex/xsvg-compile";
 //!   const svg = compile(source, { fontDir: "./fonts" }); // synchronous
 import { createRequire } from "node:module";
-import { readFileSync } from "node:fs";
-import { dirname, resolve as resolvePath } from "node:path";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { dirname, join as joinPath, resolve as resolvePath } from "node:path";
 import { advancesOf, EMPTY_FONTS, loadFontDir, type Font, type FontDb } from "./fonts.js";
 import { rasterize } from "./rasterize.js";
 import { noPlugins, PluginRegistry, type ImportDecl } from "./plugins.js";
@@ -153,7 +153,25 @@ export interface CompileOptions {
   keys?: (byteStart: number) => string | null;
 }
 
-const fontCache = new Map<string, FontDb>();
+// Parsed font directories, each with the listing it was parsed from: a font added,
+// removed or replaced since (a watch server, a long-running host) is read again.
+const fontCache = new Map<string, { stamp: string; db: FontDb }>();
+
+/** A directory's font files with their sizes and modification times. */
+function fontDirStamp(dir: string): string {
+  try {
+    return readdirSync(dir)
+      .filter((name) => /\.(ttf|otf)$/i.test(name))
+      .sort()
+      .map((name) => {
+        const st = statSync(joinPath(dir, name));
+        return `${name}:${st.size}:${st.mtimeMs}`;
+      })
+      .join("|");
+  } catch {
+    return "";
+  }
+}
 
 // Everything a compile call needs beyond the source: the resolved font database, the
 // disk resolver, the document's generator modules, and the arguments derived from the
@@ -163,9 +181,10 @@ function session(source: string, opts: CompileOptions) {
   const { quality = "balanced", sourcemap = false, fontDir } = opts;
   let fonts = EMPTY_FONTS;
   if (fontDir) {
-    let db = fontCache.get(fontDir);
-    if (!db) fontCache.set(fontDir, (db = loadFontDir(fontDir)));
-    fonts = db;
+    const stamp = fontDirStamp(fontDir);
+    let hit = fontCache.get(fontDir);
+    if (!hit || hit.stamp !== stamp) fontCache.set(fontDir, (hit = { stamp, db: loadFontDir(fontDir) }));
+    fonts = hit.db;
   }
   const base = opts.basePath ?? resolvePath("source.xsvg"); // anchor for relative <use href>
   // Disk-backed resolver: read the dependency relative to the referrer, strip google
