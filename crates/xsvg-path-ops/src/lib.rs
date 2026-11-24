@@ -25,6 +25,9 @@
 //! decimals. See the README for the engine's known failure modes and their
 //! measured rates, and `examples/fuzz.rs` (FUZZ.md) for the harness that measures them.
 
+mod stroke;
+pub use stroke::fit_stroke;
+
 mod simplify;
 pub use simplify::simplify_path;
 
