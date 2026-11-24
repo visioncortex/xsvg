@@ -15,6 +15,10 @@ the npm packages and every published crate — and releases together via `script
 
 - **A mesh-filled shape keeps its blend mode and opacity from `style`.** `mix-blend-mode`, `opacity` and other non-paint declarations in a mesh-filled shape's `style` now apply to the whole shape instead of being dropped or applied to its stroke alone. ([477a5e7](https://github.com/visioncortex/xsvg/commit/477a5e7))
 - **A mirror-symmetric mesh no longer compiles to one flat colour.** A mesh whose colours rise and fall evenly, such as blue, white, blue across two equal patches, was fitted as a single solid fill and now keeps its gradient. ([c7f1fea](https://github.com/visioncortex/xsvg/commit/c7f1fea))
+- **Text flowed into a shape survives a host rebuilding its `<body>`.** The viewer's hidden measuring probe re-attaches itself when detached, instead of every later `<x:textbox in>` compiling to nothing. ([f1c21d4](https://github.com/visioncortex/xsvg/commit/f1c21d4))
+- **Failed loads in the viewer are retried.** A wasm module or Google font that failed to load is fetched again by the next compile, and built-in element schemas asked for before the wasm is ready are no longer remembered as empty. ([f1c21d4](https://github.com/visioncortex/xsvg/commit/f1c21d4))
+- **`<xsvg-interactive>` no longer edits through a previous document's session.** A compile that issues no incremental session now clears the one before it. ([f1c21d4](https://github.com/visioncortex/xsvg/commit/f1c21d4))
+- **`fontDir` picks up changed fonts.** The Node compiler re-reads a font directory when its font files are added, removed or replaced. ([f1c21d4](https://github.com/visioncortex/xsvg/commit/f1c21d4))
 
 ## [0.3.0] — 2026-11-19
 
