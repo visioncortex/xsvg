@@ -374,6 +374,7 @@ pub(super) fn open_viewport(
     }
     out.push_str("<g");
     out.push_str(&pos_attr(source, ctx));
+    out.push_str(&artboard_attr(source));
     push_transform(out, vp.content_transform(own, effects));
     if let Some(id) = &clip_id {
         out.push_str(&format!(" clip-path=\"url(#{id})\""));

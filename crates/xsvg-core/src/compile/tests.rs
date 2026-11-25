@@ -1203,6 +1203,17 @@ fn artboards_carry_data_attributes_and_stay_plain_groups() {
 }
 
 #[test]
+fn lowered_svg_artboard_keeps_its_identity_on_the_viewport() {
+    let svg = format!(
+        r##"{XW}<svg x:artboard="Slide" x="10" width="120" height="80" viewBox="0 0 60 40"><g x:layer="foreground"><rect width="10" height="10"/></g></svg></svg>"##
+    );
+    let out = compile_test(&svg);
+    let doc = roxmltree::Document::parse(&out).unwrap();
+    let board = doc.descendants().find(|n| n.has_attribute("data-xsvg-viewport")).unwrap();
+    assert_eq!(board.attribute("data-xsvg-artboard"), Some("Slide"));
+}
+
+#[test]
 fn layers_restack_by_band_and_order_and_strip_metadata() {
     // authored order: foreground, loose, background — compiled paint order
     // must be background → loose → foreground (each rect keeps its fill)
