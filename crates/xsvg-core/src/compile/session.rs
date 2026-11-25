@@ -80,6 +80,7 @@ pub(super) struct Parsed<'a> {
     pub(super) ids: HashMap<String, roxmltree::NodeId>,
     /// Document-ordered offsets of authored artboard fills, for subtree range queries.
     pub(super) backdrop_starts: Vec<usize>,
+    theme_starts: Vec<usize>,
 }
 
 impl<'a> Parsed<'a> {
@@ -91,9 +92,13 @@ impl<'a> Parsed<'a> {
         let imports = load_imports(&doc);
         let mut ids = HashMap::new();
         let mut backdrop_starts = Vec::new();
+        let mut theme_starts = Vec::new();
         // an `<x:doc>` island's ids do not exist to the compiler (§4.4): they can be
         // neither referenced nor shadow a real element's
         for n in super::visible(doc.root()) {
+            if n.has_tag_name((super::XSVG_NS, "theme")) {
+                theme_starts.push(n.range().start);
+            }
             if super::artboard_fill(n).is_some() {
                 backdrop_starts.push(n.range().start);
             }
@@ -107,6 +112,7 @@ impl<'a> Parsed<'a> {
             imports,
             ids,
             backdrop_starts,
+            theme_starts,
         })
     }
 
@@ -755,6 +761,11 @@ impl<'a> ParsedDocument<'a> {
         self.parsed.resolved(offset, properties)
     }
 
+    /// Source offsets of visible theme declarations in document order.
+    pub fn theme_offsets(&self) -> &[usize] {
+        &self.parsed.theme_starts
+    }
+
     /// The document's `<x:color>` and `<x:font>` tokens, as the compiler loaded
     /// them: in document order, a later token of a name replacing an earlier
     /// one, nothing inside `<x:doc>`.
@@ -1011,6 +1022,35 @@ impl<'a, P: Host> CompileSession<'a, P> {
     /// [`super::dependents_multi_impl`], from the retained parse.
     pub fn dependents(&self, seeds: &[usize]) -> Vec<(usize, usize)> {
         self.parsed().dependents(seeds)
+    }
+
+    /// Source subtrees needed to recompile an independent text or geometry unit
+    /// after splicing text or editing geometric attributes. Keep all ancestor tags
+    /// in document order and use stable node keys for the projected compile.
+    /// Recheck when references, styles, tree structure or render overrides change.
+    /// A bound box, a baked paint, a larger enclosing unit, or a dependent
+    /// elsewhere requires the normal document session.
+    pub fn independent_edit_scope(&self, offset: usize) -> Option<Vec<usize>> {
+        let parsed = self.parsed();
+        let node = parsed.unit_at(offset)?;
+        let tag = node.tag_name();
+        let plain_shape = tag.namespace() == Some(super::SVG_NS)
+            && matches!(
+                tag.name(),
+                "path" | "rect" | "circle" | "ellipse" | "polygon" | "polyline" | "line" | "text"
+            )
+            && !node.children().any(|n| n.is_element());
+        if node.range().start != offset
+            || !(plain_shape || node.has_tag_name((super::XSVG_NS, "textbox")))
+            || super::visible(node)
+                .any(|n| n.is_element() && !super::baked_refs(n, &parsed.ids).is_empty())
+            || !parsed.unit_dependents(&[offset]).is_empty()
+        {
+            return None;
+        }
+        let mut roots = vec![offset];
+        roots.extend_from_slice(&parsed.theme_starts);
+        Some(roots)
     }
 
     /// Caret geometry for the `<x:textbox>` starting at byte `offset` — the same

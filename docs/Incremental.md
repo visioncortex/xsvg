@@ -433,6 +433,8 @@ recursive unit walk and span recording. A top-level element that is not such a c
   `<x:warp id="w">` it traces must re-emit when the warp's word changes; the unit scan does. Ids
   inside an included unit go live, the `<x:import>` namespace edge holds, seeds are excluded.
 
+`independent_edit_scope(offset)` returns the source starts a keyed host must retain for repeated edits to a standalone textbox or simple SVG shape. Include each listed subtree in full and preserve its ancestor chain and document order. The scope includes visible themes. Reuse it only for text splices or scalar geometry changes confined to that unit. Re-evaluate it when structure, references, styles or render overrides change. A `None` result requires the normal document context and dependency closure.
+
 **Host protocol.** For an edit inside a unit, splice its `compile_unit` output and recompile its
 `unit_dependents`. For a transform-only group edit with a cached opening-tag span, splice the
 new opening tag and run the same dependency closure: an offset, connector or clip elsewhere
