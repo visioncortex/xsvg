@@ -173,6 +173,7 @@ struct Ctx<'a> {
     /// call, where the passthrough child loop of the top-level element notes
     /// where each child's output landed (docs/Incremental.md §9).
     unit_spans: std::cell::RefCell<Option<Vec<UnitSpan>>>,
+    record_group_tags: bool,
     unit_container: std::cell::Cell<Option<roxmltree::NodeId>>,
 }
 
@@ -424,6 +425,7 @@ impl<'a> Ctx<'a> {
             in_plugin: std::cell::Cell::new(false),
             stops: std::cell::RefCell::new(None),
             unit_spans: std::cell::RefCell::new(None),
+            record_group_tags: false,
             unit_container: std::cell::Cell::new(None),
         }
     }
@@ -710,6 +712,8 @@ pub(super) fn is_unit_container(node: roxmltree::Node) -> bool {
 /// included, since they precede the element inside its own run of output.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct UnitSpan {
+    /// Only set by compile_fragment_edit_spans, for an opening tag of a group.
+    pub group_open: bool,
     pub source: (usize, usize),
     pub output: (usize, usize),
 }
@@ -1254,6 +1258,45 @@ fn emit_passthrough(
     extra_skip: &[&str],
     ctx: &Ctx,
 ) {
+    let start = out.len();
+    let backdrop = emit_open_attrs(node, name, out, is_root, extra_skip, ctx);
+    if node.has_children() || backdrop.is_some() {
+        out.push('>');
+        if ctx.record_group_tags
+            && node.has_children()
+            && name == "g"
+            && ctx.unit_container.get() == Some(node.id())
+            && std::ptr::eq(node.document(), ctx.doc)
+            && is_unit_container(node)
+        {
+            if let Some(spans) = ctx.unit_spans.borrow_mut().as_mut() {
+                let r = node.range();
+                spans.push(UnitSpan {
+                    group_open: true,
+                    source: (r.start, r.end),
+                    output: (start, out.len()),
+                });
+            }
+        }
+        if let Some(backdrop) = backdrop {
+            out.push_str(&backdrop);
+        }
+        emit_children(node, out, ctx);
+        out.push_str(&format!("</{name}>"));
+    } else {
+        out.push_str("/>");
+    }
+}
+
+/// Write the opening tag up to its delimiter, returning any artboard backdrop.
+fn emit_open_attrs(
+    node: roxmltree::Node,
+    name: &str,
+    out: &mut String,
+    is_root: bool,
+    extra_skip: &[&str],
+    ctx: &Ctx,
+) -> Option<String> {
     let filter_sub = if is_root {
         None
     } else {
@@ -1299,22 +1342,11 @@ fn emit_passthrough(
     if ctx.sourcemap.get() && name == "g" && node.attribute((XSVG_NS, "layer")).is_some() {
         out.push_str(" data-xsvg-layer=\"true\"");
     }
-    let backdrop = if is_root {
+    if is_root {
         None
     } else {
         out.push_str(&artboard_attr(node));
         artboard_backdrop(node, ctx)
-    };
-
-    if node.has_children() || backdrop.is_some() {
-        out.push('>');
-        if let Some(backdrop) = backdrop {
-            out.push_str(&backdrop);
-        }
-        emit_children(node, out, ctx);
-        out.push_str(&format!("</{name}>"));
-    } else {
-        out.push_str("/>");
     }
 }
 
@@ -1342,6 +1374,7 @@ fn emit_children(node: roxmltree::Node, out: &mut String, ctx: &Ctx) {
             if let Some(spans) = ctx.unit_spans.borrow_mut().as_mut() {
                 let r = child.range();
                 spans.push(UnitSpan {
+                    group_open: false,
                     source: (r.start, r.end),
                     output: (start, out.len()),
                 });

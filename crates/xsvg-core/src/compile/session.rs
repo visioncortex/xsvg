@@ -208,10 +208,12 @@ impl<'a> Parsed<'a> {
         quality: QualityProfile,
         sourcemap: bool,
         base: &str,
+        record_group_tags: bool,
     ) -> Result<(String, Vec<super::UnitSpan>), String> {
         let node = top_level_at(&self.doc, offset)
             .ok_or_else(|| format!("no top-level element at byte offset {offset}"))?;
-        let ctx = Ctx::new(backend, quality, sourcemap, base, self);
+        let mut ctx = Ctx::new(backend, quality, sourcemap, base, self);
+        ctx.record_group_tags = record_group_tags;
         *ctx.unit_spans.borrow_mut() = Some(Vec::new());
         ctx.unit_container.set(Some(node.id()));
         let mut out = String::new();
@@ -946,7 +948,45 @@ impl<'a, P: Host> CompileSession<'a, P> {
             self.quality,
             self.sourcemap,
             &self.base,
+            false,
         )
+    }
+
+    /// As compile_fragment_spans, including disjoint opening-tag spans for groups
+    /// whose children are independently compiled. Used by incremental editors.
+    pub fn compile_fragment_edit_spans(
+        &self,
+        offset: usize,
+    ) -> Result<(String, Vec<super::UnitSpan>), String> {
+        self.parsed().compile_fragment_spans(
+            offset,
+            &self.backend(),
+            self.quality,
+            self.sourcemap,
+            &self.base,
+            // A group scale can change a descendant mesh texture at export density.
+            self.rasterize_at_display_resolution.is_none(),
+        )
+    }
+
+    /// Re-emit just the opening tag of a group at an edit-span boundary.
+    pub fn compile_group_open(&self, offset: usize) -> Result<String, String> {
+        let parsed = self.parsed();
+        let node = parsed
+            .unit_at(offset)
+            .filter(|n| {
+                n.range().start == offset
+                    && super::is_unit_container(*n)
+                    && n.tag_name().name() == "g"
+                    && n.has_children()
+            })
+            .ok_or_else(|| format!("no independent group at byte offset {offset}"))?;
+        let backend = self.backend();
+        let ctx = Ctx::new(&backend, self.quality, self.sourcemap, &self.base, parsed);
+        let mut out = String::new();
+        super::emit_open_attrs(node, "g", &mut out, false, &[], &ctx);
+        out.push('>');
+        Ok(out)
     }
 
     /// [`CompileSession::dependents`] at unit granularity: seeds and results are
