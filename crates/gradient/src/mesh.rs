@@ -106,6 +106,48 @@ impl Raster {
     }
 }
 
+/// Both ends of a fine edge must lie on the coarse segment. Index just its
+/// first endpoint, then use the narrower of the two coordinate ranges.
+struct EdgeStarts {
+    x: Vec<(f32, usize)>,
+    y: Vec<(f32, usize)>,
+}
+
+impl EdgeStarts {
+    fn new(points: impl Iterator<Item = (f32, f32)>) -> Self {
+        let (mut x, mut y): (Vec<_>, Vec<_>) = points
+            .enumerate()
+            .filter(|(_, (x, y))| x.is_finite() && y.is_finite())
+            .map(|(i, (x, y))| ((x, i), (y, i)))
+            .unzip();
+        x.sort_unstable_by(|a, b| a.0.total_cmp(&b.0));
+        y.sort_unstable_by(|a, b| a.0.total_cmp(&b.0));
+        Self { x, y }
+    }
+
+    fn candidates(&self, a: (f32, f32), b: (f32, f32)) -> &[(f32, usize)] {
+        let dx = b.0 - a.0;
+        let dy = b.1 - a.1;
+        // on_segment allows 1% of the length perpendicular to the edge
+        // (at least 0.01 units) and 0.01% past its ends. Round outward.
+        let pad = 0.011 * (dx * dx + dy * dy).max(1.0).sqrt();
+        fn range(axis: &[(f32, usize)], a: f32, b: f32, pad: f32) -> &[(f32, usize)] {
+            let lo = (a.min(b) - pad).next_down();
+            let hi = (a.max(b) + pad).next_up();
+            let start = axis.partition_point(|&(v, _)| v < lo);
+            let end = axis.partition_point(|&(v, _)| v <= hi);
+            &axis[start..end]
+        }
+        let x = range(&self.x, a.0, b.0, pad);
+        let y = range(&self.y, a.1, b.1, pad);
+        if x.len() <= y.len() {
+            x
+        } else {
+            y
+        }
+    }
+}
+
 impl Mesh {
     /// Blend this mesh's corner colors in sRGB (SVG `color-interpolation:
     /// sRGB`): re-express every corner color, given in linear light, as its
@@ -174,33 +216,46 @@ impl Mesh {
                 && (a.1 - b.1).abs() <= eps
         };
 
-        // edge key -> (face, corner color+alpha at lo end, at hi end)
-        type Corner = (LinRgb, f32);
-        let mut seen: std::collections::HashMap<(u32, u32), (u32, Corner, Corner)> =
-            std::collections::HashMap::new();
+        // Keep the first incidence of each undirected edge. Other faces on
+        // that edge compare against the first even for non-manifold input.
+        struct EdgeUse {
+            face: u32,
+            corner: usize,
+            shared: bool,
+        }
+        let mut seen = std::collections::HashMap::new();
         for (f, face) in self.faces.iter().enumerate() {
             let n = face.arity();
             for c in 0..n {
-                let a = face.v[c];
-                let b = face.v[(c + 1) % n];
-                let ca = (face.colors[c], face.alpha[c]);
-                let cb = (face.colors[(c + 1) % n], face.alpha[(c + 1) % n]);
-                let (lo, hi, c_lo, c_hi) = if a < b {
-                    (a, b, ca, cb)
-                } else {
-                    (b, a, cb, ca)
-                };
-                match seen.get(&(lo, hi)) {
-                    None => {
-                        seen.insert((lo, hi), (f as u32, c_lo, c_hi));
+                let next = (c + 1) % n;
+                let (a, b) = (face.v[c], face.v[next]);
+                let key = (a.min(b), a.max(b));
+                let first = match seen.entry(key) {
+                    std::collections::hash_map::Entry::Vacant(slot) => {
+                        slot.insert(EdgeUse {
+                            face: f as u32,
+                            corner: c,
+                            shared: false,
+                        });
+                        continue;
                     }
-                    Some(&(g, g_lo, g_hi)) => {
-                        if close(c_lo, g_lo) && close(c_hi, g_hi) {
-                            let (ra, rb) = (find(&mut parent, f as u32), find(&mut parent, g));
-                            if ra != rb {
-                                parent[ra as usize] = rb;
-                            }
-                        }
+                    std::collections::hash_map::Entry::Occupied(slot) => slot.into_mut(),
+                };
+                first.shared = true;
+                let other = &self.faces[first.face as usize];
+                let i = first.corner;
+                let j = (i + 1) % other.arity();
+                let (i, j) = if a == other.v[i] { (i, j) } else { (j, i) };
+                if close(
+                    (face.colors[c], face.alpha[c]),
+                    (other.colors[i], other.alpha[i]),
+                ) && close(
+                    (face.colors[next], face.alpha[next]),
+                    (other.colors[j], other.alpha[j]),
+                ) {
+                    let (ra, rb) = (find(&mut parent, f as u32), find(&mut parent, first.face));
+                    if ra != rb {
+                        parent[ra as usize] = rb;
                     }
                 }
             }
@@ -217,36 +272,23 @@ impl Mesh {
             c_a: (LinRgb, f32),
             c_b: (LinRgb, f32),
         }
-        let unpartnered: Vec<Side> = {
-            let mut count: std::collections::HashMap<(u32, u32), u32> =
-                std::collections::HashMap::new();
-            for face in &self.faces {
-                let n = face.arity();
-                for c in 0..n {
-                    let (a, b) = (face.v[c], face.v[(c + 1) % n]);
-                    let key = if a < b { (a, b) } else { (b, a) };
-                    *count.entry(key).or_insert(0) += 1;
+        let unpartnered: Vec<Side> = seen
+            .into_values()
+            .filter(|edge| !edge.shared)
+            .map(|edge| {
+                let face = &self.faces[edge.face as usize];
+                let c = edge.corner;
+                let next = (c + 1) % face.arity();
+                Side {
+                    face: edge.face,
+                    a: self.pos(face.v[c]),
+                    b: self.pos(face.v[next]),
+                    c_a: (face.colors[c], face.alpha[c]),
+                    c_b: (face.colors[next], face.alpha[next]),
                 }
-            }
-            let mut out = Vec::new();
-            for (f, face) in self.faces.iter().enumerate() {
-                let n = face.arity();
-                for c in 0..n {
-                    let (a, b) = (face.v[c], face.v[(c + 1) % n]);
-                    let key = if a < b { (a, b) } else { (b, a) };
-                    if count[&key] == 1 {
-                        out.push(Side {
-                            face: f as u32,
-                            a: self.pos(a),
-                            b: self.pos(b),
-                            c_a: (face.colors[c], face.alpha[c]),
-                            c_b: (face.colors[(c + 1) % n], face.alpha[(c + 1) % n]),
-                        });
-                    }
-                }
-            }
-            out
-        };
+            })
+            .collect();
+        let starts = EdgeStarts::new(unpartnered.iter().map(|s| s.a));
         let lerp_corner =
             |a: (LinRgb, f32), b: (LinRgb, f32), t: f32| (a.0.lerp(b.0, t), a.1 + (b.1 - a.1) * t);
         // A hanging node is judged at the resolution the format can SAY:
@@ -287,7 +329,14 @@ impl Mesh {
             (d2 < 1e-4 * len2.max(1.0)).then_some(t)
         };
         for coarse in &unpartnered {
-            for fine in &unpartnered {
+            if ![coarse.a.0, coarse.a.1, coarse.b.0, coarse.b.1]
+                .iter()
+                .all(|v| v.is_finite())
+            {
+                continue;
+            }
+            for &(_, i) in starts.candidates(coarse.a, coarse.b) {
+                let fine = &unpartnered[i];
                 if coarse.face == fine.face {
                     continue;
                 }
@@ -758,6 +807,117 @@ mod tests {
         m2.faces[1].colors[3] = black; // fine-top's corner at the hanging node
         let (_, count) = m2.face_regions(1e-3);
         assert!(count >= 2, "mismatched hanging node must split");
+    }
+
+    #[test]
+    fn hanging_edges_respect_geometric_slack_at_both_ends() {
+        // Separate triangle vertices, so these joins can only be geometric.
+        // The accepted fine edge starts just past the coarse endpoint and
+        // slightly off its line. It can run in either direction.
+        for (length, offset) in [(0.25, 0.008), (100.0, 0.8)] {
+            for swap_axes in [false, true] {
+                for reversed in [false, true] {
+                    for (shift, smooth) in [(offset, true), (2.0 * offset, false)] {
+                        let mut m = Mesh::default();
+                        let mut add = |points: [(f32, f32); 3]| {
+                            let v = points.map(|(x, y)| {
+                                if swap_axes {
+                                    m.add_vertex(-3.0 + y, x)
+                                } else {
+                                    m.add_vertex(x, -3.0 + y)
+                                }
+                            });
+                            m.add_tri(v, [lin(85, 85, 85); 3]);
+                        };
+                        add([(0.0, 0.0), (length, 0.0), (0.2 * length, -length)]);
+                        let mut fine = [
+                            (-0.00008 * length, shift),
+                            (0.65 * length, shift),
+                            (0.45 * length, length),
+                        ];
+                        if reversed {
+                            fine.swap(0, 1);
+                        }
+                        add(fine);
+                        assert_eq!(m.face_regions(1e-3).0, [0, u32::from(!smooth)], "length={length}, shift={shift}, swapped={swap_axes}, reversed={reversed}");
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn a_shared_edge_is_never_a_hanging_edge_candidate() {
+        // Three faces share the same vertex pair. Two match, one cracks.
+        // A fourth covers half that edge but must not join any of them:
+        // hanging-node matching applies only to unpartnered edges.
+        let mut m = Mesh {
+            verts: vec![
+                (0.0, 0.0),
+                (10.0, 0.0),
+                (3.0, -9.0),
+                (7.0, 9.0),
+                (1.0, -7.0),
+                (2.0, 0.0),
+                (7.0, 0.0),
+                (4.0, 3.0),
+            ],
+            ..Mesh::default()
+        };
+        let base = lin(80, 80, 80);
+        m.add_tri([0, 1, 2], [base; 3]);
+        m.add_tri([1, 0, 3], [lin(200, 200, 200); 3]);
+        m.add_tri([0, 1, 4], [base; 3]);
+        m.add_tri([5, 6, 7], [base; 3]);
+        assert_eq!(m.face_regions(1e-3), (vec![0, 1, 0, 2], 3));
+    }
+
+    #[test]
+    fn spaced_boundary_edges_have_local_candidates_in_either_orientation() {
+        for vertical in [false, true] {
+            let point = |i: usize| {
+                if vertical {
+                    (2.0, i as f32)
+                } else {
+                    (i as f32, 2.0)
+                }
+            };
+            let starts = EdgeStarts::new((0..4096).map(point));
+            for i in 0..4094 {
+                let ids: Vec<_> = starts
+                    .candidates(point(i), point(i + 2))
+                    .iter()
+                    .map(|&(_, id)| id)
+                    .collect();
+                assert_eq!(ids, [i, i + 1, i + 2]);
+            }
+        }
+    }
+
+    #[test]
+    fn diagonal_hanging_edges_join_only_matching_colour_and_alpha() {
+        // A long diagonal has four independent fine triangles along it. The
+        // second has a colour crack and the third an alpha crack. Adjacent
+        // triangles meet only at a point, which cannot join their regions.
+        let mut m = Mesh::default();
+        let c = lin(90, 90, 90);
+        let verts = [(0.0, 0.0), (40.0, 40.0), (50.0, -5.0)].map(|(x, y)| m.add_vertex(x, y));
+        m.add_tri(verts, [c; 3]);
+        for i in 0..4 {
+            let a = 10.0 * i as f32;
+            let v =
+                [(a + 10.0, a + 10.0), (a, a), (a + 1.0, a + 8.0)].map(|(x, y)| m.add_vertex(x, y));
+            let mut colors = [c; 3];
+            let mut alpha = [1.0; 3];
+            if i == 1 {
+                colors[1] = lin(180, 180, 180);
+            }
+            if i == 2 {
+                alpha[0] = 0.5;
+            }
+            m.add_tri_a(v, colors, alpha);
+        }
+        assert_eq!(m.face_regions(1e-3), (vec![0, 0, 1, 2, 0], 3));
     }
 
     #[test]
