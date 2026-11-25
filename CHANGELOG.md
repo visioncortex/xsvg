@@ -6,6 +6,10 @@ the npm packages and every published crate — and releases together via `script
 
 ## [Unreleased]
 
+### Added
+
+- **Incremental group transforms.** Editors can recompile a passthrough group’s opening tag for a transform-only edit, with whole-fragment fallback when an artboard backdrop depends on the transform. ([009307b](https://github.com/visioncortex/xsvg/commit/009307b))
+
 ### Changed
 
 - **Meshes blend in sRGB by default.** `<x:mesh>` and `<meshgradient>` blend corner colours in sRGB, as SVG, PDF and design tools do, unless `color-interpolation="linearRGB"` asks for linear light, so mid-tones come out darker than before. ([836678a](https://github.com/visioncortex/xsvg/commit/836678a))

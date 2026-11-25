@@ -172,8 +172,9 @@ struct Ctx<'a> {
     /// The unit-span recorder: `Some` only inside a `compile_fragment_spans`
     /// call, where the passthrough child loop of the top-level element notes
     /// where each child's output landed (docs/Incremental.md §9).
-    unit_spans: std::cell::RefCell<Option<Vec<UnitSpan>>>,
+    unit_spans: std::cell::RefCell<Option<Vec<EditSpan>>>,
     record_group_tags: bool,
+    backdrop_starts: &'a [usize],
     unit_container: std::cell::Cell<Option<roxmltree::NodeId>>,
 }
 
@@ -426,8 +427,36 @@ impl<'a> Ctx<'a> {
             stops: std::cell::RefCell::new(None),
             unit_spans: std::cell::RefCell::new(None),
             record_group_tags: false,
+            backdrop_starts: &parsed.backdrop_starts,
             unit_container: std::cell::Cell::new(None),
         }
+    }
+
+    /// The tag must be a separate recorded span. A backdrop below it bakes
+    /// the ancestor transform into a different output range; a display-density
+    /// mesh can likewise bake a group scale into a descendant texture.
+    fn can_patch_group_transform(&self, node: roxmltree::Node) -> bool {
+        if self.rasterize_at_display_resolution.is_some()
+            || !std::ptr::eq(node.document(), self.doc)
+            || !is_unit_container(node)
+            || node.tag_name().name() != "g"
+            || !node.has_children()
+        {
+            return false;
+        }
+        // A nested container with no element children is recorded as a whole unit.
+        if node.parent_element() != Some(self.doc.root_element())
+            && !node.children().any(|child| child.is_element())
+        {
+            return false;
+        }
+        let range = node.range();
+        let first = self
+            .backdrop_starts
+            .partition_point(|&start| start < range.start);
+        self.backdrop_starts
+            .get(first)
+            .is_none_or(|&start| start >= range.end)
     }
 
     /// The element `r` (`#id` or bare id) names, in `node`'s document. A table
@@ -712,10 +741,17 @@ pub(super) fn is_unit_container(node: roxmltree::Node) -> bool {
 /// included, since they precede the element inside its own run of output.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct UnitSpan {
-    /// Only set by compile_fragment_edit_spans, for an opening tag of a group.
-    pub group_open: bool,
     pub source: (usize, usize),
     pub output: (usize, usize),
+}
+
+/// A disjoint output span returned by [`CompileSession::compile_fragment_edit_spans`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct EditSpan {
+    pub span: UnitSpan,
+    /// A group opening tag for a transform-only edit. Otherwise the span
+    /// covers everything emitted by [`CompileSession::compile_unit`].
+    pub group_open: bool,
 }
 
 /// The direct element child of the document root whose source byte range contains
@@ -1000,6 +1036,11 @@ fn artboard_attr(node: roxmltree::Node) -> String {
     s
 }
 
+fn artboard_fill<'a>(node: roxmltree::Node<'a, '_>) -> Option<&'a str> {
+    node.attribute((XSVG_NS, "artboard"))?;
+    node.attribute((XSVG_NS, "fill"))
+}
+
 /// An artboard's backdrop (§5.2): `x:fill` on a `<g x:artboard>` paints its
 /// `x:frame`, as the first child of the group so it sits under everything the
 /// slide draws — the `<rect>` an author would otherwise write by hand, repeating
@@ -1010,8 +1051,7 @@ fn artboard_attr(node: roxmltree::Node) -> String {
 /// `transform="matrix(…)"`. `None` when the group is not an artboard with a
 /// fill; a marker when the frame is missing or the transform cannot be undone.
 fn artboard_backdrop(node: roxmltree::Node, ctx: &Ctx) -> Option<String> {
-    node.attribute((XSVG_NS, "artboard"))?;
-    let fill = node.attribute((XSVG_NS, "fill"))?;
+    let fill = artboard_fill(node)?;
     let Some([x, y, w, h]) = artboard_frame(node) else {
         return Some("<!-- xsvg: x:fill needs a valid x:frame to paint -->".to_string());
     };
@@ -1263,18 +1303,17 @@ fn emit_passthrough(
     if node.has_children() || backdrop.is_some() {
         out.push('>');
         if ctx.record_group_tags
-            && node.has_children()
-            && name == "g"
             && ctx.unit_container.get() == Some(node.id())
-            && std::ptr::eq(node.document(), ctx.doc)
-            && is_unit_container(node)
+            && ctx.can_patch_group_transform(node)
         {
             if let Some(spans) = ctx.unit_spans.borrow_mut().as_mut() {
                 let r = node.range();
-                spans.push(UnitSpan {
+                spans.push(EditSpan {
                     group_open: true,
-                    source: (r.start, r.end),
-                    output: (start, out.len()),
+                    span: UnitSpan {
+                        source: (r.start, r.end),
+                        output: (start, out.len()),
+                    },
                 });
             }
         }
@@ -1373,10 +1412,12 @@ fn emit_children(node: roxmltree::Node, out: &mut String, ctx: &Ctx) {
         if record && child.is_element() && !descend {
             if let Some(spans) = ctx.unit_spans.borrow_mut().as_mut() {
                 let r = child.range();
-                spans.push(UnitSpan {
+                spans.push(EditSpan {
                     group_open: false,
-                    source: (r.start, r.end),
-                    output: (start, out.len()),
+                    span: UnitSpan {
+                        source: (r.start, r.end),
+                        output: (start, out.len()),
+                    },
                 });
             }
         }

@@ -420,17 +420,27 @@ recursive unit walk and span recording. A top-level element that is not such a c
   recorder is `None` on every other compile). Empty when the top-level element is its own unit. The
   bytes between spans are the container's own — its tag, backdrop, inter-child whitespace, closing
   tag — and a host leaves them alone.
+- `compile_fragment_edit_spans(offset) → (fragment, [EditSpan { span, group_open }])`:
+  the same markup and whole units, interleaved with eligible group opening tags in output order.
+  Each tag ends just after its opening `>`. A group containing an authored artboard fill,
+  including its own, has no opening-tag span: the generated backdrop uses the inverse of every
+  ancestor transform. Groups inside that artboard can still qualify. Display-resolution sessions
+  omit all opening-tag spans because a group scale can change descendant mesh textures.
+- `compile_group_open(source_start) → String`: at an eligible opening-tag span, returns its exact
+  bytes, otherwise an error. Use this only when the group's unprefixed `transform` is its sole edit.
 - `unit_dependents(seeds) → [unit ranges]`: `dependents` at unit granularity. The top-level scan
   only looks *between* top-level elements, so it could not say that `<x:offset in="#w">` beside the
   `<x:warp id="w">` it traces must re-emit when the warp's word changes; the unit scan does. Ids
   inside an included unit go live, the `<x:import>` namespace edge holds, seeds are excluded.
 
-**Host protocol.** An edit inside a unit: `compile_unit` it and splice its span, then `unit_dependents`
-and splice those. An edit to the container's own tag or attributes — `x:layer`/`x:order` on a child,
-`x:hidden`, `x:fill`, `font-family`, `x:font`, `transform` — re-assembles the parent: compile the
-fragment with spans (it changes the backdrop, the order, or what every child inherits). A unit
-added with an `id` forces a full render, as a top-level element with one does. The §2 fallbacks
-apply unchanged.
+**Host protocol.** For an edit inside a unit, splice its `compile_unit` output and recompile its
+`unit_dependents`. For a transform-only group edit with a cached opening-tag span, splice the
+new opening tag and run the same dependency closure: an offset, connector or clip elsewhere
+can bake geometry from a descendant ID. If the group lacks a tag span, recompile its whole unit
+when available, otherwise the fragment. Refresh fragment spans for structural edits, artboard
+fill changes and edits that affect inherited lowering (mesh paint, font, `color-interpolation`,
+`style`) or placement in the parent (`x:layer`, `x:order`, `x:hidden`). A unit added with
+an `id` forces a full render, as a top-level element with one does. The §2 fallbacks apply unchanged.
 
 **Invariants, pinned over every dataset sample.** The structural one
 (`units_are_verbatim_slices_of_their_fragment_over_the_dataset`, sourcemap off and on): each unit's

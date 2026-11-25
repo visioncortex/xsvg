@@ -908,3 +908,76 @@ fn a_swatch_is_refused_where_there_is_no_mesh_to_show() {
     assert!(err(listed[1].0).contains("no extent"));
     assert!(err(listed[2].0).contains("nothing to draw"));
 }
+
+#[test]
+fn group_open_matches_its_recorded_bytes_and_legacy_units_stay_whole() {
+    let src = r##"<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="https://xsvg.visioncortex.org"><g id="root"><g id="front" x:layer="foreground" transform="rotate(15)" aria-label="café &amp; tea"><circle r="4"/></g><g id="frame" x:artboard="Unpainted" x:frame="0 0 80 60"><path d="M0 0L1 1"/></g><g id="empty"> </g></g></svg>"##;
+    let top = src.find("<g").unwrap();
+    for keyed in [false, true] {
+        let platform = platform(keyed, false);
+        for sourcemap in [false, true] {
+            let session = platform.session(src, "fast", sourcemap, "").unwrap();
+            let (fragment, parts) = session.compile_fragment_edit_spans(top).unwrap();
+            let (legacy, units) = session.compile_fragment_spans(top).unwrap();
+            assert_eq!(fragment, legacy);
+            let mut opens = Vec::new();
+            let mut whole = Vec::new();
+            let mut end = 0;
+            for part in parts {
+                let xsvg_core::UnitSpan { source, output } = part.span;
+                assert!(end <= output.0);
+                end = output.1;
+                if part.group_open {
+                    assert_eq!(
+                        session.compile_group_open(source.0).unwrap(),
+                        fragment[output.0..output.1]
+                    );
+                    opens.push(source.0);
+                } else {
+                    whole.push(xsvg_core::UnitSpan { source, output });
+                }
+            }
+            assert_eq!(whole, units);
+            assert_eq!(
+                opens,
+                [
+                    top,
+                    src.find("<g id=\"frame\"").unwrap(),
+                    src.find("<g id=\"front\"").unwrap()
+                ]
+            );
+            assert!(session
+                .compile_group_open(src.find("<g id=\"empty\"").unwrap())
+                .is_err());
+        }
+    }
+}
+
+#[test]
+fn backdrop_ancestors_and_display_density_decline_group_open_patches() {
+    let src = r##"<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="https://xsvg.visioncortex.org"><g id="outer"><g id="board" x:artboard="A" x:frame="0 0 80 60" x:fill="#abc"><g id="content"><circle r="4"/></g></g><g id="filtered" filter="blur(2)"><g id="inside"><rect width="1" height="1"/></g></g></g></svg>"##;
+    let start = |id| src.find(&format!("<g id=\"{id}\"")).unwrap();
+    let platform = platform(true, false);
+    for density in [None, Some(2.0)] {
+        let session = platform
+            .session(src, "fast", true, "")
+            .unwrap()
+            .with_display_resolution(density)
+            .unwrap();
+        let (_, parts) = session.compile_fragment_edit_spans(start("outer")).unwrap();
+        let opens: Vec<_> = parts
+            .iter()
+            .filter(|p| p.group_open)
+            .map(|p| p.span.source.0)
+            .collect();
+        for id in ["outer", "board", "content", "filtered", "inside"] {
+            let eligible = id == "content" && density.is_none();
+            assert_eq!(opens.contains(&start(id)), eligible, "{id}");
+            assert_eq!(
+                session.compile_group_open(start(id)).is_ok(),
+                eligible,
+                "{id}"
+            );
+        }
+    }
+}

@@ -78,6 +78,8 @@ pub(super) struct Parsed<'a> {
     pub(super) imports: ImportTable,
     /// `id` → node, first declaration wins (what a document-order scan finds).
     pub(super) ids: HashMap<String, roxmltree::NodeId>,
+    /// Document-ordered offsets of authored artboard fills, for subtree range queries.
+    pub(super) backdrop_starts: Vec<usize>,
 }
 
 impl<'a> Parsed<'a> {
@@ -88,9 +90,13 @@ impl<'a> Parsed<'a> {
         let theme = Theme::load(&doc);
         let imports = load_imports(&doc);
         let mut ids = HashMap::new();
+        let mut backdrop_starts = Vec::new();
         // an `<x:doc>` island's ids do not exist to the compiler (§4.4): they can be
         // neither referenced nor shadow a real element's
         for n in super::visible(doc.root()) {
+            if super::artboard_fill(n).is_some() {
+                backdrop_starts.push(n.range().start);
+            }
             if let Some(id) = n.attribute("id") {
                 ids.entry(id.to_string()).or_insert_with(|| n.id());
             }
@@ -100,6 +106,7 @@ impl<'a> Parsed<'a> {
             theme,
             imports,
             ids,
+            backdrop_starts,
         })
     }
 
@@ -209,7 +216,7 @@ impl<'a> Parsed<'a> {
         sourcemap: bool,
         base: &str,
         record_group_tags: bool,
-    ) -> Result<(String, Vec<super::UnitSpan>), String> {
+    ) -> Result<(String, Vec<super::EditSpan>), String> {
         let node = top_level_at(&self.doc, offset)
             .ok_or_else(|| format!("no top-level element at byte offset {offset}"))?;
         let mut ctx = Ctx::new(backend, quality, sourcemap, base, self);
@@ -942,47 +949,52 @@ impl<'a, P: Host> CompileSession<'a, P> {
         &self,
         offset: usize,
     ) -> Result<(String, Vec<super::UnitSpan>), String> {
-        self.parsed().compile_fragment_spans(
+        let (fragment, spans) = self.parsed().compile_fragment_spans(
             offset,
             &self.backend(),
             self.quality,
             self.sourcemap,
             &self.base,
             false,
-        )
+        )?;
+        Ok((fragment, spans.into_iter().map(|edit| edit.span).collect()))
     }
 
-    /// As compile_fragment_spans, including disjoint opening-tag spans for groups
-    /// whose children are independently compiled. Used by incremental editors.
+    /// Like [`Self::compile_fragment_spans`], with additional opening-tag spans
+    /// eligible for transform-only edits. See [`Self::compile_group_open`] for
+    /// the host protocol. Display-resolution rendering returns only whole units.
     pub fn compile_fragment_edit_spans(
         &self,
         offset: usize,
-    ) -> Result<(String, Vec<super::UnitSpan>), String> {
+    ) -> Result<(String, Vec<super::EditSpan>), String> {
         self.parsed().compile_fragment_spans(
             offset,
             &self.backend(),
             self.quality,
             self.sourcemap,
             &self.base,
-            // A group scale can change a descendant mesh texture at export density.
-            self.rasterize_at_display_resolution.is_none(),
+            true,
         )
     }
 
-    /// Re-emit just the opening tag of a group at an edit-span boundary.
+    /// Re-emit the opening tag at an eligible group's source start. Its bytes
+    /// equal the corresponding opening-tag span in the current fragment.
+    ///
+    /// Splicing this tag requires a cached opening-tag span and a change to
+    /// the group's unprefixed `transform` alone. The caller must also recompile
+    /// [`Self::unit_dependents`], including references to descendants. Inherited
+    /// paint, fonts and styles can change child output; ordering or visibility
+    /// changes can also change the parent's output. Recompile the fragment for
+    /// those edits. A group enclosing an artboard fill (including its own), or
+    /// a session using display-resolution textures, declines this query.
     pub fn compile_group_open(&self, offset: usize) -> Result<String, String> {
         let parsed = self.parsed();
-        let node = parsed
-            .unit_at(offset)
-            .filter(|n| {
-                n.range().start == offset
-                    && super::is_unit_container(*n)
-                    && n.tag_name().name() == "g"
-                    && n.has_children()
-            })
-            .ok_or_else(|| format!("no independent group at byte offset {offset}"))?;
         let backend = self.backend();
         let ctx = Ctx::new(&backend, self.quality, self.sourcemap, &self.base, parsed);
+        let node = parsed
+            .unit_at(offset)
+            .filter(|n| n.range().start == offset && ctx.can_patch_group_transform(*n))
+            .ok_or_else(|| format!("no transform-only group span at byte offset {offset}"))?;
         let mut out = String::new();
         super::emit_open_attrs(node, "g", &mut out, false, &[], &ctx);
         out.push('>');
