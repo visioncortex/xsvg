@@ -89,14 +89,21 @@ impl Measurer for Native {
         let asc = f.ascender() as f64 * s;
         let desc = -(f.descender() as f64) * s; // descender is negative; report magnitude
         let pos = |v: f64, d: f64| if v > 0.0 { v } else { d };
+        // Some fonts have an OS/2 cap height in the wrong units. Match the
+        // canvas measurer's visible capital H when that metric looks suspect.
+        let declared = f.capital_height().map(|v| f64::from(v) * s);
+        let cap_height = declared
+            .filter(|v| (0.4 * size..=size).contains(v))
+            .or_else(|| {
+                let glyph = f.glyph_index('H')?;
+                f.glyph_bounding_box(glyph).map(|bounds| f64::from(bounds.y_max) * s)
+            })
+            .or(declared)
+            .unwrap_or(default.cap_height);
         FontMetrics {
             ascent: pos(asc, default.ascent),
             descent: pos(desc, default.descent),
-            cap_height: f
-                .capital_height()
-                .map(|v| v as f64 * s)
-                .filter(|v| *v > 0.0)
-                .unwrap_or(default.cap_height),
+            cap_height: pos(cap_height, default.cap_height),
             x_height: f
                 .x_height()
                 .map(|v| v as f64 * s)

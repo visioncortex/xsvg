@@ -19,6 +19,7 @@ export interface Font {
   };
   names: { fontFamily?: Record<string, string>; preferredFamily?: Record<string, string> };
   getAdvanceWidth(text: string, fontSize: number): number;
+  charToGlyph(char: string): { index: number; getBoundingBox(): { y2: number } };
   /** Visits each shaped glyph with its pen x; returns the run's advance. */
   forEachGlyph(
     t: string,

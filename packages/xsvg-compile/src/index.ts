@@ -101,7 +101,12 @@ function metrics(fonts: FontDb, fontCss: string): number[] {
   const font = fonts.resolve(firstFamily(family), style);
   if (!font) return [];
   const s = size / font.unitsPerEm;
-  const cap = font.tables.os2?.sCapHeight;
+  let cap = font.tables.os2?.sCapHeight;
+  if (!(cap && cap >= 0.4 * font.unitsPerEm && cap <= font.unitsPerEm)) {
+    const glyph = font.charToGlyph("H");
+    const top = glyph.index ? glyph.getBoundingBox().y2 : 0;
+    if (top > 0) cap = top;
+  }
   const ex = font.tables.os2?.sxHeight;
   // [ascent, descent(+), capHeight, xHeight, underlineTop(+ below), underlineThickness,
   // strikeCenter(+ above), strikeThickness]; 0/absent → the Rust side uses its defaults.
