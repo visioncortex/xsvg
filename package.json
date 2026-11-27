@@ -26,6 +26,8 @@
     "check:mesh": "cargo build --release -p xsvg-cli && node scripts/mesh-raster-check.mjs",
     "check:viewport": "cargo build --release -p xsvg-cli && node scripts/viewport-raster-check.mjs",
     "check:outline": "cargo build --release -p xsvg-cli && node scripts/outline-raster-check.mjs",
+    "check:vstroke": "cargo build --release -p xsvg-cli && node scripts/vstroke-raster-check.mjs",
+    "fuzz:vstroke": "cargo run --release -p xsvg-core --example vstroke_fuzz -- --seed 1 --count 200000 --budget-secs 300 --mem-mib 1024 --out target/vstroke-fuzz",
     "fuzz:path-ops": "cargo run --release -p xsvg-path-ops --features diagnostics --example fuzz -- run --seed 1 --count 5000 --budget-secs 300 --mem-mib 1024 --out target/path-ops-fuzz",
     "check:path-ops": "cargo run --release -p xsvg-path-ops --features diagnostics --example fuzz -- run --seed 1 --count 3000 --budget-secs 240 --mem-mib 1024 --out target/path-ops-check --fail-on panic,timeout,oom,crash,pixel,area,preserve,sliver,dup-points,nan",
     "check:incremental": "npm run wasm:node && npm -w @visioncortex/xsvg-compile run build && node --experimental-strip-types scripts/incremental-check.mjs",
