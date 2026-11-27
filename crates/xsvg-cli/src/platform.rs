@@ -96,7 +96,8 @@ impl Measurer for Native {
             .filter(|v| (0.4 * size..=size).contains(v))
             .or_else(|| {
                 let glyph = f.glyph_index('H')?;
-                f.glyph_bounding_box(glyph).map(|bounds| f64::from(bounds.y_max) * s)
+                f.glyph_bounding_box(glyph)
+                    .map(|bounds| f64::from(bounds.y_max) * s)
             })
             .or(declared)
             .unwrap_or(default.cap_height);
