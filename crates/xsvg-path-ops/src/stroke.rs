@@ -5,7 +5,7 @@ use std::fmt::Write;
 /// Fit an open sampled stroke in its own coordinate system. Adjacent chunks
 /// share both a sample and a tangent so long strokes join smoothly.
 pub fn fit_stroke(xy: &[f64], tolerance: f64) -> Option<String> {
-    if xy.len() % 2 != 0 || !tolerance.is_finite() || tolerance <= 0.0 {
+    if !xy.len().is_multiple_of(2) || !tolerance.is_finite() || tolerance <= 0.0 {
         return None;
     }
     let mut points = Vec::with_capacity(xy.len() / 2);
