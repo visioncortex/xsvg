@@ -11,6 +11,7 @@ pub mod filter;
 pub mod offset;
 pub mod spline;
 pub mod text;
+pub mod vstroke;
 pub mod warp;
 
 // The document compiler: parse xsvg/SVG, run the lowering passes, emit plain SVG. Behind
@@ -62,6 +63,7 @@ pub use compile::plugin::{
 pub use filter::*;
 pub use offset::*;
 pub use text::*;
+pub use vstroke::{vstroke_outline_svg_path, vstroke_svg_path, VCap, VJoin, VStrokeStyle};
 pub use warp::*;
 #[cfg(feature = "compile")]
 pub use xsvg_schema::{ElementSpec, ParamKind, ParamSpec};

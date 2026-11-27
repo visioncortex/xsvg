@@ -500,7 +500,10 @@ impl<'a> Parsed<'a> {
                 }
             }
             Convertible::Shape => {
-                if !super::emit_shape_as_path(node, &mut out, &ctx) {
+                // a variable-width stroke (§7.10) converts to its outline
+                if !super::vstroke::emit_vstroke_as_path(node, &mut out, &ctx)
+                    && !super::emit_shape_as_path(node, &mut out, &ctx)
+                {
                     return Err(super::ToPathError::limit(format!(
                         "<{name}> has no geometry"
                     )));

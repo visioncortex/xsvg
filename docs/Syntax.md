@@ -24,8 +24,8 @@ attribute*, and nothing you add can break the file.
 | Kind | Rule | Examples |
 |---|---|---|
 | Reviving a real SVG/CSS name | use it **exactly, unprefixed** | `inline-size`, `text-wrap`, `line-height`, `<textArea>`, `<meshgradient>` |
-| New **attribute** on a standard SVG element | **`x:`-prefixed** (collision-proof, clearly an extension) | `<text x:fit="shrink">`, `<path x:width-profile="…">` |
-| New **element** | **`x:`-prefixed** (a dumb viewer skips it; the compiler recognizes it) | `<x:textbox>`, `<x:vstroke>`, `<x:mesh>`, `<x:boolean>` |
+| New **attribute** on a standard SVG element | **`x:`-prefixed** (collision-proof, clearly an extension) | `<text x:fit="shrink">`, `<path x:w="2 30">` |
+| New **element** | **`x:`-prefixed** (a dumb viewer skips it; the compiler recognizes it) | `<x:textbox>`, `<x:offset>`, `<x:mesh>`, `<x:boolean>` |
 | Attributes **inside** an `x:` element | **plain/unprefixed** — we own the element, no ambiguity | `<x:textbox padding="8" align="center">` |
 
 ### Degradation contract — what a plain SVG viewer does with raw xsvg
@@ -33,7 +33,7 @@ attribute*, and nothing you add can break the file.
 | You wrote | Plain SVG viewer | xsvg compiler |
 |---|---|---|
 | Unknown attr on a **known** element (`inline-size`, `x:fit`) | **ignores the attr** → still renders the element (e.g. text shows, just unwrapped/unfit) | applies it (wraps / fits) |
-| Unknown **element** — `x:`-namespaced (`<x:vstroke>`) *or* a revived-but-unsupported SVG element (`<textArea>`) | **skips it** → its content does **not** render | lowers it to plain SVG |
+| Unknown **element** — `x:`-namespaced (`<x:offset>`) *or* a revived-but-unsupported SVG element (`<textArea>`) | **skips it** → its content does **not** render | lowers it to plain SVG |
 | Everything else | renders normally | passes through |
 
 **Degradation isn't uniform — it tracks the ladder rung** (see below). Attribute-only extensions
@@ -169,7 +169,7 @@ Three shaping controls, usable on `<text inline-size>`, `<textArea>`, and `<x:te
 
 These are genuinely-new concepts, so they're `x:` elements with unprefixed inner attributes. Syntax
 sketches live in [Plan.md](Plan.md):
-- **`<x:vstroke>`** — variable-width strokes ([§2.3](Plan.md))
+- **`x:w`** on a path — variable-width strokes ([Specification §7.10](Specification.md))
 - **`<x:mesh>`** — Coons/tensor mesh gradients with transparency ([§2.4](Plan.md)); also a paint a shape, a boolean or text may name as `fill="url(#mesh)"` or `stroke="url(#mesh)"`, in user space or (`units="objectBoundingBox"`) fractions of the painted box ([§8.2](Specification.md))
 - **`<x:boolean op="…">`** — live boolean shape operators ([§2.5](Plan.md))
 - **`<x:connector from to route arrow>`** — lines routed between two elements' boxes ([§7.6](Specification.md))

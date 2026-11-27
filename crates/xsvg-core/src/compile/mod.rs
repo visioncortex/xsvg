@@ -1243,6 +1243,11 @@ fn serialize(node: roxmltree::Node, out: &mut String, is_root: bool, ctx: &Ctx) 
         return;
     }
 
+    // a stroke whose width varies along the path (§7.10) lowers to its outline
+    if !is_root && vstroke::emit_vstroke(node, out, ctx) {
+        return;
+    }
+
     if name == "text" && node.attribute("inline-size").is_some() {
         emit_inline_size_text(node, out, ctx);
         return;
@@ -1937,6 +1942,8 @@ pub use mesh_fit::{FittedMesh, MeshCache, MeshFits, MeshKey, NoMeshCache};
 mod mesh_texture;
 use mesh::*;
 mod pathops;
+/// `x:w`: variable-width strokes lowered to outlines (§7.10).
+mod vstroke;
 use pathops::*;
 pub use pathops::{BooleanOperand, BooleanOperands};
 pub mod elements;

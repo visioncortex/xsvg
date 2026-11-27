@@ -576,7 +576,7 @@ const MAX_DASHES: f64 = 20_000.0;
 /// The attributes that say how a shape is painted. They go on the one path
 /// that carries what is left of the element's own paint; everything else
 /// (identity, transform, opacity, clipping, effects) goes on the group.
-const PAINT_ATTRS: &[&str] = &[
+pub(super) const PAINT_ATTRS: &[&str] = &[
     "fill",
     "fill-opacity",
     "fill-rule",
@@ -599,7 +599,7 @@ const PAINT_ATTRS: &[&str] = &[
 ];
 
 /// A basic shape's own geometry attributes: consumed into the path.
-const SHAPE_GEOMETRY: &[&str] = &[
+pub(super) const SHAPE_GEOMETRY: &[&str] = &[
     "d", "x", "y", "width", "height", "cx", "cy", "r", "rx", "ry", "points", "x1", "y1", "x2", "y2",
 ];
 
@@ -902,7 +902,7 @@ pub(super) fn emit_mesh_paint(node: roxmltree::Node, out: &mut String, ctx: &Ctx
 }
 
 /// ` name="value"`, escaped.
-fn push_attr(out: &mut String, name: &str, value: &str) {
+pub(super) fn push_attr(out: &mut String, name: &str, value: &str) {
     out.push(' ');
     out.push_str(name);
     out.push_str("=\"");
@@ -930,6 +930,10 @@ fn stroke_outline(
             .filter(|v| v.is_finite())
             .unwrap_or(default)
     };
+    // a variable-width stroke (§7.10) is its own outline
+    if let Some(outline) = super::vstroke::variable_stroke(node, d, ctx) {
+        return outline.map(|d| (!d.is_empty()).then_some(d));
+    }
     let width = num("stroke-width", 1.0);
     if width <= 0.0 {
         return Ok(None);

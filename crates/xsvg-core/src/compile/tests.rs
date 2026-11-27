@@ -1209,7 +1209,10 @@ fn lowered_svg_artboard_keeps_its_identity_on_the_viewport() {
     );
     let out = compile_test(&svg);
     let doc = roxmltree::Document::parse(&out).unwrap();
-    let board = doc.descendants().find(|n| n.has_attribute("data-xsvg-viewport")).unwrap();
+    let board = doc
+        .descendants()
+        .find(|n| n.has_attribute("data-xsvg-viewport"))
+        .unwrap();
     assert_eq!(board.attribute("data-xsvg-artboard"), Some("Slide"));
 }
 
@@ -13649,4 +13652,305 @@ fn mesh_paint_lowering_survives_arbitrary_stroke_styles() {
             "round {round}: {source}\n{out}"
         );
     }
+}
+
+// ── §7.10 variable-width strokes ────────────────────────────────────────────
+
+/// Whether the nonzero fill of the first `d` after `marker` in `out` holds
+/// the point.
+fn vstroke_fills(out: &str, marker: &str, x: f64, y: f64) -> bool {
+    use crate::kurbo::{BezPath, Point, Shape};
+    let at = out
+        .find(marker)
+        .unwrap_or_else(|| panic!("{marker} in {out}"));
+    let k = out[at..].find(" d=\"").unwrap() + at + 4;
+    let d = &out[k..k + out[k..].find('"').unwrap()];
+    BezPath::from_svg(d).unwrap().winding(Point::new(x, y)) != 0
+}
+
+#[test]
+fn a_variable_width_stroke_lowers_to_one_filled_outline() {
+    let out = compile_test(&format!(
+        r##"{XW}<path id="s" class="ink" transform="translate(5 5)" d="M0 0L100 0" x:w="4 40" fill="none" stroke="#1657b5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".5" opacity=".8"/></svg>"##
+    ));
+    // one path: the stroke's paint as its fill, the element's identity kept,
+    // nothing left of the stroke or of the extension
+    assert_eq!(out.matches("<path").count(), 1, "{out}");
+    assert!(!out.contains("<g"), "{out}");
+    for kept in [
+        r#"id="s""#,
+        r#"class="ink""#,
+        r#"transform="translate(5 5)""#,
+        r#"opacity=".8""#,
+        r##"fill="#1657b5""##,
+        r#"fill-opacity=".5""#,
+        r#"fill-rule="nonzero""#,
+        r#"stroke="none""#,
+    ] {
+        assert!(out.contains(kept), "{kept}: {out}");
+    }
+    for gone in [
+        "x:w",
+        " w=",
+        "stroke-width",
+        "stroke-linecap",
+        "stroke-opacity",
+    ] {
+        assert!(!out.contains(gone), "{gone}: {out}");
+    }
+    // one closed contour, and it is the taper: 2 wide at the start, 20 at the end
+    let k = out.find(" d=\"").unwrap() + 4;
+    let d = &out[k..k + out[k..].find('"').unwrap()];
+    assert_eq!(
+        (d.matches('M').count(), d.matches('Z').count()),
+        (1, 1),
+        "{d}"
+    );
+    assert!(vstroke_fills(&out, "<path", 2.0, 1.5) && !vstroke_fills(&out, "<path", 2.0, 3.5));
+    assert!(vstroke_fills(&out, "<path", 98.0, 18.0) && !vstroke_fills(&out, "<path", 98.0, 22.0));
+    assert!(vstroke_fills(&out, "<path", 115.0, 0.0), "the round cap");
+}
+
+#[test]
+fn a_variable_width_stroke_keeps_the_fill_under_it() {
+    let out = compile_test(&format!(
+        r##"{XW}<path id="s" d="M0 0L100 0L100 80Z" x:w="2 20 2" fill="#f4d03f" fill-opacity=".9" fill-rule="evenodd" stroke="#222" filter="url(#f)"/></svg>"##
+    ));
+    // a group carrying the element, the fill as the path it was, the stroke over it
+    assert!(out.contains(r#"<g id="s" filter="url(#f)">"#), "{out}");
+    assert!(
+        out.contains(r##"<path fill="#f4d03f" fill-opacity=".9" fill-rule="evenodd" stroke="none" d="M0 0L100 0L100 80Z"/>"##),
+        "{out}"
+    );
+    // the stroke is opaque whatever the fill's opacity, and nonzero whatever its rule
+    assert!(
+        out.contains(
+            r##"<path fill="#222" fill-opacity="1" fill-rule="nonzero" stroke="none" d="M"##
+        ),
+        "{out}"
+    );
+    assert!(out.ends_with("</g></svg>"), "{out}");
+    // a closed path: still one contour, with the miter at the wide corner
+    assert!(
+        vstroke_fills(&out, r##"fill="#222""##, 108.0, -8.0),
+        "{out}"
+    );
+    assert!(
+        !vstroke_fills(&out, r##"fill="#222""##, 80.0, 30.0),
+        "the inside"
+    );
+    // no fill attribute is SVG's black fill, so it is still drawn
+    let bare = compile_test(&format!(
+        r##"{XW}<path d="M0 0L100 0L100 80Z" x:w="2 20 2" stroke="red"/></svg>"##
+    ));
+    assert!(
+        bare.contains(r#"<g><path stroke="none" d="M0 0L100 0L100 80Z"/>"#),
+        "{bare}"
+    );
+}
+
+#[test]
+fn a_variable_width_stroke_reads_paint_as_svg_does() {
+    // from `style`, which wins over the attribute, and from an ancestor
+    let out = compile_test(&format!(
+        r##"{XW}<g stroke="blue" stroke-linecap="round" fill="none"><path d="M0 0L50 0" x:w="10" style="stroke:#0a0;mix-blend-mode:multiply" stroke="red"/><line x1="0" y1="20" x2="50" y2="20" x:w="2 10"/></g></svg>"##
+    ));
+    assert!(
+        out.contains(r##"<path style="mix-blend-mode:multiply" fill="#0a0""##),
+        "{out}"
+    );
+    assert!(
+        out.contains(r#"<line"#) || out.contains(r#"<path fill="blue""#),
+        "{out}"
+    );
+    assert!(
+        out.contains(r#"<path fill="blue" fill-rule="nonzero" stroke="none""#),
+        "{out}"
+    );
+    // the inherited round cap reaches both
+    assert!(vstroke_fills(&out, r##"fill="#0a0""##, -4.0, 0.0), "{out}");
+    assert!(vstroke_fills(&out, r#"fill="blue""#, 54.0, 20.0), "{out}");
+    // a polyline is open, a polygon closed
+    let out = compile_test(&format!(
+        r##"{XW}<polyline points="0,0 50,0 50,50" x:w="4" fill="none" stroke="#111"/><polygon points="100,0 150,0 150,50" x:w="4" fill="none" stroke="#222"/></svg>"##
+    ));
+    assert!(
+        !vstroke_fills(&out, r##"fill="#111""##, 25.0, 25.0),
+        "{out}"
+    );
+    assert!(
+        vstroke_fills(&out, r##"fill="#222""##, 125.0, 25.0),
+        "the closing side: {out}"
+    );
+}
+
+#[test]
+fn a_variable_width_stroke_with_nothing_to_vary_is_left_alone() {
+    // no stroke: the path as authored, the attribute consumed
+    let out = compile_test(&format!(
+        r##"{XW}<path d="M0 0L9 0" x:w="2 8" fill="red"/></svg>"##
+    ));
+    assert!(out.contains(r#"<path d="M0 0L9 0" fill="red"/>"#), "{out}");
+    let out = compile_test(&format!(
+        r##"{XW}<path d="M0 0L9 0" x:w="2 8" stroke="none"/></svg>"##
+    ));
+    assert!(
+        out.contains(r#"<path d="M0 0L9 0" stroke="none"/>"#),
+        "{out}"
+    );
+    // unreadable widths: a marker, and the constant stroke a plain viewer draws
+    let out = compile_test(&format!(
+        r##"{XW}<path d="M0 0L9 0" x:w="thick" stroke="red" stroke-width="2"/></svg>"##
+    ));
+    assert!(
+        out.contains("<!-- xsvg: x:w needs a list of widths"),
+        "{out}"
+    );
+    assert!(
+        out.contains(r#"<path d="M0 0L9 0" stroke="red" stroke-width="2"/>"#),
+        "{out}"
+    );
+    // a shape with no anchors to pair widths with keeps its stroke
+    let out = compile_test(&format!(
+        r##"{XW}<circle r="5" x:w="1 4" stroke="red"/></svg>"##
+    ));
+    assert!(out.contains(r#"<circle r="5" stroke="red"/>"#), "{out}");
+    // a clip takes the path's own geometry, not the stroke's
+    let out = compile_test(&format!(
+        r##"{XW}<clipPath id="c"><path d="M0 0L9 0L9 9Z" x:w="2 8 2" stroke="red"/></clipPath></svg>"##
+    ));
+    assert!(
+        out.contains(r#"d="M0 0L9 0L9 9Z""#) && !out.contains("nonzero"),
+        "{out}"
+    );
+}
+
+#[test]
+fn a_variable_width_stroke_compiles_at_every_quality() {
+    for quality in ["fast", "balanced", "highest"] {
+        let src = format!(
+            r##"{XW}<path d="M0 0C40 -40 60 40 100 0" x:w="2, 24" fill="none" stroke="#000" stroke-linejoin="round" stroke-linecap="round"/></svg>"##
+        );
+        let out = compile_impl(&src, quality, false, &Mono, &NoShaper, &NoOutliner).unwrap();
+        assert!(vstroke_fills(&out, "<path", 50.0, 0.0), "{quality}: {out}");
+        assert!(
+            vstroke_fills(&out, "<path", 110.0, 0.0),
+            "{quality}: the wide end's cap"
+        );
+        assert!(
+            !vstroke_fills(&out, "<path", -6.0, 0.0),
+            "{quality}: past the fine end"
+        );
+    }
+}
+
+#[test]
+fn a_mesh_stroke_takes_the_variable_width_outline() {
+    let mk = |w: &str| {
+        compile_test(&format!(
+            r##"{XW}<x:mesh id="m" x="0" y="-30" width="100" height="60" cols="1" rows="1" fill="#f00 #00f #f00 #00f"/><path d="M0 0L100 0" {w} fill="none" stroke="url(#m)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>"##
+        ))
+    };
+    let (plain, varied) = (mk(""), mk(r#"x:w="4 40""#));
+    // the stroke's clip region is the taper, not the constant stroke
+    assert!(
+        plain.contains("x-mgs-") && varied.contains("x-mgs-"),
+        "{varied}"
+    );
+    assert!(
+        vstroke_fills(&varied, "<clipPath id=\"x-mgs-", 98.0, 18.0),
+        "{varied}"
+    );
+    assert!(
+        !vstroke_fills(&plain, "<clipPath id=\"x-mgs-", 98.0, 18.0),
+        "{plain}"
+    );
+}
+
+#[test]
+fn convert_to_path_outlines_a_variable_width_stroke() {
+    let src = format!(
+        r##"{XW}<x:theme><x:color name="ink" value="#123"/></x:theme><path id="s" x:label="brush" x:order="2" d="M0 0L80 60L80 0L0 60" x:w="12 24 6 18" fill="none" stroke="var(ink)" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".5" filter="blur(2px)"/><g id="grp"><polygon points="0,0 100,0 100,80" x:w="2 20 2" fill="#f4d03f" stroke="#222"/><rect width="5" height="5"/></g><path id="plain" d="M0 0L9 0" x:w="4" fill="red"/></svg>"##
+    );
+    let out = to_path_at(&src, "<path id=\"s\"").unwrap();
+    // source: one plain path, the paint with its token, the filter as written,
+    // the editor's own attributes kept, the widths and stroke properties spent
+    assert!(out.starts_with("<path ") && out.ends_with("/>"), "{out}");
+    assert_eq!(out.matches("<path").count(), 1, "{out}");
+    for kept in [
+        r#"id="s""#,
+        r#"x:label="brush""#,
+        r#"x:order="2""#,
+        r#"fill="var(ink)""#,
+        r#"fill-opacity=".5""#,
+        r#"filter="blur(2px)""#,
+        r#"stroke="none""#,
+    ] {
+        assert!(out.contains(kept), "{kept}: {out}");
+    }
+    for gone in [
+        "x:w=",
+        "stroke-linecap",
+        "stroke-opacity",
+        "<!--",
+        "<filter",
+    ] {
+        assert!(!out.contains(gone), "{gone}: {out}");
+    }
+    // a clean outline: no arcs, curves in it, and the crossing's hole a loop
+    // of its own rather than an overlap
+    let k = out.find(" d=\"").unwrap() + 4;
+    let d = &out[k..k + out[k..].find('"').unwrap()];
+    assert!(!d.contains(['A', 'a']) && d.contains(['C', 'c']), "{d}");
+    assert_eq!(d.matches(['M', 'm']).count(), 2, "{d}");
+    let outline = crate::kurbo::BezPath::from_svg(d).unwrap();
+    use crate::kurbo::{Point, Shape};
+    assert_eq!(
+        outline.winding(Point::new(80.0, 0.0)).abs(),
+        1,
+        "one layer: {d}"
+    );
+    assert_eq!(outline.winding(Point::new(68.0, 30.0)), 0, "the hole: {d}");
+    // the same region the render fills
+    let rendered = compile_test(&src);
+    for (x, y) in [
+        (40.0, 30.0),
+        (80.0, 30.0),
+        (-5.0, 0.0),
+        (50.0, 5.0),
+        (20.0, 40.0),
+    ] {
+        assert_eq!(
+            outline.winding(Point::new(x, y)) != 0,
+            vstroke_fills(&rendered, "<path id=\"s\"", x, y),
+            "({x}, {y})"
+        );
+    }
+    // inside a group, with its fill under it; the group's other children convert too
+    let out = to_path_at(&src, "<g id=\"grp\"").unwrap();
+    assert!(
+        out.contains(r##"<g><path fill="#f4d03f" stroke="none" d="M0,0 L100,0 L100,80 Z"/><path fill="#222" fill-rule="nonzero" stroke="none" d=""##),
+        "{out}"
+    );
+    assert!(
+        out.starts_with(r#"<g id="grp">"#) && !out.contains("x:w="),
+        "{out}"
+    );
+    // a polygon stroked with miters is straight sides: no curves invented
+    let k = out.find(r##"fill="#222""##).unwrap();
+    let k = out[k..].find(" d=\"").unwrap() + k + 4;
+    let d = &out[k..k + out[k..].find('"').unwrap()];
+    assert!(!d.contains(['C', 'c', 'Q', 'q']), "{d}");
+    // to_spline takes the same outline
+    let spline = to_spline_at(&src, "<path id=\"s\"").unwrap();
+    assert!(
+        spline.contains(r#"fill="var(ink)""#) && !spline.contains("x:w="),
+        "{spline}"
+    );
+    // nothing to outline: the path as it is, its widths still live
+    let out = to_path_at(&src, "<path id=\"plain\"").unwrap();
+    assert!(
+        out.contains(r#"x:w="4""#) && out.contains(r#"d="M0 0L9 0""#),
+        "{out}"
+    );
 }

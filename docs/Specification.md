@@ -30,7 +30,7 @@ as `<svg>`). Naming rules:
 |---|---|
 | A name SVG/CSS already defines | use it **unprefixed**, with SVG/CSS semantics (`inline-size`, `text-align`, `<textArea>`, `text-overflow`) |
 | A new attribute on a standard element | **`x:`-prefixed** (`x:fit`, `x:width-profile`) |
-| A new element | **`x:`-prefixed** (`<x:textbox>`, `<x:vstroke>`, `<x:mesh>`, `<x:boolean>`) |
+| A new element | **`x:`-prefixed** (`<x:textbox>`, `<x:offset>`, `<x:mesh>`, `<x:boolean>`) |
 | Attributes inside an `x:` element | **unprefixed** (the element disambiguates) |
 
 ## 3. Degradation contract [implemented]
@@ -1511,8 +1511,8 @@ integer-exact algebra, and the core never links the curve engine.
   gradients with cracks, feathering and smooth-interior T-junctions (§8.2), plus SVG 2
   `<meshgradient>` fills ([Paint.md](Paint.md) has the account). Deferred: `.qmesh` import,
   which belongs to vtracer's exporter.
-- **Deferred** (valuable, but no longer a headline pillar): **`<x:vstroke>`** variable-width strokes
-  (research retained in [Research.md §1](Research.md)).
+- **Variable-width strokes** [implemented] are §7.10: an attribute on a path, `x:w`, in place of
+  the `<x:vstroke>` element once planned (research retained in [Research.md §1](Research.md)).
 
 ### 7.6 Connectors — routed lines between elements [implemented]
 
@@ -1687,6 +1687,124 @@ map each point through both scales. Each `<x:bar>` / `<x:line>` maps to its own 
 limits:** linear scales only (no log/time/ordinal), a single y-axis, and axis rendering is minimal
 (y-gridlines + labels, bar labels) — richer axes/legends you compose yourself. It's a *coordinate
 system*, not a charting library.
+
+### 7.10 Variable-width strokes — `x:w` [implemented]
+
+`x:w` on a `<path>`, `<line>`, `<polyline>` or `<polygon>` gives its stroke a width that varies
+along it. The compiler lowers the stroke to one plain `<path>`, the outline of the region the
+stroke covers, filled with the stroke's paint. A plain SVG viewer ignores the attribute and draws
+the ordinary constant `stroke-width`, so the source degrades to a visible stroke.
+
+```xml
+<path d="M20 40 C120 -10 180 110 300 40" x:w="2 30"
+      fill="none" stroke="#1657b5" stroke-linecap="round" stroke-linejoin="round"/>
+```
+
+| Attribute | Values | Meaning |
+|---|---|---|
+| `x:w` | numbers, separated by spaces or commas | full stroke widths in user units, one per anchor; a design token (§4.1) resolves first |
+| `stroke-linejoin` | `round` / `bevel` / `miter` *(initial)* | the footprint and the corners, below |
+| `stroke-linecap` | `butt` *(initial)* / `round` / `square` | the two ends of an open subpath |
+| `stroke-miterlimit` | number *(initial `4`)* | how far a miter may reach before it becomes a bevel |
+
+The three stroke properties are read as SVG reads them: from the element's `style`, its
+attributes, or an ancestor. `stroke-width` plays no part once `x:w` is read.
+
+#### Widths and anchors (normative)
+
+An **anchor** is a point the path is drawn through: the point each subpath starts at, then the
+end point of every segment, in document order. Widths pair with anchors one to one.
+
+- One command segment is one segment, whatever its shape: a line, `H` or `V`, a curve, or an arc
+  each end at one anchor. For a `<line>`, `<polyline>` or `<polygon>` the anchors are its points.
+- A closing segment (`Z`, or the last side of a `<polygon>`) returns to the subpath's first
+  anchor and adds none. It runs from the last anchor's width to the first anchor's width.
+- Drawing on after a `Z` without an `M` starts a new subpath at that same first anchor, with its
+  width, and adds none.
+- Between two anchors the width changes **linearly in arc length** along the segment.
+- A list shorter than the anchors repeats its last value, so a single value is a constant width.
+  Extra values are ignored. A negative width is zero.
+- A list holding anything that is not a number is not read: the element is emitted with its
+  authored stroke and a marker comment (§3).
+
+#### The stroke's region (normative)
+
+Half the width is the **radius** at each point of the path. The stroke is the union of a
+**footprint** placed at every point of the path and sized by the radius there. Because it is a
+union, the stroke can only add area: a bend tighter than the stroke is wide fills its own inside,
+and a path that crosses itself simply overlaps.
+
+`stroke-linejoin` chooses the footprint:
+
+| `stroke-linejoin` | Footprint | The region |
+|---|---|---|
+| `round` | a disc | Every point within the local radius of the path, up to the caps. Along a straight taper the sides are the two end discs' common tangents. Where the width grows by more than the distance travelled, the larger disc covers the smaller one and the region there is just the larger disc. Corners are round. |
+| `bevel`, `miter` | a line across the path, perpendicular to it | For each straight piece, the trapezoid between its two end cross-sections. On the outside of each corner, SVG's join: the bevel triangle, or for `miter` the two sides carried on until they meet. A miter whose tip is further from the corner than `stroke-miterlimit` times the radius is drawn as a bevel. |
+
+`stroke-linecap` finishes each end of an open subpath, under either footprint: `butt` cuts the
+stroke straight across at the end point, `round` adds a half disc and `square` extends the stroke
+by the radius. A subpath with no length is a dot (a disc for `round`, a square for `square`) and
+nothing for `butt`.
+
+#### Lowering
+
+Curves are flattened at the quality profile's tolerance, or at about a millionth of the drawing's
+extent if that is coarser. Each subpath then becomes **one closed contour** (`M … Z`) of lines
+and circular arcs, to be filled **nonzero**.
+
+The contour runs along one side of the path and back along the other, and it crosses itself
+wherever the stroke overlaps itself. Every loop of the contour winds the same way, so the nonzero
+fill of the contour is exactly the union of its loops. No boolean operation runs, the cost is
+linear in the path, and the result is exact for the flattened path.
+
+What is emitted depends on the element's fill:
+
+- **`fill="none"`**: one `<path>` carrying the element's identity (`id`, `class`, `transform`,
+  `opacity`, …), with `fill` set to the stroke's paint, `fill-opacity` to its `stroke-opacity`,
+  `fill-rule="nonzero"` and `stroke="none"`.
+- **Any other fill**, including none stated (SVG's black): a `<g>` carrying the identity, holding
+  the element's own path with its fill and `stroke="none"`, then the stroke's outline as above.
+  The stroke is always on top; `paint-order` is not consulted.
+
+Because the stroke is one fill, a translucent stroke has even opacity where it overlaps itself,
+as a real SVG stroke does.
+
+Other cases:
+
+- An element with no stroke, or `stroke="none"`, is emitted as authored.
+- A stroke painted with a mesh (§8.2) takes this contour as its region.
+- A clip, and a reference from `<x:boolean>` or `<x:offset>`, take the path's own geometry, as
+  they do for any stroked path.
+
+#### Convert to path
+
+The render's contour is made for filling, not for editing. *Convert to path*
+(docs/Incremental.md §11) writes the same markup as source, with the stroke as a **clean
+outline**:
+
+- the contour's overlaps are resolved into simple loops, and a hole is a loop of its own;
+- smooth runs are refit to cubic Béziers, and straight sides and corners are kept.
+
+The conversion removes `x:w` and the stroke properties, keeps the tokens in paints and keeps the
+editor's own `x:` attributes. It is one-way: the widths are gone, as glyphs are from outlined
+text. The outline is within the quality tolerance of the stroke, not exact.
+
+Two limits keep the conversion bounded:
+
+- Precision is relative for a very large drawing: never finer than about a hundred-thousandth of
+  the stroke's extent.
+- A stroke whose pieces overlap heavily (a width many times the path's length, on a finely curved
+  path) is outlined at a coarser tolerance.
+
+A stroke too thin to survive the output's three decimals converts to an empty outline. An element
+with `x:w` but no stroke converts as the plain shape it is and keeps its widths.
+
+#### Not yet
+
+- `stroke-dasharray`, markers, `vector-effect` and `paint-order` are ignored on a variable-width
+  stroke.
+- A gradient stroke with `objectBoundingBox` units spans the outline's box, not the path's.
+- A plain stroke on an element whose *fill* is a mesh keeps its constant width.
 
 ## 8. Pixel adjustments — CSS filter functions [implemented]
 
@@ -2021,5 +2139,5 @@ Enforced by the §5 deny list (script/animation elements drop with markers; `on*
 | Right-to-left lists with a mirrored marker gutter (`direction="rtl"` moves the text, not the gutter) | not implemented |
 | `to_path` of `<x:pie>`, `<x:plot>`, `<x:mesh>` and plugin elements | not implemented |
 | Relative units (`em`, `%`) and `var()` in `letter-spacing` / `word-spacing` (§6.8) | not supported by design |
-| `<x:vstroke>` variable-width strokes | deferred (§7.5) |
+| `x:w` variable-width strokes — the stroke lowered to one filled outline (§7.10) | implemented |
 | Per-run outlines; hidden selectable-text layer; concrete SVG-subset list; WebGPU renderer | planned |
