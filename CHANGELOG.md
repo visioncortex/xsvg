@@ -8,6 +8,8 @@ the npm packages and every published crate — and releases together via `script
 
 ### Added
 
+- **Variable-width strokes.** `x:w` on a path gives its stroke a width per anchor, lowered to one filled outline under the path's cap and join settings. ([e8d2f2b](https://github.com/visioncortex/xsvg/commit/e8d2f2b))
+- **Convert to path outlines a variable-width stroke.** `to_path` and `to_spline` write an `x:w` stroke as simple loops refit to cubic Béziers, in place of leaving the path unchanged. ([e8d2f2b](https://github.com/visioncortex/xsvg/commit/e8d2f2b))
 - **Incremental group transforms.** Editors can recompile a passthrough group’s opening tag for a transform-only edit, with whole-fragment fallback when an artboard backdrop depends on the transform. ([009307b](https://github.com/visioncortex/xsvg/commit/009307b))
 
 ### Changed
