@@ -1,6 +1,6 @@
 [package]
 name = "xsvg-path-ops"
-version = "0.3.0"
+version = "0.3.1"
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/visioncortex/xsvg"
@@ -27,4 +27,4 @@ required-features = ["diagnostics"]
 # the fuzz harness (`examples/fuzz.rs`, FUZZ.md) measures the engine against
 # the compiler's flattened algebra and needs nothing of the core at run time
 [dev-dependencies]
-xsvg-core = { path = "../xsvg-core", version = "0.3.0" }
+xsvg-core = { path = "../xsvg-core", version = "0.3.1" }

@@ -6,10 +6,18 @@ the npm packages and every published crate — and releases together via `script
 
 ## [Unreleased]
 
+## [0.3.1] — 2026-11-29
+
+Variable-width strokes, meshes that blend in sRGB and run bicubic colour smoothly, editor hooks for incremental transforms and edit scopes, and fixes to meshes, font metrics and the JS hosts' caches; `xsvg-gradient`'s `CoonsPatch` changes shape (see Changed).
+
 ### Added
 
 - **Variable-width strokes.** `x:w` on a path gives its stroke a width per anchor, lowered to one filled outline under the path's cap and join settings. ([e8d2f2b](https://github.com/visioncortex/xsvg/commit/e8d2f2b))
 - **Convert to path outlines a variable-width stroke.** `to_path` and `to_spline` write an `x:w` stroke as simple loops refit to cubic Béziers, in place of leaving the path unchanged. ([e8d2f2b](https://github.com/visioncortex/xsvg/commit/e8d2f2b))
+- **Outline a variable-width stroke from points.** `vstroke_polyline` returns the filled outline of a polyline with a width per point, using the same stroker as `x:w`. ([4b55666](https://github.com/visioncortex/xsvg/commit/4b55666))
+- **Edit scopes for editing hosts.** `CompileSession::independent_edit_scope` names the source a text or geometry edit needs to recompile on its own, and `theme_offsets` lists the theme declarations. ([409508d](https://github.com/visioncortex/xsvg/commit/409508d))
+- **Stroke fitting in `xsvg-path-ops`.** Sampled strokes fit to cubic Bézier paths. ([51eb528](https://github.com/visioncortex/xsvg/commit/51eb528))
+- **Corner-preserving path simplification in `xsvg-path-ops`.** A cubic path simplifies to fewer segments while keeping its sharp corners. ([9835c83](https://github.com/visioncortex/xsvg/commit/9835c83))
 - **Incremental group transforms.** Editors can recompile a passthrough group’s opening tag for a transform-only edit, with whole-fragment fallback when an artboard backdrop depends on the transform. ([009307b](https://github.com/visioncortex/xsvg/commit/009307b))
 
 ### Changed
@@ -19,6 +27,8 @@ the npm packages and every published crate — and releases together via `script
 
 ### Fixed
 
+- **Cap height from fonts with a wrong OS/2 value.** The CLI and the Node compiler measure the visible capital when a font's declared cap height is implausible, as the browser's measurer does, so vertical alignment matches. ([ce0a127](https://github.com/visioncortex/xsvg/commit/ce0a127))
+- **A nested `<svg>` artboard keeps its identity.** An artboard written as a nested `<svg x:artboard>` keeps its artboard marker once lowered to a viewport, so editors still find the slide. ([ec0a491](https://github.com/visioncortex/xsvg/commit/ec0a491))
 - **A mesh-filled shape keeps its blend mode and opacity from `style`.** `mix-blend-mode`, `opacity` and other non-paint declarations in a mesh-filled shape's `style` now apply to the whole shape instead of being dropped or applied to its stroke alone. ([477a5e7](https://github.com/visioncortex/xsvg/commit/477a5e7))
 - **A mirror-symmetric mesh no longer compiles to one flat colour.** A mesh whose colours rise and fall evenly, such as blue, white, blue across two equal patches, was fitted as a single solid fill and now keeps its gradient. ([c7f1fea](https://github.com/visioncortex/xsvg/commit/c7f1fea))
 - **Text flowed into a shape survives a host rebuilding its `<body>`.** The viewer's hidden measuring probe re-attaches itself when detached, instead of every later `<x:textbox in>` compiling to nothing. ([f1c21d4](https://github.com/visioncortex/xsvg/commit/f1c21d4))
@@ -312,7 +322,8 @@ Deprecated on npm because it was published with debug WebAssembly, so use 0.1.2 
 - **`@visioncortex/xsvg-compile`.** The Node package provides a browser-free `compile()`. ([49d6146](https://github.com/visioncortex/xsvg/commit/49d6146))
 - **Rust crates on crates.io.** `xsvg-gradient`, `xsvg-core`, `xsvg-cli` and `xsvg-wasm` are published. ([53464cb](https://github.com/visioncortex/xsvg/commit/53464cb))
 
-[Unreleased]: https://github.com/visioncortex/xsvg/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/visioncortex/xsvg/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/visioncortex/xsvg/releases/tag/v0.3.1
 [0.3.0]: https://github.com/visioncortex/xsvg/releases/tag/v0.3.0
 [0.2.2]: https://github.com/visioncortex/xsvg/releases/tag/v0.2.2
 [0.2.1]: https://github.com/visioncortex/xsvg/releases/tag/v0.2.1
