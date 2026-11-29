@@ -122,6 +122,53 @@ pub fn vstroke_svg_path(
     contour_of(&Skeleton::parse(d)?, widths, style, tolerance)
 }
 
+/// The outline of the variable-width stroke of a polyline, as a path to fill
+/// **nonzero**: one closed contour, its arcs as cubic Béziers within
+/// `tolerance`. The same stroke as [`vstroke_svg_path`] draws, for a caller
+/// that holds points and wants geometry: nothing is written as text or read
+/// back, and coordinates are not rounded.
+///
+/// `widths` are full stroke widths, one per point; a list shorter than the
+/// points repeats its last value, and negative widths are zero. A `closed`
+/// polyline runs on from its last point to its first.
+///
+/// `None` when there is nothing to stroke or the input is not finite; an
+/// empty path when the stroke covers nothing.
+pub fn vstroke_polyline(
+    points: &[Point],
+    widths: &[f64],
+    closed: bool,
+    style: VStrokeStyle,
+    tolerance: f64,
+) -> Option<BezPath> {
+    let finite = |v: &f64| v.is_finite();
+    if points.is_empty()
+        || points.len() > MAX_VERTICES
+        || widths.is_empty()
+        || !widths.iter().all(finite)
+        || !points.iter().all(|p| p.x.is_finite() && p.y.is_finite())
+    {
+        return None;
+    }
+    let tolerance = if tolerance.is_finite() && tolerance > 0.0 {
+        tolerance
+    } else {
+        0.1
+    };
+    let mut verts: Vec<Vertex> = points
+        .iter()
+        .enumerate()
+        .map(|(i, &p)| Vertex {
+            p,
+            r: widths[i.min(widths.len() - 1)].max(0.0) * 0.5,
+        })
+        .collect();
+    dedup(&mut verts, closed);
+    let mut out = Writer::geometry(tolerance);
+    outline(&verts, closed && verts.len() > 1, style, &mut out);
+    out.ok.then(|| out.path.unwrap_or_default())
+}
+
 /// [`vstroke_svg_path`] of a skeleton already read.
 fn contour_of(
     skeleton: &Skeleton,
@@ -1068,6 +1115,8 @@ struct Writer {
     ok: bool,
     /// where the last line began, while it can still be taken back
     last_line: Option<usize>,
+    /// the contour as geometry in place of text, for [`vstroke_polyline`]
+    path: Option<BezPath>,
 }
 
 impl Writer {
@@ -1077,6 +1126,15 @@ impl Writer {
             tolerance,
             ok: true,
             last_line: None,
+            path: None,
+        }
+    }
+
+    /// A writer that keeps the contour as a path and writes no text.
+    fn geometry(tolerance: f64) -> Self {
+        Self {
+            path: Some(BezPath::new()),
+            ..Self::new(tolerance)
         }
     }
 
@@ -1092,6 +1150,15 @@ impl Writer {
     }
 
     fn point(&mut self, cmd: char, p: Point) {
+        if let Some(path) = &mut self.path {
+            self.ok &= p.x.is_finite() && p.y.is_finite();
+            path.push(if cmd == 'M' {
+                PathEl::MoveTo(p)
+            } else {
+                PathEl::LineTo(p)
+            });
+            return;
+        }
         self.d.push(cmd);
         self.num(p.x);
         self.d.push(' ');
@@ -1104,7 +1171,10 @@ impl Writer {
     }
 
     fn line_to(&mut self, p: Point) {
-        self.last_line = Some(self.d.len());
+        self.last_line = Some(match &self.path {
+            Some(path) => path.elements().len(),
+            None => self.d.len(),
+        });
         self.point('L', p);
     }
 
@@ -1114,13 +1184,20 @@ impl Writer {
         let Some(at) = self.last_line else {
             return false;
         };
-        self.d.truncate(at);
+        match &mut self.path {
+            Some(path) => path.truncate(at),
+            None => self.d.truncate(at),
+        }
         self.line_to(p);
         true
     }
 
     fn close(&mut self) {
         self.last_line = None;
+        if let Some(path) = &mut self.path {
+            path.push(PathEl::ClosePath);
+            return;
+        }
         self.d.push('Z');
     }
 
@@ -1140,6 +1217,14 @@ impl Writer {
             let end = c + Vec2::from_angle(start - step * k as f64) * r;
             if flat {
                 self.point('L', end);
+                continue;
+            }
+            if let Some(path) = &mut self.path {
+                self.ok &= r.is_finite() && end.x.is_finite() && end.y.is_finite();
+                let span = kurbo::Arc::new(c, (r, r), start - step * (k - 1) as f64, -step, 0.0);
+                span.to_cubic_beziers(self.tolerance * 0.25, |p1, p2, p| {
+                    path.push(PathEl::CurveTo(p1, p2, p))
+                });
                 continue;
             }
             self.d.push('A');
@@ -1538,6 +1623,44 @@ mod tests {
                 );
             }
         }
+    }
+
+    #[test]
+    fn a_polyline_given_as_points_fills_exactly_its_discs() {
+        let mut rng = Rng(0x51ed_270b_7f4a_7c15);
+        for case in 0..60 {
+            let n = 2 + (rng.next() * 9.0) as usize;
+            let points: Vec<Point> = (0..n)
+                .map(|_| Point::new(rng.next() * 60.0, rng.next() * 60.0))
+                .collect();
+            let widths: Vec<f64> = (0..n).map(|_| 0.5 + rng.next() * 14.0).collect();
+            let closed = case % 3 == 0 && n > 2;
+            let outline = vstroke_polyline(&points, &widths, closed, ROUND, 0.02).unwrap();
+            let verts: Vec<Vertex> = points
+                .iter()
+                .zip(&widths)
+                .map(|(&p, &w)| Vertex { p, r: w * 0.5 })
+                .collect();
+            let bb = outline.bounding_box().inflate(3.0, 3.0);
+            for iy in 0..=40 {
+                for ix in 0..=40 {
+                    let p = Point::new(
+                        bb.x0 + bb.width() * ix as f64 / 40.0 + 0.001_234_5,
+                        bb.y0 + bb.height() * iy as f64 / 40.0 + 0.000_987_6,
+                    );
+                    let dist = disc_distance(&verts, closed, p);
+                    if dist.abs() < 0.05 {
+                        continue;
+                    }
+                    assert_eq!(filled(&outline, p), dist < 0.0, "case {case} at {p:?}, distance {dist}");
+                }
+            }
+        }
+        // one point is a dot, and nothing to stroke is declined
+        let dot = vstroke_polyline(&[Point::new(3.0, 4.0)], &[5.0], false, ROUND, 0.02).unwrap();
+        assert!(filled(&dot, Point::new(4.0, 5.0)) && !filled(&dot, Point::new(6.0, 7.0)));
+        assert!(vstroke_polyline(&[], &[1.0], false, ROUND, 0.1).is_none());
+        assert!(vstroke_polyline(&[Point::new(f64::NAN, 0.0)], &[1.0], false, ROUND, 0.1).is_none());
     }
 
     #[test]
