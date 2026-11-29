@@ -961,7 +961,16 @@ fn skeletons(
             }
             PathEl::ClosePath => {
                 let (from, first) = (cur?, start?);
-                if (from.0 - first.0).hypot() > 0.0
+                let gap = (from.0 - first.0).hypot();
+                if gap > 0.0 && gap <= tolerance && verts.len() > 2 {
+                    // the path ends a hair short of where it began: a closing
+                    // segment that short has no direction worth a cross-section,
+                    // so the two ends share one anchor, half way between them
+                    let mid = from.0.midpoint(first.0);
+                    let last = verts.len() - 1;
+                    verts[0].p = mid;
+                    verts[last].p = mid;
+                } else if gap > 0.0
                     && !segment(&mut verts, from, &[PathEl::LineTo(first.0)], first.1)
                 {
                     return None;
@@ -1368,21 +1377,31 @@ fn outline(verts: &[Vertex], closed: bool, style: VStrokeStyle, out: &mut Writer
             after: [b.a, b.ra, b.rb, b.b],
         }
     };
-    out.move_to(pieces[0].la);
     if closed {
-        // all the way round on the left, across at the seam, and all the way
-        // back on the right; the closing line undoes the crossing
+        // All the way round on the left, across, and all the way back on the
+        // right; the closing line undoes the crossing. It undoes it only if
+        // the two run along the very same line, so the crossing is made half
+        // way along the first piece, between the midpoints of its two sides,
+        // where no join can move an end of it. (Crossing at the seam vertex
+        // left a sliver unfilled whenever the join there merged its corner.)
+        // The seam is then a vertex like any other.
+        let first = &pieces[0];
+        let (across_l, across_r) = (first.la.midpoint(first.lb), first.ra.midpoint(first.rb));
+        out.move_to(across_l);
         for (i, piece) in pieces.iter().enumerate() {
             out.line_to(piece.lb);
             join(&left(i, (i + 1) % count), style, out);
         }
-        out.line_to(pieces[0].ra);
+        out.line_to(across_l);
+        out.line_to(across_r);
+        out.line_to(first.ra);
         for j in (0..count).rev() {
             let k = (j + 1) % count;
             join(&right(k, j), style, out);
-            out.line_to(pieces[j].ra);
+            out.line_to(if j > 0 { pieces[j].ra } else { across_r });
         }
     } else {
+        out.move_to(pieces[0].la);
         for (i, piece) in pieces.iter().enumerate() {
             out.line_to(piece.lb);
             if i + 1 < count {
@@ -1871,10 +1890,53 @@ mod tests {
             "M0 0A1 1 0 2 0 5 5",
             "M0 0Z1 1",
         ] {
-            assert!(
-                Skeleton::parse(d).is_none_or(|s| s.marks.is_empty()),
-                "{d}"
-            );
+            assert!(Skeleton::parse(d).is_none_or(|s| s.marks.is_empty()), "{d}");
+        }
+    }
+
+    #[test]
+    fn a_closed_curve_has_no_slit_at_its_seam() {
+        // the contour crosses from one side to the other once and comes back
+        // along the same line; when it came back along a slightly different
+        // one, a sliver of the stroke by the seam was left unfilled
+        for (d, join) in [
+            (
+                "M160 30C300 30 300 190 160 190C20 190 20 30 160 30Z",
+                VJoin::Round,
+            ),
+            (
+                "M160 30C300 30 300 190 160 190C20 190 20 30 160 30Z",
+                VJoin::Miter,
+            ),
+            // ending a hair short of the start: one shared anchor, no notch
+            (
+                "M160 30C300 30 300 190 160 190C20 190 20 30 160 30.0004Z",
+                VJoin::Miter,
+            ),
+            (
+                "M160 30c140 0 140 160 0 160c-140 0-140-160 0-160z",
+                VJoin::Bevel,
+            ),
+        ] {
+            let style = VStrokeStyle {
+                cap: VCap::Butt,
+                join,
+                miter_limit: 4.0,
+            };
+            let out = vstroke_svg_path(d, &[20.0], style, 0.1).unwrap();
+            assert_eq!(out.matches('M').count(), 1, "{out}");
+            let outline = BezPath::from_svg(&out).unwrap();
+            // a fine lattice over the stroke's width around the seam, kept
+            // clear of its two edges
+            for ix in -200..=200 {
+                for iy in -17..=17 {
+                    let p = Point::new(
+                        160.0 + ix as f64 * 0.0101 + 0.000_37,
+                        30.0 + iy as f64 * 0.5 + 0.000_53,
+                    );
+                    assert!(filled(&outline, p), "{join:?}: hole at {p:?}\n{d}");
+                }
+            }
         }
     }
 

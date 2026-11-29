@@ -1719,6 +1719,9 @@ end point of every segment, in document order. Widths pair with anchors one to o
   each end at one anchor. For a `<line>`, `<polyline>` or `<polygon>` the anchors are its points.
 - A closing segment (`Z`, or the last side of a `<polygon>`) returns to the subpath's first
   anchor and adds none. It runs from the last anchor's width to the first anchor's width.
+- A subpath that ends within the flattening tolerance of its start and then closes has no
+  closing segment: the two ends share one anchor, half way between them, with the wider of their
+  two widths.
 - Drawing on after a `Z` without an `M` starts a new subpath at that same first anchor, with its
   width, and adds none.
 - Between two anchors the width changes **linearly in arc length** along the segment.
