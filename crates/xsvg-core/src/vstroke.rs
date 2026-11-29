@@ -1652,7 +1652,11 @@ mod tests {
                     if dist.abs() < 0.05 {
                         continue;
                     }
-                    assert_eq!(filled(&outline, p), dist < 0.0, "case {case} at {p:?}, distance {dist}");
+                    assert_eq!(
+                        filled(&outline, p),
+                        dist < 0.0,
+                        "case {case} at {p:?}, distance {dist}"
+                    );
                 }
             }
         }
@@ -1660,7 +1664,9 @@ mod tests {
         let dot = vstroke_polyline(&[Point::new(3.0, 4.0)], &[5.0], false, ROUND, 0.02).unwrap();
         assert!(filled(&dot, Point::new(4.0, 5.0)) && !filled(&dot, Point::new(6.0, 7.0)));
         assert!(vstroke_polyline(&[], &[1.0], false, ROUND, 0.1).is_none());
-        assert!(vstroke_polyline(&[Point::new(f64::NAN, 0.0)], &[1.0], false, ROUND, 0.1).is_none());
+        assert!(
+            vstroke_polyline(&[Point::new(f64::NAN, 0.0)], &[1.0], false, ROUND, 0.1).is_none()
+        );
     }
 
     #[test]
