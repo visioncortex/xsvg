@@ -1199,7 +1199,7 @@ indent, style, and spacing.
 | `space-before` / `space-after` | `<x:p>` | extra gap above / below this paragraph (`space-after` defaults to `paragraph-spacing`) |
 | `direction` | `<x:p>` | this paragraph's direction (`ltr` / `rtl`), overriding the box's (§6.4) |
 | `align` | `<x:p>` | per-paragraph alignment (else the box's) |
-| `text-indent` | `<x:p>` | first-line indent (§6.6), per paragraph |
+| `text-indent` | `<x:p>` | first-line indent (§6.6), per paragraph; defaults to zero even when the box sets an indent for its own single flow |
 | `font-*`, `letter-spacing`, `word-spacing`, `fill` | `<x:p>` | per-paragraph style over the box defaults (the spacing shrinks with the size under `fit="shrink"`) |
 
 **Lists inside a textbox.** A `<x:list>` may stand among the paragraphs as a block of the same
@@ -1235,9 +1235,9 @@ later paragraph was dropped whole — is ellipsized, as is any line wider than i
 range (a click resolves to the paragraph); `<tspan>` runs inside a paragraph keep their styling,
 and a `<tbreak/>` forces a line break **within** the paragraph at the same line advance.
 `fit="shrink"` applies to the whole block (§6.1: the scale is searched, so all paragraphs shrink
-together). **v0 limits:** paragraph mode is **live text** — no create-outlines (§6.12) — and it
-applies to the **rectangular** box only (a curved `in="#shape"` region ignores `<x:p>` and flows
-as one block).
+together). Textbox borders (§6.17) and raw SVG strokes apply to the glyphs in every paragraph
+in both live text and create-outlines (§6.12) output. Paragraph layout applies to rectangular
+boxes, including `in="#rect"`. A curved `in="#shape"` region flows the text as one block.
 
 ### 6.17 Bordered text — `x:border-width` / `x:border-color` [implemented]
 
@@ -1255,6 +1255,9 @@ otherwise hand-tune (double the stroke, push it behind the fill, round the joins
 | `x:border-width` | any xsvg text element | width **visible outside** each glyph (default `3` when only `border-color` is set) |
 | `x:border-color` | any xsvg text element | border paint (default `#000000` when only `border-width` is set); accepts a `var(--token)` |
 | `x:border-opacity` | any xsvg text element | optional border opacity |
+| `x:border-offset` | `<x:textbox>` | Two signed lengths, horizontal then vertical, in local user units, `px`, or `em` of the fitted paragraph. Positive values move the border right and down. Default `0 0`. |
+
+For example, `x:border-color="navy" x:border-offset="0 0.1em"` paints the border a tenth of an em below the glyphs. The fill, wrapping, baselines and caret positions stay in place. Both lengths must be valid. An invalid pair or an offset without a textbox border has no effect.
 
 It compiles to `stroke` / `stroke-width` / `paint-order="stroke"` / `stroke-linejoin="round"` on the
 emitted `<text>` (or on the outlined `<g>` under create-outlines, §6.12). The emitted `stroke-width`

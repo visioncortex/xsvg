@@ -320,7 +320,7 @@ pub(super) fn emit_textbox(node: roxmltree::Node, out: &mut String, ctx: &Ctx) {
         if let Some(geom) = geom {
             let spec = textbox_area_spec(node, geom);
             emit_paragraphs(
-                node, &paras, &style, fill, gx, &spec, &pos, outline, out, ctx,
+                node, &paras, &style, fill, &stroke, gx, &spec, &pos, outline, out, ctx,
             );
             return;
         }
@@ -343,6 +343,7 @@ pub(super) fn emit_textbox(node: roxmltree::Node, out: &mut String, ctx: &Ctx) {
                 &style,
                 fill,
                 &stroke,
+                border_offset(node, layout.font_size),
                 gx,
                 ctx.m,
                 &emits,
@@ -387,6 +388,7 @@ pub(super) fn emit_textbox(node: roxmltree::Node, out: &mut String, ctx: &Ctx) {
             &style,
             fill,
             &stroke,
+            border_offset(node, layout.font_size),
             gx,
             ctx.m,
             &emits,
@@ -410,6 +412,7 @@ pub(super) fn emit_textbox(node: roxmltree::Node, out: &mut String, ctx: &Ctx) {
         &style,
         fill,
         &stroke,
+        border_offset(node, layout.font_size),
         gx,
         ctx.m,
         &emits,
@@ -420,6 +423,13 @@ pub(super) fn emit_textbox(node: roxmltree::Node, out: &mut String, ctx: &Ctx) {
         ctx.outliner,
         ctx,
     );
+}
+
+/// A displaced border can extend past the original line bounds used for filters.
+fn border_paint_bounds(bounds: Rect, offset: Option<(f64, f64)>) -> Rect {
+    offset.map_or(bounds, |(x, y)| {
+        bounds.union(bounds + crate::kurbo::Vec2::new(x, y))
+    })
 }
 
 /// A textbox's `filter` (§8, *text*), lowered against the laid-out lines it is
@@ -443,20 +453,21 @@ fn lower_text_filter(
             emits,
             ctx.m,
         )
+        .map(|bounds| border_paint_bounds(bounds, border_offset(node, layout.font_size)))
     })
 }
 
 /// Paragraph flow (§6.16): lay each `<x:p>` as its own wrapped block, stacked
 /// top-down inside the box with the paragraph gaps, then `valign` the whole
 /// block. Each paragraph carries its own `align` / `text-indent` / `font-*` /
-/// `fill`, and maps to its own source range. Live text (create-outlines is not
-/// applied in paragraph mode).
+/// `fill`, and maps to its own source range in live and outlined output.
 #[allow(clippy::too_many_arguments)]
 pub(super) fn emit_paragraphs(
     node: roxmltree::Node,
     paras: &[roxmltree::Node],
     base_style: &TextStyle,
     base_fill: &str,
+    stroke: &str,
     gx: f64,
     spec: &AreaSpec,
     pos: &str,
@@ -559,6 +570,9 @@ pub(super) fn emit_paragraphs(
                 &para.emits,
                 m,
             );
+            let r = r.map(|bounds| {
+                border_paint_bounds(bounds, border_offset(node, para.laid.style.size))
+            });
             bb = match (bb, r) {
                 (Some(a), Some(b)) => Some(a.union(b)),
                 (a, b) => a.or(b),
@@ -569,7 +583,7 @@ pub(super) fn emit_paragraphs(
     // Create-outlines in paragraph mode (§6.12): every paragraph's lines traced
     // in its own style, run by run where a run paints, the markers with them;
     // live below when any line cannot be (the miss recorded for `to_path`)
-    let traced: Option<Vec<Vec<PaintedPath>>> = if outline && marker_paths.is_some() {
+    let traced: Option<Vec<_>> = if outline && marker_paths.is_some() {
         items
             .iter()
             .zip(&visible)
@@ -586,7 +600,6 @@ pub(super) fn emit_paragraphs(
                     ctx.outliner,
                     ctx,
                 )
-                .map(|(paths, _)| paths)
             })
             .collect()
     } else {
@@ -606,7 +619,7 @@ pub(super) fn emit_paragraphs(
             push_escaped(out, &d, true);
             out.push_str("\"/></g>");
         }
-        for ((para, shifted), paths) in items.iter().zip(&visible).zip(traced) {
+        for ((para, shifted), (paths, lines)) in items.iter().zip(&visible).zip(traced) {
             if shifted.is_empty() {
                 continue;
             }
@@ -627,14 +640,22 @@ pub(super) fn emit_paragraphs(
                 m,
                 ctx,
             );
-            let ppos = pos_attr(para.src, ctx);
-            if paths.iter().any(|p| p.fill.is_some() || p.border.is_some()) {
-                push_painted_paths(out, &paths, para.fill, "", &ppos, ctx);
-            } else {
-                let paths: Vec<(String, bool)> =
-                    paths.into_iter().map(|p| (p.d, p.overflow)).collect();
-                push_outline_group(out, para.fill, "", &ppos, &paths, ctx);
-            }
+            record_line_stops(
+                &lines,
+                span_of(node),
+                &para.laid.style,
+                para.laid.style.size,
+                ctx,
+            );
+            push_area_paths(
+                out,
+                paths,
+                para.fill,
+                stroke,
+                border_offset(node, para.laid.style.size),
+                &pos_attr(para.src, ctx),
+                ctx,
+            );
         }
         close_filter_group(out, filter.as_deref());
         out.push_str("</g>");
@@ -681,39 +702,23 @@ pub(super) fn emit_paragraphs(
             m,
             ctx,
         );
-        out.push_str(&format!("<text text-anchor=\"{}\"", para.laid.anchor.svg()));
-        push_font_attrs(out, &para.laid.style, para.laid.style.size, para.fill, ctx);
-        if para.laid.rtl {
-            out.push_str(" direction=\"rtl\"");
-        }
-        // the paragraph's own spacing (§6.16), as the box's goes on a single flow
-        if para.laid.style.letter_spacing != 0.0 {
-            out.push_str(&format!(
-                " letter-spacing=\"{}\"",
-                fmt(para.laid.style.letter_spacing)
-            ));
-        }
-        if para.laid.style.word_spacing != 0.0 {
-            out.push_str(&format!(
-                " word-spacing=\"{}\"",
-                fmt(para.laid.style.word_spacing)
-            ));
-        }
-        out.push_str(&pos_attr(para.src, ctx)); // per-paragraph source map
-        out.push('>');
-        for l in shifted {
-            emit_line(
-                out,
-                l,
-                &para.laid.style,
-                para.laid.style.size,
-                gx,
-                m,
-                &para.emits,
-                ctx,
-            );
-        }
-        out.push_str("</text>");
+        write_live_lines(
+            out,
+            shifted,
+            para.laid.anchor.svg(),
+            para.laid.rtl,
+            &para.laid.style,
+            para.laid.style.size,
+            para.fill,
+            stroke,
+            border_offset(node, para.laid.style.size),
+            "",
+            &pos_attr(para.src, ctx),
+            gx,
+            m,
+            &para.emits,
+            ctx,
+        );
     }
     close_filter_group(out, filter.as_deref());
     out.push_str("</g>");
@@ -1085,6 +1090,7 @@ pub(super) fn emit_text_area(node: roxmltree::Node, out: &mut String, ctx: &Ctx)
         &style,
         node.attribute("fill").unwrap_or("#000"),
         &text_border_attrs(node, ctx),
+        None,
         gx,
         m,
         &emits,
@@ -1108,6 +1114,7 @@ pub(super) fn write_area_text(
     style: &TextStyle,
     fill: &str,
     stroke: &str,
+    offset: Option<(f64, f64)>,
     glyph_x_scale: f64,
     m: &dyn Measurer,
     emits: &[EmitAttrs],
@@ -1151,19 +1158,7 @@ pub(super) fn write_area_text(
             outliner,
             ctx,
         ) {
-            // a caret_stops query is listening: the stops of each traced line, at
-            // the very placement the outline above was traced from (stops.rs)
-            if ctx.recording_stops() {
-                let metrics = m.font_metrics(style, layout.font_size);
-                for (text, start_x, baseline) in &traced {
-                    let run = outliner
-                        .advances(text, style, layout.font_size)
-                        .and_then(|adv| stop_run(text, *start_x, *baseline, &metrics, &adv));
-                    if let Some(run) = run {
-                        ctx.record_stops(span, run);
-                    }
-                }
-            }
+            record_line_stops(&traced, span, style, layout.font_size, ctx);
             // `to_path` replaces one node with one: a box with backdrops wraps
             // them and its paths in a group carrying the node's attributes
             let wrap = ctx.is_to_path_target(span.0) && has_backdrops(&layout.lines, emits);
@@ -1185,13 +1180,7 @@ pub(super) fn write_area_text(
                     Backdrops::All
                 },
             );
-            if paths.iter().any(|p| p.fill.is_some() || p.border.is_some()) {
-                push_painted_paths(out, &paths, fill, stroke, pos, ctx);
-            } else {
-                let paths: Vec<(String, bool)> =
-                    paths.into_iter().map(|p| (p.d, p.overflow)).collect();
-                push_outline_group(out, fill, stroke, pos, &paths, ctx);
-            }
+            push_area_paths(out, paths, fill, stroke, offset, pos, ctx);
             close_filter_group(out, filter);
             if wrap {
                 out.push_str("</g>");
@@ -1213,37 +1202,170 @@ pub(super) fn write_area_text(
             Backdrops::All
         },
     );
-    out.push_str(&format!("<text text-anchor=\"{}\"", layout.anchor.svg()));
-    push_font_attrs(out, style, layout.font_size, fill, ctx);
-    if layout.rtl {
-        out.push_str(" direction=\"rtl\"");
-    }
-    out.push_str(pos);
-    out.push_str(stroke); // border/stroke (§6.17), values resolved + escaped where built
-    if style.letter_spacing != 0.0 {
-        out.push_str(&format!(
-            " letter-spacing=\"{}\"",
-            fmt(style.letter_spacing)
-        ));
-    }
-    if style.word_spacing != 0.0 {
-        out.push_str(&format!(" word-spacing=\"{}\"", fmt(style.word_spacing)));
-    }
-    out.push('>');
-    for line in &layout.lines {
-        emit_line(
-            out,
-            line,
-            style,
-            layout.font_size,
-            glyph_x_scale,
-            m,
-            emits,
-            ctx,
-        );
-    }
-    out.push_str("</text>");
+    write_live_lines(
+        out,
+        &layout.lines,
+        layout.anchor.svg(),
+        layout.rtl,
+        style,
+        layout.font_size,
+        fill,
+        stroke,
+        offset,
+        pos,
+        "",
+        glyph_x_scale,
+        m,
+        emits,
+        ctx,
+    );
     close_filter_group(out, filter);
+}
+
+/// Resolve both lengths together, in the fitted paragraph's local coordinates.
+fn border_offset(node: roxmltree::Node, size: f64) -> Option<(f64, f64)> {
+    if !node.has_tag_name((XSVG_NS, "textbox")) || !has_text_border(node) {
+        return None;
+    }
+    let mut parts = node
+        .attribute((XSVG_NS, "border-offset"))?
+        .split_whitespace();
+    let length = |token: &str| {
+        let (number, scale) = match token.strip_suffix("em") {
+            Some(n) => (n, size),
+            None => (token.strip_suffix("px").unwrap_or(token), 1.0),
+        };
+        let value = number.parse::<f64>().ok()? * scale;
+        value.is_finite().then_some(value)
+    };
+    let xy = (length(parts.next()?)?, length(parts.next()?)?);
+    (parts.next().is_none() && xy != (0.0, 0.0)).then_some(xy)
+}
+
+/// Share the laid-out lines across both paint passes. Only the foreground
+/// participates in editing, links and accessibility.
+#[allow(clippy::too_many_arguments)]
+fn write_live_lines(
+    out: &mut String,
+    lines: &[PlacedLine],
+    anchor: &str,
+    rtl: bool,
+    style: &TextStyle,
+    size: f64,
+    fill: &str,
+    stroke: &str,
+    offset: Option<(f64, f64)>,
+    container_pos: &str,
+    text_pos: &str,
+    gx: f64,
+    m: &dyn Measurer,
+    emits: &[EmitAttrs],
+    ctx: &Ctx,
+) {
+    let write = |out: &mut String, fill: &str, stroke: &str, pos: &str, emits: &[EmitAttrs]| {
+        out.push_str(&format!("<text text-anchor=\"{anchor}\""));
+        push_font_attrs(out, style, size, fill, ctx);
+        if rtl {
+            out.push_str(" direction=\"rtl\"");
+        }
+        out.push_str(pos);
+        out.push_str(stroke);
+        if style.letter_spacing != 0.0 {
+            out.push_str(&format!(
+                " letter-spacing=\"{}\"",
+                fmt(style.letter_spacing)
+            ));
+        }
+        if style.word_spacing != 0.0 {
+            out.push_str(&format!(" word-spacing=\"{}\"", fmt(style.word_spacing)));
+        }
+        out.push('>');
+        for line in lines {
+            emit_line(out, line, style, size, gx, m, emits, ctx);
+        }
+        out.push_str("</text>");
+    };
+    let Some((x, y)) = offset else {
+        write(
+            out,
+            fill,
+            stroke,
+            if container_pos.is_empty() {
+                text_pos
+            } else {
+                container_pos
+            },
+            emits,
+        );
+        return;
+    };
+    out.push_str(&format!("<g{container_pos}>"));
+    let mut overrides = emits.to_vec();
+    for run in &mut overrides {
+        run.fill = None;
+        run.href = None;
+    }
+    out.push_str(&format!(
+        "<g pointer-events=\"none\" transform=\"translate({} {})\">",
+        fmt(x),
+        fmt(y)
+    ));
+    write(
+        out,
+        "none",
+        stroke,
+        " data-xsvg-text-border=\"\" aria-hidden=\"true\"",
+        &overrides,
+    );
+    out.push_str("</g>");
+    overrides.clone_from_slice(emits);
+    for run in &mut overrides {
+        run.border = None;
+    }
+    write(out, fill, " stroke=\"none\"", text_pos, &overrides);
+    out.push_str("</g>");
+}
+
+/// Write traced textbox glyphs with a common stroke and any per-run paint overrides.
+fn push_area_paths(
+    out: &mut String,
+    paths: Vec<PaintedPath>,
+    fill: &str,
+    stroke: &str,
+    offset: Option<(f64, f64)>,
+    pos: &str,
+    ctx: &Ctx,
+) {
+    if offset.is_some() || paths.iter().any(|p| p.fill.is_some() || p.border.is_some()) {
+        push_painted_paths_with_offset(out, &paths, fill, stroke, pos, offset, ctx);
+    } else {
+        let paths: Vec<_> = paths.into_iter().map(|p| (p.d, p.overflow)).collect();
+        push_outline_group(out, fill, stroke, pos, &paths, ctx);
+    }
+}
+
+/// Publish stops only once the whole textbox has successfully traced. The editor
+/// requests the textbox span, including when each paragraph has its own source key.
+fn record_line_stops(
+    lines: &[TracedLine],
+    span: (usize, usize),
+    style: &TextStyle,
+    size: f64,
+    ctx: &Ctx,
+) {
+    if !ctx.recording_stops() {
+        return;
+    }
+    let metrics = ctx.m.font_metrics(style, size);
+    for (text, x, baseline) in lines {
+        if let Some(run) = ctx
+            .outliner
+            .advances(text, style, size)
+            .and_then(|adv| stop_run(text, *x, *baseline, &metrics, &adv))
+        {
+            ctx.record_stops(span, run);
+        }
+    }
 }
 
 /// An outlined line's runs traced one by one (§6.12): each at its pen position
@@ -1289,6 +1411,7 @@ pub(super) fn trace_lines(
 ) -> Option<(Vec<PaintedPath>, Vec<TracedLine>)> {
     let mut paths = Vec::new();
     let mut traced = Vec::new();
+    let record_stops = ctx.recording_stops();
     let split = |l: &PlacedLine| {
         l.runs
             .iter()
@@ -1337,7 +1460,9 @@ pub(super) fn trace_lines(
                 p.d = transform_d(&p.d, about)?;
             }
         }
-        traced.push((line.text.clone(), left, line.baseline));
+        if record_stops {
+            traced.push((line.text.clone(), left, line.baseline));
+        }
     }
     Some((paths, traced))
 }

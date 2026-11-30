@@ -153,6 +153,18 @@ pub(super) fn push_painted_paths(
     pos: &str,
     ctx: &Ctx,
 ) {
+    push_painted_paths_with_offset(out, pieces, fill, stroke, pos, None, ctx);
+}
+
+pub(super) fn push_painted_paths_with_offset(
+    out: &mut String,
+    pieces: &[PaintedPath],
+    fill: &str,
+    stroke: &str,
+    pos: &str,
+    offset: Option<(f64, f64)>,
+    ctx: &Ctx,
+) {
     let path = |out: &mut String, p: &PaintedPath, attrs: &str| {
         out.push_str("<path d=\"");
         push_escaped(out, &p.d, true);
@@ -176,7 +188,10 @@ pub(super) fn push_painted_paths(
         return;
     }
     out.push_str(&format!("<g fill=\"{}\"{pos}>", ctx.paint(fill)));
-    out.push_str(&format!("<g fill=\"none\"{stroke}>"));
+    let transform = offset
+        .map(|(x, y)| format!(" transform=\"translate({} {})\"", fmt(x), fmt(y)))
+        .unwrap_or_default();
+    out.push_str(&format!("<g fill=\"none\"{stroke}{transform}>"));
     for p in pieces {
         match &p.border {
             Some(b) => path(out, p, b),

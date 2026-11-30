@@ -359,7 +359,8 @@ pub(super) enum FitParam {
     doc = "Text laid out inside a box — wrapping, alignment, shrink-to-fit, and flow into a referenced shape.",
     input = "optional",
     group = TextFont,
-    group = TextBorder
+    group = TextBorder,
+    group = TextboxBorderOffset
 )]
 pub(super) struct Textbox {
     // `in="#shape"` takes the box from the referenced shape instead (see
@@ -814,6 +815,24 @@ impl Params for TextFont {
     fn from_attrs(_: &dyn AttrSource) -> Self {
         // style_from() does the reading: it needs the node for theme-token fallback.
         TextFont
+    }
+}
+
+pub(super) struct TextboxBorderOffset;
+impl Params for TextboxBorderOffset {
+    const SPEC: ElementSpec = ElementSpec {
+        params: &[xsvg_schema::ParamSpec {
+            ns: Some(super::XSVG_NS),
+            default: Some("0 0"),
+            doc: Some(
+                "horizontal and vertical displacement of the glyph border, in user units, px or em",
+            ),
+            ..xsvg_schema::ParamSpec::new("border-offset", xsvg_schema::ParamKind::Text)
+        }],
+        ..TextBorder::SPEC
+    };
+    fn from_attrs(_: &dyn AttrSource) -> Self {
+        Self
     }
 }
 

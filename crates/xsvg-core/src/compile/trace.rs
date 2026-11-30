@@ -108,6 +108,7 @@ const SPENT_X: &[&str] = &[
     "border-width",
     "border-color",
     "border-opacity",
+    "border-offset",
     "glyph-x-scale",
     "highlight",
 ];

@@ -557,6 +557,237 @@ fn textbox_first_line_indent() {
 }
 
 #[test]
+fn paragraph_textbox_keeps_the_same_glyph_paint_as_plain_text() {
+    // Compare the glyph subtree, including run overrides and the stroke-only layer
+    // of outlined text. Paragraph mode adds a keyed group around that subtree.
+    for paint in [
+        r##"x:border-color="#295bac" x:border-width="16" x:border-opacity="0.75""##,
+        r##"stroke="#295bac" stroke-width="4" stroke-opacity="0.75" stroke-linecap="round" stroke-linejoin="bevel" stroke-dasharray="4 2" paint-order="stroke""##,
+    ] {
+        for body in [
+            "Cat Day",
+            r##"Cat <tspan fill="#fed" x:border-color="#abc">Day</tspan>"##,
+        ] {
+            for outline in [false, true] {
+                let compile = |paragraph: bool| {
+                    let text = if paragraph {
+                        format!("<x:p>{body}</x:p>")
+                    } else {
+                        body.to_owned()
+                    };
+                    let src = format!(
+                        r##"{XW}<x:textbox width="328" height="206" font-size="96" font-weight="700" align="center" fill="#faecc1" outline="{outline}" {paint}>{text}</x:textbox></svg>"##
+                    );
+                    let out = compile_outlined(&src);
+                    let doc = roxmltree::Document::parse(&out).unwrap();
+                    let root = doc.root_element().first_element_child().unwrap();
+                    let glyphs = if paragraph {
+                        root.first_element_child().unwrap()
+                    } else {
+                        root
+                    };
+                    out[glyphs.range()].to_owned()
+                };
+                assert_eq!(
+                    compile(true),
+                    compile(false),
+                    "{paint}, outline={outline}, {body}"
+                );
+            }
+        }
+    }
+}
+
+#[test]
+fn a_rect_bound_textbox_borders_its_paragraph_and_list_glyphs() {
+    let src = format!(
+        r##"{XW}<rect id="r" width="200" height="120"/><x:textbox in="#r" font-size="20" x:border-color="blue" x:border-width="2" outline="true"><x:p><tspan x:highlight="yellow">Cat</tspan></x:p><x:list list="bullet"><x:li>Day</x:li></x:list></x:textbox></svg>"##
+    );
+    for (out, glyph) in [
+        (compile_test(&src), "text"),
+        (compile_outlined(&src), "path"),
+    ] {
+        let doc = roxmltree::Document::parse(&out).unwrap();
+        let inherits_border =
+            |n: roxmltree::Node| n.ancestors().any(|a| a.attribute("stroke") == Some("blue"));
+        let glyphs = doc
+            .descendants()
+            .filter(|n| n.tag_name().name() == glyph && inherits_border(*n))
+            .count();
+        assert_eq!(glyphs, 2, "{out}");
+        let highlight = doc
+            .descendants()
+            .find(|n| n.attribute("fill") == Some("yellow"))
+            .unwrap();
+        assert!(!inherits_border(highlight), "{out}");
+        let bullet = doc
+            .descendants()
+            .find(|n| n.tag_name().name() == "circle")
+            .unwrap();
+        assert!(!inherits_border(bullet), "{out}");
+    }
+}
+
+#[test]
+fn textbox_border_offset_leaves_inactive_paint_byte_identical() {
+    for paint in ["", r#"stroke="red""#, r#"x:border-width="2""#] {
+        let fixture = |offset: &str| {
+            format!(
+                r#"{XW}<x:textbox width="120" height="60" outline="true" {paint} {offset}>Cat Day</x:textbox></svg>"#
+            )
+        };
+        let mut ignored = vec![
+            "0 0", "-0em 0px", "3", "1 bad", "1px 2pt", "1 2 3", "NaN 1", "1e309 2",
+        ];
+        if !paint.contains("border-width") {
+            ignored.push("4 -6");
+        }
+        for value in ignored {
+            let src = fixture(&format!(r#"x:border-offset="{value}""#));
+            for compile in [compile_test, compile_outlined] {
+                assert_eq!(compile(&src), compile(&fixture("")), "{value} on {paint}");
+            }
+        }
+    }
+}
+
+#[test]
+fn textbox_border_offset_translates_only_the_border_in_both_render_modes() {
+    for body in ["Cat Day", "<x:p>Cat Day</x:p>"] {
+        let src = format!(
+            r##"{XW}<rect id="r" width="250" height="120"/><x:textbox in="#r" transform="rotate(12)" fill="orange" outline="true" font-size="40" x:border-width="3" x:border-color="blue" x:border-opacity="0.5" x:border-offset="-2px 0.1em">{body}</x:textbox></svg>"##
+        );
+        for compile in [compile_test, compile_outlined] {
+            let out = compile(&src);
+            let doc = roxmltree::Document::parse(&out).unwrap();
+            let shifted = doc
+                .descendants()
+                .find(|n| n.attribute("transform") == Some("translate(-2 4)"))
+                .unwrap();
+            assert!(shifted
+                .ancestors()
+                .any(|n| n.attribute("transform") == Some("rotate(12)")));
+            let border = shifted
+                .descendants()
+                .find(|n| n.attribute("stroke") == Some("blue"))
+                .unwrap();
+            assert_eq!(border.attribute("stroke-width"), Some("6"));
+            assert_eq!(border.attribute("stroke-opacity"), Some("0.5"));
+            assert_eq!(border.attribute("fill"), Some("none"));
+            assert!(shifted.next_sibling_element().is_some());
+        }
+    }
+}
+
+#[test]
+fn offset_textbox_border_survives_conversion_and_expands_the_filter_region() {
+    for body in ["Cat Day", "<x:p>Cat Day</x:p>"] {
+        let src = format!(
+            r#"{XW}<x:textbox width="150" height="90" filter="blur(2)" x:border-color="blue" x:border-offset="-90 105">{body}</x:textbox></svg>"#
+        );
+        let markup = to_path_at(&src, "<x:textbox").unwrap();
+        assert!(markup.contains("translate(-90 105)"));
+        assert!(!markup.contains("border-offset"));
+        let region = |s: &str| {
+            let out = compile_test(s);
+            let doc = roxmltree::Document::parse(&out).unwrap();
+            let filter = doc
+                .descendants()
+                .find(|n| n.has_tag_name("filter"))
+                .unwrap();
+            ["x", "y", "width", "height"]
+                .map(|a| filter.attribute(a).unwrap().parse::<f64>().unwrap())
+        };
+        let [x, y, w, h] = region(&src.replace("-90 105", "0 0"));
+        assert_eq!(region(&src), [x - 90., y, w + 90., h + 105.]);
+    }
+}
+
+#[test]
+fn offset_border_preserves_styled_runs_links_and_fitted_em() {
+    let src = format!(
+        r##"{XW}<x:textbox width="110" height="30" font-size="80" fit="shrink" x:border-width="2" x:border-offset="0 1em"><tspan href="#target" fill="red" x:border-color="green">Cat Day</tspan></x:textbox></svg>"##
+    );
+    let out = compile_test(&src);
+    let doc = roxmltree::Document::parse(&out).unwrap();
+    let texts: Vec<_> = doc
+        .descendants()
+        .filter(|n| n.has_tag_name("text"))
+        .collect();
+    let [border, front] = texts[..] else {
+        panic!("{out}")
+    };
+    let size = front.attribute("font-size").unwrap();
+    assert!(size.parse::<f64>().unwrap() < 80.);
+    assert_eq!(
+        border.parent_element().unwrap().attribute("transform"),
+        Some(format!("translate(0 {size})").as_str())
+    );
+    assert_eq!(border.attribute("aria-hidden"), Some("true"));
+    assert!(!border
+        .descendants()
+        .any(|n| n.has_tag_name("a") || n.attribute("fill") == Some("red")));
+    assert!(border
+        .descendants()
+        .any(|n| n.attribute("stroke") == Some("green")));
+    assert!(front
+        .descendants()
+        .any(|n| n.attribute("fill") == Some("red")));
+    assert!(!front
+        .descendants()
+        .any(|n| n.attribute("stroke") == Some("green")));
+    assert_eq!(doc.descendants().filter(|n| n.has_tag_name("a")).count(), 1);
+}
+
+#[test]
+fn offset_paragraphs_keep_their_caret_geometry_and_individual_em() {
+    let src = format!(
+        r#"{XW}<x:textbox width="200" height="160" outline="true" x:border-color="blue" x:border-offset="0 0.1em"><x:p font-size="20">Cat</x:p><x:p font-size="32">Day</x:p></x:textbox></svg>"#
+    );
+    let reference = src.replace("0 0.1em", "0 0");
+    for compile in [compile_test, compile_outlined] {
+        let out = compile(&src);
+        for y in ["2", "3.2"] {
+            assert!(out.contains(&format!("translate(0 {y})")));
+        }
+    }
+    assert_eq!(
+        stops_at(&src, "<x:textbox").unwrap(),
+        stops_at(&reference, "<x:textbox").unwrap()
+    );
+}
+
+#[test]
+fn outlined_paragraphs_report_caret_stops_at_their_own_sizes() {
+    let svg = format!(
+        r#"{XW}<x:textbox width="200" height="180" font-size="20" align="center" outline="true"><x:p>Cat</x:p><x:p font-size="32">Day</x:p></x:textbox></svg>"#
+    );
+    let stops = stops_at(&svg, "<x:textbox").unwrap().runs;
+    assert_eq!(
+        stops.iter().map(|r| r.text.as_str()).collect::<Vec<_>>(),
+        ["Cat", "Day"]
+    );
+    for ((run, (left, _)), size) in stops
+        .iter()
+        .zip(path_starts(&compile_outlined(&svg)))
+        .zip([20., 32.])
+    {
+        assert_eq!(run.stops.len(), 4);
+        assert_eq!(run.stops[0].top.0, left);
+        assert_eq!(run.stops[3].top.0 - left, 1.5 * size);
+    }
+    assert!(caret_stops_impl(
+        &svg,
+        svg.find("<x:textbox").unwrap(),
+        "balanced",
+        &Mono,
+        &NoShaper,
+        &NoOutliner
+    )
+    .is_none());
+}
+
+#[test]
 fn textbox_paragraphs_stack_with_spacing() {
     // Mono size 10: cap 7, descent 2, advance 12. Two 1-line paragraphs with a
     // 20-unit paragraph-spacing: p0 baseline at cap (7); p1's baseline one
