@@ -283,6 +283,17 @@ export const CATALOG: Category[] = [
     ],
   },
   {
+    name: "Variable-width strokes",
+    note: "x:w on a path gives its stroke a width per anchor, lowered to one filled outline under the path's cap and join (§7.10).",
+    samples: [
+      {
+        file: "vstroke.xsvg",
+        title: "Widths per anchor",
+        blurb: "a taper, a brush stroke swelling through its middle, a pulsing wave, the three joins and three caps on the same stroke, a closed filled shape with the stroke on top, and a translucent loop that keeps even opacity where it overlaps itself",
+      },
+    ],
+  },
+  {
     name: "Inset & outset — path offsetting",
     note: "<x:offset in distance join> — grow/shrink a region by a Minkowski offset, baked to one <path> (§7.7).",
     samples: [

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="https://xsvg.visioncortex.org"
+     viewBox="0 0 720 470" font-family="'Helvetica Neue', Arial, sans-serif">
+  <rect x="0" y="0" width="720" height="470" fill="#ffffff"/>
+  <text x="28" y="32" font-size="14" font-weight="bold" fill="#0f172a">x:w — a stroke width per anchor, lowered to one filled outline (§7.10)</text>
+
+  <!-- A: a taper — two anchors, 2 → 30, linear in arc length along the curve -->
+  <text x="28" y="70" font-size="11" fill="#94a3b8">taper — x:w="2 30"</text>
+  <path d="M40 130 C120 60 190 170 300 100" x:w="2 30"
+        fill="none" stroke="#1657b5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- B: a brush stroke — three anchors, thin ends, a swell through the middle -->
+  <text x="380" y="70" font-size="11" fill="#94a3b8">brush — x:w="0 24 0"</text>
+  <path d="M390 155 C430 95 500 95 530 130 S620 170 680 110" x:w="0 24 0"
+        fill="none" stroke="#e11d48" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- C: a pulse — one width per anchor along a wave -->
+  <text x="28" y="186" font-size="11" fill="#94a3b8">pulse — x:w="2 16 2 16 2"</text>
+  <path d="M40 230 Q75 195 110 230 T180 230 T250 230 T320 230" x:w="2 16 2 16 2"
+        fill="none" stroke="#059669" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- D: joins — the same chevron under round / bevel / miter footprints -->
+  <text x="380" y="186" font-size="11" fill="#94a3b8">joins — round · bevel · miter</text>
+  <polyline points="390,260 425,200 460,260" x:w="4 28 4" fill="none" stroke="#6366f1" stroke-linejoin="round"/>
+  <polyline points="490,260 525,200 560,260" x:w="4 28 4" fill="none" stroke="#6366f1" stroke-linejoin="bevel"/>
+  <polyline points="590,260 625,200 660,260" x:w="4 28 4" fill="none" stroke="#6366f1" stroke-linejoin="miter"/>
+
+  <!-- E: caps — butt / round / square on the same taper -->
+  <text x="28" y="300" font-size="11" fill="#94a3b8">caps — butt · round · square</text>
+  <line x1="50" y1="330" x2="300" y2="330" x:w="6 22" stroke="#0f172a" stroke-linecap="butt"/>
+  <line x1="50" y1="370" x2="300" y2="370" x:w="6 22" stroke="#0f172a" stroke-linecap="round"/>
+  <line x1="50" y1="410" x2="300" y2="410" x:w="6 22" stroke="#0f172a" stroke-linecap="square"/>
+  <line x1="50" y1="318" x2="50" y2="422" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="300" y1="318" x2="300" y2="422" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- F: a closed shape with a fill — the stroke sits on top; Z runs back to the first width -->
+  <text x="380" y="300" font-size="11" fill="#94a3b8">closed, filled — stroke on top</text>
+  <polygon points="400,430 450,320 500,430" x:w="2 18 10"
+           fill="#fde68a" stroke="#b45309" stroke-linejoin="round"/>
+
+  <!-- G: a translucent loop — one region, so the overlap stays even, as a real stroke does -->
+  <text x="540" y="300" font-size="11" fill="#94a3b8">translucent overlap</text>
+  <path d="M560 435 C770 280 490 280 700 435" x:w="4 26"
+        fill="none" stroke="#7c3aed" stroke-opacity="0.55" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
