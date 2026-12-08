@@ -71,6 +71,25 @@ fn namespace_normalization_is_pinned() {
 }
 
 #[test]
+fn metadata_records_keep_their_namespace_and_literal_values() {
+    let svg = r#"<svg xmlns="http://www.w3.org/2000/svg" xmlns:v="urn:example:trace"><metadata><v:trace build="a&amp;b" stacked="true" name="var(token)" onclick="bad()"/><label xmlns="urn:example:labels">a&amp;b</label></metadata><v:trace/></svg>"#;
+    let out = compile(svg);
+    let xml = roxmltree::Document::parse(&out).unwrap();
+    let records: Vec<_> = xml
+        .descendants()
+        .filter(|n| n.has_tag_name(("urn:example:trace", "trace")))
+        .collect();
+    assert_eq!(records.len(), 1);
+    assert_eq!(records[0].attribute("build"), Some("a&b"));
+    assert_eq!(records[0].attribute("stacked"), Some("true"));
+    assert_eq!(records[0].attribute("name"), Some("var(token)"));
+    assert_eq!(records[0].attribute("onclick"), None);
+    assert!(xml
+        .descendants()
+        .any(|n| n.has_tag_name(("urn:example:labels", "label")) && n.text() == Some("a&b")));
+}
+
+#[test]
 fn static_subset_is_enforced() {
     // §9's static output subset, enforced (Plan.md R6): script and animation
     // elements drop with markers, on* event attributes strip silently.

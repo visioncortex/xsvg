@@ -1107,6 +1107,31 @@ fn artboard_backdrop(node: roxmltree::Node, ctx: &Ctx) -> Option<String> {
     Some(out)
 }
 
+/// A private metadata field with scalar attributes and optional character data.
+fn emit_metadata_record(node: roxmltree::Node, ns: &str, out: &mut String) {
+    let prefix = node.lookup_prefix(ns).unwrap_or("meta");
+    let name = format!("{prefix}:{}", node.tag_name().name());
+    out.push_str(&format!("<{name} xmlns:{prefix}=\""));
+    push_escaped(out, ns, true);
+    out.push('"');
+    for attr in node.attributes() {
+        if attr.namespace().is_none() && !attr.name().starts_with("on") {
+            out.push_str(&format!(" {}=\"", attr.name()));
+            push_escaped(out, attr.value(), true);
+            out.push('"');
+        }
+    }
+    if node.has_children() {
+        out.push('>');
+        for text in node.children().filter(|child| child.is_text()) {
+            push_escaped(out, text.text().unwrap_or(""), false);
+        }
+        out.push_str(&format!("</{name}>"));
+    } else {
+        out.push_str("/>");
+    }
+}
+
 fn serialize(node: roxmltree::Node, out: &mut String, is_root: bool, ctx: &Ctx) {
     if !node.is_element() {
         if node.is_text() {
@@ -1175,6 +1200,19 @@ fn serialize(node: roxmltree::Node, out: &mut String, is_root: bool, ctx: &Ctx) 
     }
 
     if let Some(ns) = node.tag_name().namespace() {
+        // Plain descriptive records in SVG metadata carry application data.
+        // Keep their namespace local even if the input bound it at the root.
+        if ns != SVG_NS
+            && ns != "http://www.w3.org/1999/xhtml"
+            && ns != "http://www.w3.org/1998/Math/MathML"
+            && node
+                .parent_element()
+                .is_some_and(|p| p.has_tag_name((SVG_NS, "metadata")))
+            && !node.children().any(|c| c.is_element())
+        {
+            emit_metadata_record(node, ns, out);
+            return;
+        }
         // A namespace bound by <x:import> is a loadable generator (§Extensibility).
         if ns != SVG_NS && ctx.imports.has(ns) {
             emit_plugin(node, ns, out, ctx);
