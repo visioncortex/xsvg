@@ -1,0 +1,23 @@
+{
+  "name": "@visioncortex/xsvg-fonts",
+  "version": "0.3.1",
+  "type": "module",
+  "license": "MIT",
+  "description": "Glyph outlines and scalar advances shared by XSVG JavaScript hosts.",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./load": {
+      "types": "./load.d.ts",
+      "import": "./load.js"
+    }
+  },
+  "dependencies": {
+    "fontkit": "2.0.4"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

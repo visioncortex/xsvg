@@ -1,7 +1,7 @@
 {
   "name": "@visioncortex/xsvg-compile",
   "version": "0.3.1",
-  "description": "Compile xsvg — an XML graphics format that compiles to plain SVG — in Node.js. Runs the WASM compiler with native (opentype.js) font metrics + glyph outlining. No browser, no cross-compilation.",
+  "description": "Compile xsvg — an XML graphics format that compiles to plain SVG — in Node.js. Runs the WASM compiler with fontkit font metrics + glyph outlining. No browser, no cross-compilation.",
   "type": "module",
   "license": "MIT",
   "author": "VisionCortex",
@@ -44,8 +44,8 @@
     "access": "public"
   },
   "dependencies": {
-    "opentype.js": "^2.0.0",
-    "svgpath": "^2.6.0"
+    "svgpath": "^2.6.0",
+    "@visioncortex/xsvg-fonts": "0.3.1"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",

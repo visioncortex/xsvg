@@ -900,7 +900,7 @@ the live-text placement.
 
 **The seam.** Outlines come from a platform `GlyphOutliner` (parallel to the `Measurer`/`Shaper`
 seams of §4): given a run, its style, size, and baseline origin, it returns a path `d` or `None`. The
-browser adapter backs it with [opentype.js](https://opentype.js.org) and therefore needs the font's
+browser adapter backs it with [fontkit](https://github.com/foliojs/fontkit) and therefore needs the font's
 **bytes** — the host application registers fonts by family (a family with no registered font ⇒ live
 `<text>`). Arbitrary installed system fonts are not outlinable this way.
 

@@ -103,7 +103,7 @@ standard, strongly wanted) · **S** = Stretch (advanced / later).
 | **Effects**: drop shadow, outer/inner glow, blur | AI | E | ◑ | SVG filters (passthrough); some work on `<text>` |
 | **Text as clip / mask** (image-through-text) | AI/PDF | E | ◑ | PDF render modes `Tr 4–7` (add to clip); SVG `clipPath`/`<text>` |
 | **Knockout / reverse text** | AI | S | ◑ | compositing |
-| **Create Outlines** (text → editable vector paths) | AI | C | ✅ | **shipped** — `outline="true"` traces glyphs to `<path>` via the `GlyphOutliner` seam (opentype.js), live-text fallback (§6.12); prerequisite for ★ rows above |
+| **Create Outlines** (text → editable vector paths) | AI | C | ✅ | **shipped** — `outline="true"` traces glyphs to `<path>` via the `GlyphOutliner` seam (fontkit in JavaScript hosts), live-text fallback (§6.12); prerequisite for ★ rows above |
 | **Invisible text** (present but not painted, for selection/extraction) | PDF | S | ✅ | PDF `Tr 3`; SVG opacity 0 / aria (passthrough) |
 
 ## E. Distortion & path effects

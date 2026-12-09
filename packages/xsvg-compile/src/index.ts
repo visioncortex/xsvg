@@ -1,8 +1,9 @@
+import { outlineOf } from "@visioncortex/xsvg-fonts";
 //! @visioncortex/xsvg-compile — compile xsvg to plain SVG in Node.js, no browser.
 //!
 //! xsvg is an XML graphics format that compiles to plain SVG (the text layout, warps, and
 //! gradient meshes SVG never got). This package runs the same WASM compiler the browser
-//! uses, backing its platform seams with native Node modules — opentype.js for font
+//! uses, backing its platform seams with native Node modules — fontkit for font
 //! metrics + glyph outlining, and a JS shape rasterizer for `in="#shape"` text flow. No
 //! native addon, no cross-compilation: one portable wasm + pure-JS deps.
 //!
@@ -11,7 +12,7 @@
 import { createRequire } from "node:module";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join as joinPath, resolve as resolvePath } from "node:path";
-import { advancesOf, EMPTY_FONTS, loadFontDir, type Font, type FontDb } from "./fonts.js";
+import { advancesOf, EMPTY_FONTS, loadFontDir, type FontDb } from "./fonts.js";
 import { rasterize } from "./rasterize.js";
 import { noPlugins, PluginRegistry, type ImportDecl } from "./plugins.js";
 
@@ -78,55 +79,45 @@ function firstFamily(family: string): string {
 }
 
 // "{style} {weight} {size}px {family}" (TextStyle::font_css).
-function parseFontCss(css: string): { style: string; size: number; family: string } {
-  const m = css.match(/^(\S+)\s+\S+\s+([\d.]+)px\s+(.*)$/);
+function parseFontCss(css: string): { style: string; weight: string; size: number; family: string } {
+  const m = css.match(/^(\S+)\s+(\S+)\s+([\d.]+)px\s+(.*)$/);
   return m
-    ? { style: m[1], size: parseFloat(m[2]), family: m[3] }
-    : { style: "normal", size: 16, family: "" };
+    ? { style: m[1], weight: m[2], size: parseFloat(m[3]), family: m[4] }
+    : { style: "normal", weight: "400", size: 16, family: "" };
 }
 
 function measure(fonts: FontDb, text: string, fontCss: string): number {
-  const { size, family, style } = parseFontCss(fontCss);
-  const font = fonts.resolve(firstFamily(family), style);
+  const { size, family, style, weight } = parseFontCss(fontCss);
+  const font = fonts.resolve(firstFamily(family), style, weight);
   if (!font) return 0;
   try {
-    return font.getAdvanceWidth(text, size);
+    return font.layout(text).advanceWidth * size / font.unitsPerEm;
   } catch {
     return 0;
   }
 }
 
 function metrics(fonts: FontDb, fontCss: string): number[] {
-  const { size, family, style } = parseFontCss(fontCss);
-  const font = fonts.resolve(firstFamily(family), style);
+  const { size, family, style, weight } = parseFontCss(fontCss);
+  const font = fonts.resolve(firstFamily(family), style, weight);
   if (!font) return [];
   const s = size / font.unitsPerEm;
-  let cap = font.tables.os2?.sCapHeight;
+  let cap = font.capHeight;
   if (!(cap && cap >= 0.4 * font.unitsPerEm && cap <= font.unitsPerEm)) {
-    const glyph = font.charToGlyph("H");
-    const top = glyph.index ? glyph.getBoundingBox().y2 : 0;
+    const glyph = font.glyphForCodePoint(72);
+    const top = glyph.id ? glyph.bbox.maxY : 0;
     if (top > 0) cap = top;
   }
-  const ex = font.tables.os2?.sxHeight;
+  const ex = font.xHeight;
   // [ascent, descent(+), capHeight, xHeight, underlineTop(+ below), underlineThickness,
   // strikeCenter(+ above), strikeThickness]; 0/absent → the Rust side uses its defaults.
   // `post` gives the underline's top as a negative offset; OS/2 the strikeout's top.
-  const post = font.tables.post ?? {};
-  const ulTop = post.underlinePosition ? -post.underlinePosition * s : 0;
-  const ulThick = post.underlineThickness ? post.underlineThickness * s : 0;
-  const stSize = font.tables.os2?.yStrikeoutSize ?? 0;
-  const stTop = font.tables.os2?.yStrikeoutPosition ?? 0;
+  const ulTop = font.underlinePosition ? -font.underlinePosition * s : 0;
+  const ulThick = font.underlineThickness ? font.underlineThickness * s : 0;
+  const stSize = font["OS/2"]?.yStrikeoutSize ?? 0;
+  const stTop = font["OS/2"]?.yStrikeoutPosition ?? 0;
   const stCenter = stTop && stSize ? (stTop - stSize / 2) * s : 0;
-  return [font.ascender * s, -font.descender * s, cap ? cap * s : 0, ex ? ex * s : 0, ulTop, ulThick, stCenter, stSize * s];
-}
-
-function outlineRun(font: Font | undefined, text: string, size: number, x: number, baseline: number): string {
-  if (!font) return "";
-  let d = font.getPath(text, x, baseline, size).toPathData(2);
-  // opentype.js v2 emits no explicit close commands; close each subpath so a stroked
-  // (keyline) glyph has no open gap — the exact fix the browser adapter applies.
-  if (d && !d.includes("Z")) d = d.replace(/M/g, (_m, i) => (i === 0 ? "M" : "ZM")) + "Z";
-  return d;
+  return [font.ascent * s, -font.descent * s, cap ? cap * s : 0, ex ? ex * s : 0, ulTop, ulThick, stCenter, stSize * s];
 }
 
 export interface CompileOptions {
@@ -221,10 +212,10 @@ function session(source: string, opts: CompileOptions) {
     (text: unknown, css: unknown) => measure(fonts, text as string, css as string),
     (css: unknown) => metrics(fonts, css as string),
     (d: unknown, rowH: unknown) => rasterize(d as string, rowH as number),
-    (text: unknown, fam: unknown, _w: unknown, style: unknown, size: unknown, x: unknown, b: unknown) =>
-      outlineRun(fonts.resolve(firstFamily(fam as string), style as string), text as string, size as number, x as number, b as number),
-    (text: unknown, fam: unknown, _w: unknown, style: unknown, size: unknown) =>
-      advancesOf(fonts.resolve(firstFamily(fam as string), style as string), text as string, size as number),
+    (text: unknown, fam: unknown, w: unknown, style: unknown, size: unknown, x: unknown, b: unknown) =>
+      outlineOf(fonts.resolve(firstFamily(fam as string), style as string, w as string), text as string, size as number, x as number, b as number),
+    (text: unknown, fam: unknown, w: unknown, style: unknown, size: unknown) =>
+      advancesOf(fonts.resolve(firstFamily(fam as string), style as string, w as string), text as string, size as number),
     resolve,
   ] as const;
   const hosts = [
@@ -305,7 +296,7 @@ export function normalizeSource(source: string): string {
   return stripGooglePrefix(source);
 }
 
-export { loadFontDir } from "./fonts.js";
-export type { FontDb } from "./fonts.js";
+export { loadFontDir } from "./public-fonts.js";
+export type { FontDb } from "./public-fonts.js";
 export { PluginRegistry } from "./plugins.js";
 export type { ImportDecl } from "./plugins.js";

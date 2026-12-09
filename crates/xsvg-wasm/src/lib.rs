@@ -1,7 +1,7 @@
 //! Browser adapter for the xsvg compiler. The compiler itself lives in `xsvg-core`
 //! (platform-agnostic); this crate is a thin wasm-bindgen layer that backs the core's
 //! platform seams with JS callbacks — `Measurer` (canvas `measureText` + font metrics),
-//! `Shaper` (path rasterize for region flow), and `GlyphOutliner` (opentype.js glyph
+//! `Shaper` (path rasterize for region flow), and `GlyphOutliner` (host-supplied glyph
 //! outlines + advance widths) — and exposes the `compile*` entry points to JS.
 
 use wasm_bindgen::prelude::*;
@@ -148,7 +148,7 @@ fn push_style_args(args: &js_sys::Array, style: &TextStyle, size: f64) {
 }
 
 /// Browser-backed [`GlyphOutliner`]. `outline_run(text, family, weight, style, size, x,
-/// baseline) => d | ""` returns a glyph outline (opentype.js), or `""` when the font's
+/// baseline) => d | ""` returns a glyph outline (host-supplied), or `""` when the font's
 /// bytes aren't available (→ fall back to live `<text>`). `advances(text, family,
 /// weight, style, size) => number[]` returns where each next character of the run
 /// begins per the same font — one entry per character, entry i the kerned pen x of

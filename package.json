@@ -33,7 +33,8 @@
     "check:incremental": "npm run wasm:node && npm -w @visioncortex/xsvg-compile run build && node --experimental-strip-types scripts/incremental-check.mjs",
     "check:dom": "npm run wasm:node && npm -w @visioncortex/xsvg-compile run build && node --experimental-strip-types scripts/dom-patch-check.mjs",
     "check:advances": "npm run wasm:node && npm -w @visioncortex/xsvg-compile run build && node scripts/advances-check.mjs",
-    "compare": "cargo build --release -p xsvg-cli && node scripts/compare.mjs"
+    "compare": "cargo build --release -p xsvg-cli && node scripts/compare.mjs",
+    "check:font-parity": "node scripts/font-parity/check.mjs"
   },
   "devDependencies": {
     "jsdom": "^29.1.1",
@@ -46,7 +47,6 @@
     "@codemirror/lang-xml": "^6.1.0",
     "@codemirror/state": "^6.7.0",
     "@codemirror/view": "^6.43.5",
-    "codemirror": "^6.0.2",
-    "opentype.js": "^2.0.0"
+    "codemirror": "^6.0.2"
   }
 }

@@ -11,7 +11,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 //   react   — the <XsvgView> React component (react is external / a peer dep)
 // Vite handles the two wasm assets natively — the compiler's `new URL('..._bg.wasm',
 // import.meta.url)` and the woff2 decoder's `import "./decompress.wasm?url"`.
-// opentype.js and react stay external (declared / peer dependencies).
+// @visioncortex/xsvg-fonts and react stay external (declared / peer dependencies).
 export default defineConfig({
   esbuild: { jsx: "automatic" },
   build: {
@@ -28,10 +28,10 @@ export default defineConfig({
       formats: ["es"],
     },
     rollupOptions: {
-      // opentype.js + react are declared/peer deps; the CodeMirror packages are
+      // @visioncortex/xsvg-fonts + react are declared/peer deps; the CodeMirror packages are
       // optional peers the inspector lazy-loads — all external, never bundled.
       external: [
-        "opentype.js",
+        /^@visioncortex\/xsvg-fonts(?:\/|$)/,
         "react",
         "react/jsx-runtime",
         "codemirror",

@@ -1,6 +1,6 @@
 //! The glyph-outlining seam ([`GlyphOutliner`]): turn a text run into vector `<path>`
 //! geometry ("create outlines"). Platform-free like [`super::measure::Measurer`] — a
-//! browser adapter backs it with opentype.js; tests use a stub.
+//! browser host uses the shared fontkit adapter; tests use a stub.
 
 use super::style::TextStyle;
 

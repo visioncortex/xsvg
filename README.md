@@ -223,7 +223,7 @@ restyles; an unknown viewer never sees the `var()` (it's already resolved).
 | Name | Kind | What it is |
 |---|---|---|
 | [`@visioncortex/xsvg-viewer`](packages/xsvg-viewer) | npm · browser | WASM compiler + `createPreview` slide-deck surface |
-| [`@visioncortex/xsvg-compile`](packages/xsvg-compile) | npm · Node | Browser-free `compile()`; opentype.js fonts, synchronous |
+| [`@visioncortex/xsvg-compile`](packages/xsvg-compile) | npm · Node | Browser-free `compile()`; fontkit fonts, synchronous |
 | `xsvg-cli` | crate · binary | The `xsvg` CLI — pure-Rust AOT compile, no browser |
 | `xsvg-core` | crate · lib | The compiler + geometry/text/gradient primitives (`compile` feature) |
 
@@ -231,8 +231,8 @@ restyles; an unknown viewer never sees the `var()` (it's already resolved).
 
 One Rust compiler, two platform backings. `xsvg-core` holds the whole lowering pipeline behind
 three platform seams — font metrics, glyph outlining, and shape rasterization (for text flow).
-`xsvg-wasm` backs them with browser callbacks (canvas, opentype.js) for the viewer; `xsvg-cli` and
-the Node package back them with native libraries (`ttf-parser`, `kurbo`, opentype.js). Because the
+`xsvg-wasm` backs them with browser callbacks (canvas, fontkit) for the viewer; `xsvg-cli` and
+the Node package back them with native libraries (`ttf-parser`, `kurbo`, fontkit). Because the
 browser and native paths run the *same* compiler, their output is verified pixel-identical for
 geometry and within a hair for text — see [docs/Headless.md](docs/Headless.md).
 

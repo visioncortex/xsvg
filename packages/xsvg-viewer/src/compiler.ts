@@ -1,3 +1,4 @@
+import { outlineOf, advancesOf, type Font } from "@visioncortex/xsvg-fonts";
 // Thin TS wrapper over the Rust→WASM compiler — the one compile core shared by the
 // embed, the interactive viewer, and the playground.
 //
@@ -177,31 +178,16 @@ export function rasterize(d: string, rowH: number): number[] {
 
 // Glyph outliner — the browser implementation of the core's `GlyphOutliner` seam.
 // "Create outlines" (`x:outline`/`outline="true"`) turns a text run into a <path>;
-// opentype.js needs the font *bytes*, keyed by family. A family with no registered
+// fontkit needs the font *bytes*, keyed by family. A family with no registered
 // font returns "" → the compiler falls back to live <text>, so nothing ever breaks.
-type OtGlyphPath = { toPathData(fractionalDigits?: number): string };
-type OtFont = {
-  getPath(t: string, x: number, y: number, size: number): OtGlyphPath;
-  getAdvanceWidth(t: string, size: number): number;
-  /** Visits each shaped glyph with its pen x; returns the run's advance. */
-  forEachGlyph(
-    t: string,
-    x: number,
-    y: number,
-    size: number,
-    options: undefined,
-    cb: (glyph: unknown, x: number) => void,
-  ): number;
-};
-const outlineFonts = new Map<string, OtFont>();
+const outlineFonts = new Map<string, Font>();
 
 // `font-family="-x-google-Anton"` sources the outline from Google Fonts by name. The
 // marker is stripped before compile (stripGooglePrefix) so layout, live <text>, and
 // the outline lookup all see the bare family ("Anton").
 const GOOGLE_PREFIX = "-x-google-";
 
-// opentype.js parses ttf/otf/woff directly but *rejects* woff2 (the format Google's
-// css2 API serves) — decompress woff2 → sfnt(ttf) first; anything else passes through.
+// Normalize WOFF2 to the same sfnt representation used for metrics and outlines in other hosts.
 const WOFF2_SIG = 0x774f4632; // 'wOF2'
 async function toSfnt(buf: ArrayBuffer): Promise<ArrayBuffer> {
   if (buf.byteLength < 4 || new DataView(buf).getUint32(0) !== WOFF2_SIG) return buf;
@@ -211,11 +197,13 @@ async function toSfnt(buf: ArrayBuffer): Promise<ArrayBuffer> {
   return u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength) as ArrayBuffer;
 }
 
-/** Register a font (by CSS family) for create-outlines, loaded from `url` (ttf/otf/woff/woff2). */
+/** Register a font (by CSS family) for create-outlines, loaded from a font URL. */
 export async function registerOutlineFont(family: string, url: string): Promise<void> {
-  const { parse } = await import("opentype.js");
-  const bytes = await toSfnt(await (await fetch(url)).arrayBuffer());
-  outlineFonts.set(family.toLowerCase(), parse(bytes) as OtFont);
+  const { parseFont } = await import("@visioncortex/xsvg-fonts/load");
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Font fetch failed: ${response.status}`);
+  const bytes = await toSfnt(await response.arrayBuffer());
+  outlineFonts.set(family.toLowerCase(), parseFont(new Uint8Array(bytes)));
   // Expose the same bytes as a live web font so plain <text> in this family renders
   // correctly too — not just the outlined <path>. Reuses the fetched bytes (no extra
   // request); a failure just leaves live text to fall back.
@@ -306,7 +294,7 @@ function firstFamily(family: string): string {
 }
 
 // A registered outline font for a (possibly comma-listed) CSS family, or undefined.
-function lookupFont(family: string): OtFont | undefined {
+function lookupFont(family: string): Font | undefined {
   return outlineFonts.get(firstFamily(family).toLowerCase());
 }
 
@@ -319,11 +307,7 @@ function outline(
   x: number,
   baseline: number,
 ): string {
-  const font = lookupFont(family);
-  if (!font) return ""; // no bytes for this family → Rust keeps live <text>
-  // opentype.js v2 emits no close commands; the core closes every contour
-  // itself (`close_contours`), for this and every other outliner
-  return font.getPath(text, x, baseline, size).toPathData(2);
+  return outlineOf(lookupFont(family), text, size, x, baseline);
 }
 
 // The pen x where each next character of a run begins, per the outline font's own
@@ -341,16 +325,7 @@ function advances(
   _style: string,
   size: number,
 ): number[] {
-  const font = lookupFont(family);
-  if (!font) return [];
-  const chars = Array.from(text);
-  if (chars.length === 0) return [];
-  const starts: number[] = [];
-  const total = font.forEachGlyph(text, 0, 0, size, undefined, (_glyph, x) => {
-    starts.push(x);
-  });
-  if (starts.length === chars.length) return [...starts.slice(1), total];
-  return chars.map((_c, i) => font.getAdvanceWidth(chars.slice(0, i + 1).join(""), size));
+  return advancesOf(lookupFont(family), text, size);
 }
 
 /**

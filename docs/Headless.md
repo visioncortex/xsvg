@@ -1,12 +1,13 @@
 # Headless compiler & browser-parity tests
 
-xsvg compiles in two places over **one shared core** (`crates/xsvg-core`):
+Three hosts compile XSVG through **one shared core** (`crates/xsvg-core`):
 
 - **Browser** — `crates/xsvg-wasm` backs the core's platform seams (`Measurer`,
   `Shaper`, `GlyphOutliner`) with JS callbacks (canvas `measureText`, an offscreen
-  path rasterizer, opentype.js). Used by the web viewer/playground/preview.
+  path rasterizer, fontkit). Used by the web viewer/playground/preview.
+- **Node** — `@visioncortex/xsvg-compile` uses the same fontkit adapter as the viewer and Stylus for glyph outlines and advances. The [WebKit parity check](../scripts/font-parity/README.md) compares their compiled paths with live browser text.
 - **Native** — `crates/xsvg-cli` backs the same seams with Rust libraries and needs
-  no browser: `ttf-parser` for metrics + glyph outlines, `kurbo` for the shape-flow
+  no browser: `rustybuzz` for shaping, `ttf-parser` for metrics + glyph outlines, `kurbo` for the shape-flow
   rasterizer (which mirrors the browser rasterizer's row/step formulas so spans line
   up). Fonts are loaded at runtime from `--font-directory` (see below).
 

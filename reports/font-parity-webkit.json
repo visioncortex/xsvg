@@ -1,0 +1,6252 @@
+{
+  "browser": "WebKit 26.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "size": 64,
+  "rasterScale": 2,
+  "minOverlap": 0.95,
+  "minEdgeCoverage": 0.99,
+  "maxAdvanceDifference": 1,
+  "results": [
+    {
+      "family": "Montserrat",
+      "popularity": 2,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtr6Ew-.ttf",
+      "sha256": "84f3d3275dfb159dd311c61828fd754a82ec31c377120518e2cd3e7d34394e96",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9020123926978582,
+        "ink": 41373,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9020523841827839,
+        "ink": 41375,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.0001093749999654392,
+      "svgTextLength": 1037.7598876953125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Roboto",
+      "popularity": 2,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbWmT.ttf",
+      "sha256": "dece7c71bbe61710787f0839c722c65e87355dd2eb4a823e6b5488121ff81e4b",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.915065154594331,
+        "ink": 49402,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9150656835650174,
+        "ink": 49402,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 964.0625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Inter",
+      "popularity": 3,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf",
+      "sha256": "1b08e7fc267a5c7e1d614100f604b83e7e8a0be241f0f288faa2b3ac93a683ba",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9143071158432887,
+        "ink": 52157,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9143077384355928,
+        "ink": 52157,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 1029.34375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Open Sans",
+      "popularity": 3,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsjZ0C4n.ttf",
+      "sha256": "47ed1cfaa7ffca04a04ab850b2938fd52c09d1b44cfa3e2980878e166b0cbd87",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9061543494167639,
+        "ink": 44742,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9061534665583874,
+        "ink": 44742,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 984.125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Poppins",
+      "popularity": 3,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrFJA.ttf",
+      "sha256": "cdedb1729acac414ed01744a11da7badb86adf13108e7bd3fa161b9323f7fe54",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.917256692838602,
+        "ink": 53283,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9172565507340098,
+        "ink": 53283,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00013769531256002665,
+      "svgTextLength": 1052.4161376953125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Google Sans",
+      "popularity": 4,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/googlesans/v77/4Ua_rENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RFD48TE63OOYKtrwEIKli.ttf",
+      "sha256": "76c68aca8b2191521031d36621b19380cd248b614aff5b75984c2158cd251b6a",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9144384228318908,
+        "ink": 48909,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9144390659367637,
+        "ink": 48910,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000024414062522737368,
+      "svgTextLength": 972.0320434570312,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Roboto Condensed",
+      "popularity": 5,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/robotocondensed/v31/ieVo2ZhZI2eCN5jzbjEETS9weq8-_d6T_POl0fRJeyWyovBJ.ttf",
+      "sha256": "ef9d48725ff2bd72cd569ca50555fb781f99cf8f3a88a3bb3c8a4c85fd574458",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9165896698975412,
+        "ink": 44732,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9165905627705557,
+        "ink": 44732,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 854.9375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Arimo",
+      "popularity": 6,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/arimo/v36/P5sfzZCDf9_T_3cV7NCUECyoxNk37cxsBw.ttf",
+      "sha256": "e5717ff6c2063b0e596176ddad929b0a98a6d8db694f43a8ba26c99675625b67",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9170276576471659,
+        "ink": 48794,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9170282443639377,
+        "ink": 48794,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 985.40625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Playfair Display",
+      "popularity": 6,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKdFvUDQ.ttf",
+      "sha256": "1609a54fa3ad1abc8d0037132f73700333241ea0b65672079998e352f151dea7",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8730916829238627,
+        "ink": 36665,
+        "edgeCoverage": 0.9999752100944496
+      },
+      "native": {
+        "iou": 0.8730852861483226,
+        "ink": 36667,
+        "edgeCoverage": 0.9999752100944496
+      },
+      "advanceDifference": 0.00005664062496180122,
+      "svgTextLength": 949.6959228515625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Nunito",
+      "popularity": 7,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/nunito/v32/XRXI3I6Li01BKofiOc5wtlZ2di8HDLshRTM.ttf",
+      "sha256": "9ecbdba35fa74f10a1a916c31649b802a12deb9e66c7b1fe4650afcfd4d16971",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9122255452994125,
+        "ink": 42405,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9122256376959575,
+        "ink": 42405,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.0000869140625354703,
+      "svgTextLength": 985.0880126953125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Noto Sans JP",
+      "popularity": 8,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/notosansjp/v57/-F6jfjtqLzI2JPCgQBnw7HFyzSD-AsregP8VFBEj75s.ttf",
+      "sha256": "f037d714109f22d57ce75fd9a6b9d23439c903061fb11106c070b2dcc03f2021",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9164911828556085,
+        "ink": 48668,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.916490363504929,
+        "ink": 48668,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00015576171870179678,
+      "svgTextLength": 964.544189453125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Raleway",
+      "popularity": 8,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/raleway/v37/1Ptxg8zYS_SKggPN4iEgvnHyvveLxVvaooCP.ttf",
+      "sha256": "943300b002516feaf028c27aceaa2f473f2e1c0229ed913652a406d43277d9ba",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8942096857926326,
+        "ink": 38452,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8942075401129729,
+        "ink": 38453,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00003466796874818101,
+      "svgTextLength": 988.4159545898438,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Lato",
+      "popularity": 9,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/lato/v25/S6uyw4BMUTPHvxk.ttf",
+      "sha256": "f43f1c7780d69792278f04b136c934a0298fc66f2e974bac13dd2e53adc52bde",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9182771466664539,
+        "ink": 46639,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.918277866581882,
+        "ink": 46640,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00010742187498635758,
+      "svgTextLength": 950.4639282226562,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Manrope",
+      "popularity": 9,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk79FO_F.ttf",
+      "sha256": "ed335894f8d954263675f7e457bf657374d8b7be629be4dc43aef97c309ad3ae",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9076775773270092,
+        "ink": 46005,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9076648641353813,
+        "ink": 46005,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.0000673828125172804,
+      "svgTextLength": 975.5518798828125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Roboto Slab",
+      "popularity": 9,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/robotoslab/v36/BngbUXZYTXPIvIBgJJSb6s3BzlRRfKOFbvjojISWaA.ttf",
+      "sha256": "1c33d32c3a4288959f47c6909e8ddface1a7b199d0025e0191392d4d88eb8224",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9245748241814198,
+        "ink": 53153,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9245729803799851,
+        "ink": 53153,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 978.40625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Rubik",
+      "popularity": 9,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/rubik/v31/iJWZBXyIfDnIV5PNhY1KTN7Z-Yh-B4i1UA.ttf",
+      "sha256": "cc6a4222027f8e57ff86a50c5ba88f12326d7223bde9bf6531538633ebad3343",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9291832019095297,
+        "ink": 53512,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9291836063483899,
+        "ink": 53512,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00007568359376364242,
+      "svgTextLength": 1001.216064453125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Merriweather",
+      "popularity": 11,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/merriweather/v33/u-4D0qyriQwlOrhSvowK_l5UcA6zuSYEqOzpPe3HOZJ5eX1WtLaQwmYiScCmDxhtNOKl8yDr3icqEw.ttf",
+      "sha256": "e029d3b71e5bae3877c73f4f2b15af28db16593d49b0aed2a328d37ff7075846",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9159598699070008,
+        "ink": 55267,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9159561650530864,
+        "ink": 55267,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00002099609378092282,
+      "svgTextLength": 999.52001953125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Roboto Flex",
+      "popularity": 11,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/robotoflex/v31/NaNnepOXO_NexZs0b5QrzlOHb8wCikXpYqmZsWI-__OGbt8jZktqc2V3Zs0KvDLdBP8SBZtOs2IifRuUZQMsPJtUsR4DEK6cULNeUx9XgTnH37Ha_FIAp4Fm0PP1hw45DntW2x0wZGzhPmr1YNMYKYn9_1IQXGwJAiUJVUMdN5YUW4O8HtSoXjC1z3QSabshNFVe3e0O5j3ZjrZCu23Qd4G0EBysQNK-QKavMl1cKq3tHXtXi8mzLjaAQbE.ttf",
+      "sha256": "f1ad5ed3131510cc8fb647844b857ec29c2aa92f963b48e4f6725cc7e26d6d48",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9239056598815892,
+        "ink": 50114,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9239051419711485,
+        "ink": 50114,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 952.25,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Figtree",
+      "popularity": 12,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/figtree/v9/_Xmz-HUzqDCFdgfMsYiV_F7wfS-Bs_d_QF5e.ttf",
+      "sha256": "81f3fc9d8d4e307e5ae0dd43a03d22eb90d50b6cc72241552c460a59b6731b31",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9114289348151731,
+        "ink": 46103,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.911413833181182,
+        "ink": 46102,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000018554687471805664,
+      "svgTextLength": 979.0079345703125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Noto Sans KR",
+      "popularity": 13,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/notosanskr/v40/PbyxFmXiEBPT4ITbgNA5Cgms3VYcOA-vvnIzzuoyeLQ.ttf",
+      "sha256": "84e2b8acadd0a01af9f0de6b0a2d29117fb5b0eabd7c2f8353d9d2da0461d5fa",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9164911828556085,
+        "ink": 48668,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.916490363504929,
+        "ink": 48668,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00015576171870179678,
+      "svgTextLength": 964.544189453125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Ubuntu",
+      "popularity": 13,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/ubuntu/v21/4iCs6KVjbNBYlgo6eA.ttf",
+      "sha256": "bfd3c550f0552ddfc6070f6c4955a19dd560527647accd41506b9622d7f1358f",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9182667756234424,
+        "ink": 49432,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9182664066953078,
+        "ink": 49432,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000012207031204525265,
+      "svgTextLength": 968.2560424804688,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Roboto Mono",
+      "popularity": 14,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/robotomono/v31/L0xuDF4xlVMF-BfR8bXMIhJHg45mwgGEFl0_3vqPQw.ttf",
+      "sha256": "329949c551e04130eeb43580e149a2d548090e71359d05d925329ae123fac5c9",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9190079408467041,
+        "ink": 50821,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9190080242113858,
+        "ink": 50822,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 1229,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "JetBrains Mono",
+      "popularity": 15,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKxjPQ.ttf",
+      "sha256": "44ce4a84f20d60f24539bd0cef11f79c29e38609e0f8adf18551c9794a5d9dc3",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9217938437905003,
+        "ink": 52802,
+        "edgeCoverage": 0.9999645578592947
+      },
+      "native": {
+        "iou": 0.9217879657064261,
+        "ink": 52800,
+        "edgeCoverage": 0.9999645578592947
+      },
+      "advanceDifference": 0.00041503906254547474,
+      "svgTextLength": 1228.8004150390625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Noto Sans",
+      "popularity": 15,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/notosans/v42/o-0mIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjcz6L1SoM-jCpoiyD9A99d.ttf",
+      "sha256": "5be701a9511117e73603bdab95947feef4f18bd1851dbddc30659370b26c69f1",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.914956304020734,
+        "ink": 47896,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9149625967319359,
+        "ink": 47896,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00016601562504092726,
+      "svgTextLength": 989.7601318359375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Archivo",
+      "popularity": 16,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/archivo/v25/k3k6o8UDI-1M0wlSV9XAw6lQkqWY8Q82sJaRE-NWIDdgffTTNDNp8A.ttf",
+      "sha256": "01170409e32e22123a354fbaa7dcb5ca5300790bb77c05d569ec8fdc394e78c9",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9208581481824882,
+        "ink": 51702,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9208561612807716,
+        "ink": 51701,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.0000869140625354703,
+      "svgTextLength": 964.4160766601562,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Oswald",
+      "popularity": 16,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/oswald/v57/TK3_WkUHHAIjg75cFRf3bXL8LICs1_FvgUE.ttf",
+      "sha256": "bd6ff5a83bcdc92d7aac6dbb16e4dd2b0b0320bec6402bb81f5dd9735b500e46",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9151479509505893,
+        "ink": 56327,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9151413589853571,
+        "ink": 56325,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000016601562492724042,
+      "svgTextLength": 791.7440185546875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Source Sans 3",
+      "popularity": 16,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/sourcesans3/v20/nwpBtKy2OAdR1K-IwhWudF-R9QMylBJAV3Bo8Ky461EN.ttf",
+      "sha256": "20ab9752bd19a373dba627393b6c142e6cf8fc2f219119a8e0cb1442ef679ec5",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9109194938892742,
+        "ink": 39677,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9109205340684379,
+        "ink": 39677,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.0001411132813018412,
+      "svgTextLength": 863.3599243164062,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "DM Sans",
+      "popularity": 17,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2tp2ywxg089UriI5-g4vlH9VoD8CmcqZG40F9JadbnoEwAopxhTg.ttf",
+      "sha256": "b0ae3e89a7d3ef2b1838bb4b1ceb0b17cc3435af061eee809d76aa623ff116e9",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9112694393266654,
+        "ink": 47114,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9112690543704465,
+        "ink": 47114,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000008789062462710717,
+      "svgTextLength": 1005.3118896484375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Lora",
+      "popularity": 17,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/lora/v37/0QI6MX1D_JOuGQbT0gvTJPa787weuyJG.ttf",
+      "sha256": "1d37d1e34c77be80f0119754ad78df9aad30d5b1c78132a4cbdac0fe567f5d4f",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9005670388825214,
+        "ink": 42355,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9005696483938077,
+        "ink": 42356,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00004101562501546141,
+      "svgTextLength": 981.9520263671875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Archivo Black",
+      "popularity": 18,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/archivoblack/v23/HTxqL289NzCGg4MzN6KJ7eW6OYs.ttf",
+      "sha256": "355b89d43e95edd50a58dad2029689c56027ef19cf9f2f03c9d3605e87ee182e",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.955190215243234,
+        "ink": 100562,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9551958036427517,
+        "ink": 100564,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00007714843741268851,
+      "svgTextLength": 1198.39990234375,
+      "strict": true,
+      "pass": true
+    },
+    {
+      "family": "Inconsolata",
+      "popularity": 18,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/inconsolata/v37/QldgNThLqRwH-OJ1UHjlKENVzkWGVkL3GZQmAwLYxYWI2qfdm7Lpp4U8aRo.ttf",
+      "sha256": "a3101dfafb0f3b82ad95023cd08ed6e5b998f7b374633b940177af5f69e75432",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9185750617219981,
+        "ink": 34025,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9185716726319932,
+        "ink": 34026,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 1024,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "IBM Plex Sans",
+      "popularity": 19,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/ibmplexsans/v23/zYXGKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSD6llzAA.ttf",
+      "sha256": "6dbe082463cf749cfa057d45c3048c90f4df031496498e5b5bdfd0b6babb9d16",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8995476767177162,
+        "ink": 44847,
+        "edgeCoverage": 0.9999792255276716
+      },
+      "native": {
+        "iou": 0.8995478209397536,
+        "ink": 44847,
+        "edgeCoverage": 0.9999792255276716
+      },
+      "advanceDifference": 0.00004345703121089173,
+      "svgTextLength": 969.1520385742188,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Share Tech",
+      "popularity": 19,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/sharetech/v23/7cHtv4Uyi5K0OeZ7bohUwHo.ttf",
+      "sha256": "244995de7664002c21ba4c6df31fb42c9bfed61a7c777d2f187551df163b302d",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9029970746283306,
+        "ink": 40070,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9029972563848804,
+        "ink": 40070,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00009570312499818101,
+      "svgTextLength": 816.5120849609375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Mulish",
+      "popularity": 20,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/mulish/v18/1Ptyg83HX_SGhgqO0yLcmjzUAuWexZNRwaA.ttf",
+      "sha256": "46ee5f47fed537401cd92c16b666fccd05140bab39a0390a9b90ee1040c31af9",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9099388953229018,
+        "ink": 43774,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9099399488986248,
+        "ink": 43774,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000007324218699977791,
+      "svgTextLength": 1009.0880126953125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Smooch Sans",
+      "popularity": 20,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/smoochsans/v15/c4mz1n5uGsXss2LJh1QH6b129FZvxPj6I4oiwUBodg.ttf",
+      "sha256": "087ab5d7661b21e73d4d7e534e215cfadd8cb08ba31ff8b1a2255027c2dcefcb",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8555590167193675,
+        "ink": 23622,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8555396980197738,
+        "ink": 23622,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000019042968801841198,
+      "svgTextLength": 640.6400146484375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Prompt",
+      "popularity": 21,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/prompt/v12/-W__XJnvUD7dzB26Zw.ttf",
+      "sha256": "3a78595458f626e22fe9f800df463c80c1d8f3e69ea1b590754de1a3c3c0dc6c",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9238111479888351,
+        "ink": 53587,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9238091653340976,
+        "ink": 53587,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000003906249958163244,
+      "svgTextLength": 1077.56787109375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Barlow Condensed",
+      "popularity": 22,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTx3L3I-JCGChYJ8VI-L6OO_au7B2xY.ttf",
+      "sha256": "c82d65280835cb3cd1b499863cf68cae8c6193c45ffae9495d28d01f749a9ae2",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8920352300694596,
+        "ink": 35118,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8920330031116528,
+        "ink": 35119,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000024414062522737368,
+      "svgTextLength": 718.5919189453125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Nunito Sans",
+      "popularity": 22,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/nunitosans/v19/pe1mMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfGWVpNn64CL7U8upHZIbMV51Q42ptCp5F5bxqqtQ1yiU4G1ilntA.ttf",
+      "sha256": "a699fa825cd47524461c459a54fe3cd51eb13e1e76ba238fe6ea86932979a808",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9078904023853398,
+        "ink": 42457,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9078896260306594,
+        "ink": 42458,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000007324218699977791,
+      "svgTextLength": 984.7039184570312,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "PT Serif",
+      "popularity": 23,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/ptserif/v19/EJRVQgYoZZY2vCFuvDFR.ttf",
+      "sha256": "6902e32186c45fd344901f936d563fe61dfd8d29133e3d97f7163c86b08ede9c",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9075824406291494,
+        "ink": 43677,
+        "edgeCoverage": 0.9999787802911344
+      },
+      "native": {
+        "iou": 0.9075818049718538,
+        "ink": 43676,
+        "edgeCoverage": 0.9999787802911344
+      },
+      "advanceDifference": 0.000014160156297293724,
+      "svgTextLength": 960.320068359375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Public Sans",
+      "popularity": 23,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/publicsans/v21/ijwGs572Xtc6ZYQws9YVwllKVG8qX1oyOymuFpm5ww.ttf",
+      "sha256": "d8a092f98db3ae7c7f01e73f8f23aaaec97f16c325765042ae5a052f4d8de546",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8602857610658755,
+        "ink": 50594,
+        "edgeCoverage": 0.9992803100202989
+      },
+      "native": {
+        "iou": 0.8602886260031339,
+        "ink": 50594,
+        "edgeCoverage": 0.9992803100202989
+      },
+      "advanceDifference": 0.8318535156249709,
+      "svgTextLength": 1009.7918701171875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Changa One",
+      "popularity": 24,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/changaone/v22/xfu00W3wXn3QLUJXhzq46AY.ttf",
+      "sha256": "d62b7b9ca29496cccbde36f25ac3fbddcffce57fbe6877fbcc6e1ca141acc0ec",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9591703220047935,
+        "ink": 86579,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9590137123021526,
+        "ink": 86557,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000007324218699977791,
+      "svgTextLength": 932.031982421875,
+      "strict": true,
+      "pass": true
+    },
+    {
+      "family": "Fraunces",
+      "popularity": 24,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/fraunces/v39/6NUh8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0K7iN7hzFUPJH58nib1603gg7S2nfgRYIctxujDg.ttf",
+      "sha256": "3eb6cf0a14feb1876cc464fa093af4e0c5b05dc46dec65619c1d95f2a1ab5aa7",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9055059855998089,
+        "ink": 47821,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.90551054023637,
+        "ink": 47821,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00006250000001273293,
+      "svgTextLength": 993.3439331054688,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Inter Tight",
+      "popularity": 25,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/intertight/v9/NGSnv5HMAFg6IuGlBNMjxJEL2VmU3NS7Z2mjDw-qXA.ttf",
+      "sha256": "27350bc95b961b9b4e1a80d872f49e903fe727f290f6b2a079e67ceb1685fb1f",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9185663565410045,
+        "ink": 49932,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9185665029440929,
+        "ink": 49932,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 928.5625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Noto Serif",
+      "popularity": 26,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/notoserif/v33/ga6iaw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTa32J4wsL2JAlAhZqFCjwA.ttf",
+      "sha256": "5473d2e43bdd018ee124a4addba8091fd0a29894b121cbb741023af6549662b6",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9127512056911798,
+        "ink": 48494,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9127484027327002,
+        "ink": 48494,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00006347656244543032,
+      "svgTextLength": 998.1441040039062,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Sora",
+      "popularity": 26,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/sora/v17/xMQOuFFYT72X5wkB_18qmnndmSdSnn-K.ttf",
+      "sha256": "1b547e90e4c49aa12e9a35ca8acc91732e188aa9fdbe08d2299ea4d4cae72145",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9267686828917423,
+        "ink": 57345,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9267735261729797,
+        "ink": 57345,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000003906249958163244,
+      "svgTextLength": 1072.4478759765625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Geist",
+      "popularity": 27,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/geist/v5/gyBhhwUxId8gMGYQMKR3pzfaWI_RnOM4nQ.ttf",
+      "sha256": "ccce59465ae5c61930ada5453834f60500fbd95084d85db63e0e65fad0125455",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9138985702831205,
+        "ink": 51205,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9138946915205765,
+        "ink": 51205,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00007177734380547918,
+      "svgTextLength": 1006.2719116210938,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Noto Serif JP",
+      "popularity": 27,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/notoserifjp/v34/xn71YHs72GKoTvER4Gn3b5eMRtWGkp6o7MjQ2bwxOubA.ttf",
+      "sha256": "11bb8d2b5e3589d9d4ca0de2c3c4d98cf5ef16cc2b7ee4f257d489e7b214eaf6",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8845878783886514,
+        "ink": 39655,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8846072840573719,
+        "ink": 39656,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00005664062496180122,
+      "svgTextLength": 1029.1839599609375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Outfit",
+      "popularity": 27,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4TC1C4E.ttf",
+      "sha256": "6a8c9be856a6b9e09c66615634904616152c9de5e44db343a3ced240479c586a",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.919208454043405,
+        "ink": 48761,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9192086984028963,
+        "ink": 48760,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00014257812495088729,
+      "svgTextLength": 958.9122314453125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Plus Jakarta Sans",
+      "popularity": 28,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_qU7NSg.ttf",
+      "sha256": "076831b98043f50f829b6c91db3be4a844641f1c95bccff5c886ed87c661a852",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9101448014312485,
+        "ink": 47554,
+        "edgeCoverage": 0.9999804957968442
+      },
+      "native": {
+        "iou": 0.9101436023356317,
+        "ink": 47554,
+        "edgeCoverage": 0.9999804957968442
+      },
+      "advanceDifference": 0.00011962890630456968,
+      "svgTextLength": 1014.7200927734375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Schibsted Grotesk",
+      "popularity": 28,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/schibstedgrotesk/v7/JqzK5SSPQuCQF3t8uOwiUL-taUTtarVKQ9vZ6pJJWlMNIsEATw.ttf",
+      "sha256": "357651a7214aa7f518688f3f0deefff8432890825336a75df64185fc3103c965",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9084566643861464,
+        "ink": 49018,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9084567247747256,
+        "ink": 49019,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 997.28125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Source Code Pro",
+      "popularity": 28,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DMyQhM4.ttf",
+      "sha256": "66a11c481af5bdcdb91a72282bdb0b9bb5992208a72d89e1dd393e5e8255c7a2",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9115413730205245,
+        "ink": 42855,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9115415279709752,
+        "ink": 42853,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00041503906254547474,
+      "svgTextLength": 1228.8004150390625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Caveat",
+      "popularity": 29,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/caveat/v23/WnznHAc5bAfYB2QRah7pcpNvOx-pjfJ9SII.ttf",
+      "sha256": "012f33f9814bf9614973983335c3a375fe267c094e7c09a02a276cd1dcd4180a",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.6835738333115832,
+        "ink": 26931,
+        "edgeCoverage": 0.9381579841065001
+      },
+      "native": {
+        "iou": 0.8807866073184661,
+        "ink": 26701,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 1.08814257812503,
+      "svgTextLength": 748.6078491210938,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "family": "Libre Franklin",
+      "popularity": 29,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/librefranklin/v20/jizOREVItHgc8qDIbSTKq4XkRg8T88bjFuXOnduhLsWUBw.ttf",
+      "sha256": "b03fb188d88811436d8b7d7b2b4964921a2c4416f0c042c7ecdb443dcd6e999d",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.906103066619793,
+        "ink": 48947,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9060912769302423,
+        "ink": 48947,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000019531250018189894,
+      "svgTextLength": 1021.43994140625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Assistant",
+      "popularity": 30,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/assistant/v24/2sDPZGJYnIjSi6H75xkZZE1I0yCmYzzQtuZnEGE.ttf",
+      "sha256": "7db29a71f35e1b3cd9168e69ecba50d2f9f1fddee3e4e9dd727166234c15d3cb",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8958035952189429,
+        "ink": 35355,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8957995309691993,
+        "ink": 35355,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00009082031249363354,
+      "svgTextLength": 853.183837890625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Kanit",
+      "popularity": 30,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/kanit/v17/nKKZ-Go6G5tXcoaS.ttf",
+      "sha256": "0b101fdc1a77fb29137731819bf164b3e9b4da19b22a7b2295f0e233c53c486d",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9279704678650625,
+        "ink": 50857,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9279606309566639,
+        "ink": 50857,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00003271484376909939,
+      "svgTextLength": 946.3038940429688,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Cabin",
+      "popularity": 31,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/cabin/v35/u-4X0qWljRw-PfU81xCKCpdpbgZJl6XFpfEd7eA9BIxxkV2EL7E.ttf",
+      "sha256": "00ab1bdf700378ee0c0cd80d9c4d8c51eb9a61b8d56933629ca8691af541ec64",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9165518684714297,
+        "ink": 47260,
+        "edgeCoverage": 0.999980171319797
+      },
+      "native": {
+        "iou": 0.9165501757366474,
+        "ink": 47260,
+        "edgeCoverage": 0.999980171319797
+      },
+      "advanceDifference": 0.000008300781246362021,
+      "svgTextLength": 898.6880493164062,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "DM Serif Display",
+      "popularity": 31,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/dmserifdisplay/v17/-nFnOHM81r4j6k0gjAW3mujVU2B2K_c.ttf",
+      "sha256": "c03775f8cc3db88cfea259b231abe13f94e6a3d3cb01c09477a2e42a1f5919e1",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9149766775000522,
+        "ink": 49919,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9149762210565713,
+        "ink": 49919,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00007910156250545697,
+      "svgTextLength": 923.4561157226562,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Urbanist",
+      "popularity": 32,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/urbanist/v18/L0xjDF02iFML4hGCyOCpRdycFsGxSrqDyx4fFg.ttf",
+      "sha256": "599ec73b0a0388ba35a861b6f40bb77f9874b77c13f6499b15ad734f5715505c",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9019166812410612,
+        "ink": 40946,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9019136267272403,
+        "ink": 40946,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00009570312499818101,
+      "svgTextLength": 948.2879638671875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Bitter",
+      "popularity": 33,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/bitter/v42/raxhHiqOu8IVPmnRc6SY1KXhnF_Y8fbfCL8.ttf",
+      "sha256": "04b9e632f0791325153b80c882bdb6b1f099fdd5de99406e0485aa9a00e5674a",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9122183642822602,
+        "ink": 44869,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9122119430120589,
+        "ink": 44869,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00012744140622089617,
+      "svgTextLength": 971.6478881835938,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Work Sans",
+      "popularity": 33,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/worksans/v24/QGY_z_wNahGAdqQ43RhVcIgYT2Xz5u32K0nXNig.ttf",
+      "sha256": "a131e7022b34ef1950a9d6bdda16f5d4509cc1fe1af5991a4552febd2a4027e5",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9056285412393399,
+        "ink": 44224,
+        "edgeCoverage": 0.99997901760423
+      },
+      "native": {
+        "iou": 0.9056230819045545,
+        "ink": 44224,
+        "edgeCoverage": 0.99997901760423
+      },
+      "advanceDifference": 0.00013085937507639755,
+      "svgTextLength": 1047.9998779296875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Alfa Slab One",
+      "popularity": 34,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/alfaslabone/v21/6NUQ8FmMKwSEKjnm5-4v-4Jh6dU.ttf",
+      "sha256": "0e834ddadca6dc95b5502c01f8911b7a77f50a350ac7400a6e2d9a3bfb1cd02f",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9663023968888493,
+        "ink": 126743,
+        "edgeCoverage": 0.9999923104132384
+      },
+      "native": {
+        "iou": 0.9662980823912241,
+        "ink": 126743,
+        "edgeCoverage": 0.9999923104132384
+      },
+      "advanceDifference": 0.00009374999990541255,
+      "svgTextLength": 1129.5360107421875,
+      "strict": true,
+      "pass": true
+    },
+    {
+      "family": "Source Serif 4",
+      "popularity": 34,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/sourceserif4/v15/vEFy2_tTDB4M7-auWDN0ahZJW3IX2ih5nk3AucvUHf6OAVIJmeUDygwjihdqrhw.ttf",
+      "sha256": "f01900495012279f1e95d721c59363395eeffb79ef806eaa4dfa8bd923ccec0b",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9103400557096544,
+        "ink": 45502,
+        "edgeCoverage": 0.999979638377586
+      },
+      "native": {
+        "iou": 0.9103279992015489,
+        "ink": 45502,
+        "edgeCoverage": 0.999979638377586
+      },
+      "advanceDifference": 0.00021484374997271516,
+      "svgTextLength": 992.576171875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Lexend",
+      "popularity": 35,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/lexend/v26/wlptgwvFAVdoq2_F94zlCfv0bz1WCzsW_LA.ttf",
+      "sha256": "89d2152dafc3b2033dc61ca9c85695ab86dbe17f534732ae092c060023d7e4a3",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9285314179405838,
+        "ink": 58651,
+        "edgeCoverage": 0.9999678001030397
+      },
+      "native": {
+        "iou": 0.9285404074314372,
+        "ink": 58651,
+        "edgeCoverage": 0.9999678001030397
+      },
+      "advanceDifference": 0.00009374999990541255,
+      "svgTextLength": 1043.26416015625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Mukta",
+      "popularity": 35,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/mukta/v17/iJWKBXyXfDDVXYnG.ttf",
+      "sha256": "0f15e7baff0baf25b4ed6185ac42dd80b38c28e85052e79ac62ed3b9ac7157a9",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9190017536088488,
+        "ink": 40859,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9189878173300597,
+        "ink": 40859,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.0001225585937163487,
+      "svgTextLength": 878.6559448242188,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Bebas Neue",
+      "popularity": 36,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/bebasneue/v16/JTUSjIg69CK48gW7PXooxW4.ttf",
+      "sha256": "939fea723dad24504f40faadc34eeffadfbbee558754f70c3c736e13786b0ab6",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9284380046929824,
+        "ink": 57871,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9284377347086044,
+        "ink": 57870,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00018603515627546585,
+      "svgTextLength": 689.2798461914062,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Hind Siliguri",
+      "popularity": 36,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/hindsiliguri/v14/ijwTs5juQtsyLLR5jN4cxBEofJs.ttf",
+      "sha256": "4b4718bda2202ddabf239510c005d550e39ec5252986b5607e2337c69a8a75e1",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9110156529473245,
+        "ink": 41107,
+        "edgeCoverage": 0.999977206938208
+      },
+      "native": {
+        "iou": 0.9109019478187187,
+        "ink": 41114,
+        "edgeCoverage": 0.999977206938208
+      },
+      "advanceDifference": 0.000019042968801841198,
+      "svgTextLength": 898.3679809570312,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Cinzel",
+      "popularity": 37,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/cinzel/v26/8vIU7ww63mVu7gtR-kwKxNvkNOjw-tbnTYo.ttf",
+      "sha256": "a0242f6698ae0d3220a29986a09274f9d1eddb4a24da4e50faf387fd1804eb7b",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8488594028734209,
+        "ink": 33473,
+        "edgeCoverage": 0.9999733532295886
+      },
+      "native": {
+        "iou": 0.8488570974277854,
+        "ink": 33474,
+        "edgeCoverage": 0.9999733532295886
+      },
+      "advanceDifference": 0.000035156250078216544,
+      "svgTextLength": 1102.97607421875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Dosis",
+      "popularity": 37,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/dosis/v34/HhyJU5sn9vOmLxNkIwRSjTVNWLEJN7MV3A.ttf",
+      "sha256": "4776178c1f285d17b83d4cc1c25bdeea1830dd8f9517f3cb6368706b62aee0aa",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8900138457489589,
+        "ink": 33728,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8900159918851113,
+        "ink": 33727,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00006396484377546585,
+      "svgTextLength": 800.0640869140625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Barlow",
+      "popularity": 38,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/barlow/v13/7cHpv4kjgoGqM7EPCw.ttf",
+      "sha256": "a35caa4687f434d66453c1fe423d7074cfa9fd7ab80c19b0780f3862887d2fc9",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8991762396993043,
+        "ink": 38760,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8991747800024054,
+        "ink": 38758,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000022460937543655746,
+      "svgTextLength": 915.008056640625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Noto Sans TC",
+      "popularity": 38,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nFuOG829Oofr2wohFbTp9ifNAn722rq0MXz76Cy_Co.ttf",
+      "sha256": "619662a0583f38311e92666927e5edbfd30f2a1fbe8593685660bd11bdd46a10",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9164911828556085,
+        "ink": 48668,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.916490363504929,
+        "ink": 48668,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00015576171870179678,
+      "svgTextLength": 964.544189453125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Red Hat Display",
+      "popularity": 38,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/redhatdisplay/v21/8vIf7wUr0m80wwYf0QCXZzYzUoTK8RZQvRd-D1NYbmyWckg.ttf",
+      "sha256": "b24a2cc56cc574be191f8c8e552bd15c6f1fb525aa0665081e1bfdbe8ce261ae",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9042892978216313,
+        "ink": 41368,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9042863263573309,
+        "ink": 41368,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00013330078127182787,
+      "svgTextLength": 966.464111328125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Jost",
+      "popularity": 39,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/jost/v20/92zPtBhPNqw79Ij1E865zBUv7myjJQVG.ttf",
+      "sha256": "c3143e923ed1ca7bdf27f96c351fbafaebcbd3cf3f4c2d30d03e6c7f98e73d7a",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9142462184756612,
+        "ink": 43575,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.914245924070576,
+        "ink": 43574,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000012695312534560799,
+      "svgTextLength": 944.4481201171875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Hanken Grotesk",
+      "popularity": 40,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/hankengrotesk/v12/ieVq2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_Ncs2Za4Q.ttf",
+      "sha256": "451376abefae9121f5dd0372d26865e7654b1041b9fdacdf57c6bd5cbf691da0",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9083825484533392,
+        "ink": 46078,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9083880598489807,
+        "ink": 46078,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00012500000002546585,
+      "svgTextLength": 979.4561157226562,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Merriweather Sans",
+      "popularity": 40,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/merriweathersans/v28/2-cO9IRs1JiJN1FRAMjTN5zd9vgsFF_5asQTb6hZ2JKZou4ljg.ttf",
+      "sha256": "cacc2c62debe95dae95802ee076fb0e134ef7b4e85765fc7bb51513c7bb1a130",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8561955687978074,
+        "ink": 59467,
+        "edgeCoverage": 0.9896015518173434
+      },
+      "native": {
+        "iou": 0.8561896214488467,
+        "ink": 59466,
+        "edgeCoverage": 0.9896015518173434
+      },
+      "advanceDifference": 1.2799575195311945,
+      "svgTextLength": 983.743896484375,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "family": "Quicksand",
+      "popularity": 40,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/quicksand/v37/6xK-dSZaM9iE8KbpRA_LJ3z8mH9BOJvgkP8o18E.ttf",
+      "sha256": "0977c1d9781e03adfc1b120b3b60b6c4db776b5261e801ec881549cd17894351",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8878925315674745,
+        "ink": 34874,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8878742844918677,
+        "ink": 34874,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.0001547851562690994,
+      "svgTextLength": 989.183837890625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Exo 2",
+      "popularity": 41,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/exo2/v26/7cH1v4okm5zmbvwkAx_sfcEuiD8jvvKcPg.ttf",
+      "sha256": "da4afb13d2fdc3c5a92ca1f68ea2c76d1fa465bbad986780eea396539dcad2d9",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.920129957807657,
+        "ink": 45537,
+        "edgeCoverage": 0.999979416668382
+      },
+      "native": {
+        "iou": 0.9201220402137738,
+        "ink": 45536,
+        "edgeCoverage": 0.999979416668382
+      },
+      "advanceDifference": 0.00007714843752637535,
+      "svgTextLength": 952.1919555664062,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Noto Sans Thai",
+      "popularity": 42,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/notosansthai/v29/iJWnBXeUZi_OHPqn4wq6hQ2_hbJ1xyN9wd43SofNWcd1MKVQt_So_9CdU5RtpzE.ttf",
+      "sha256": "6c5e4ca047263ed8f07b174be2f7c396d245504ce0f77adc1d26b0978bc95426",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9149470931477512,
+        "ink": 47896,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9149533857997035,
+        "ink": 47896,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00016601562504092726,
+      "svgTextLength": 989.7601318359375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Rajdhani",
+      "popularity": 42,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/rajdhani/v17/LDIxapCSOBg7S-QT7q4A.ttf",
+      "sha256": "fd30002d951c14f9ca6322601720b73ef4a9877167a241ab9498cc9039c596e9",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8605829884300997,
+        "ink": 26504,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8605684265470518,
+        "ink": 26504,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000048828125045474735,
+      "svgTextLength": 852.800048828125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Hind",
+      "popularity": 43,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/hind/v18/5aU69_a8oxmIRG4.ttf",
+      "sha256": "f947664ff88db42e7b7dbcc5cf76f20de7e2fb46d16f50d0ac1ae3b46ac22f10",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9016787152172884,
+        "ink": 41134,
+        "edgeCoverage": 0.9999772789239298
+      },
+      "native": {
+        "iou": 0.9018448715560741,
+        "ink": 41140,
+        "edgeCoverage": 0.9999772789239298
+      },
+      "advanceDifference": 0.00009375000001909939,
+      "svgTextLength": 905.2800903320312,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Noto Sans Telugu",
+      "popularity": 43,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/notosanstelugu/v30/0FlxVOGZlE2Rrtr-HmgkMWJNjJ5_RyT8o8c7fHkeg-esVC5dzHkHIJQqrEntezbqQQ.ttf",
+      "sha256": "431117bdd6a14d00b187e0549241d8cbf45f9ddff9847f961dd511178666d563",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9175936442830173,
+        "ink": 47345,
+        "edgeCoverage": 0.9999802508146539
+      },
+      "native": {
+        "iou": 0.9175973946618413,
+        "ink": 47346,
+        "edgeCoverage": 0.9999802508146539
+      },
+      "advanceDifference": 0.00007519531254729372,
+      "svgTextLength": 998.592041015625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Lobster",
+      "popularity": 44,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/lobster/v32/neILzCirqoswsqX9_oU.ttf",
+      "sha256": "dfdc22543e8a5188aa6d774aa2e9a1f3c9cb363dc814ba1e919ac9e379daec03",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9253801560162906,
+        "ink": 61565,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9253805517572008,
+        "ink": 61565,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000056152343745452526,
+      "svgTextLength": 797.9520263671875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Orbitron",
+      "popularity": 44,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/orbitron/v35/yMJMMIlzdpvBhQQL_SC3X9yhF25-T1nyGy6xpg.ttf",
+      "sha256": "59c2bc6487139f1b8c5754e0cc98ea431ab4c1c1ee142d9d2433ecabe444b59a",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9229539663365625,
+        "ink": 65575,
+        "edgeCoverage": 0.999985751738288
+      },
+      "native": {
+        "iou": 0.9229367437027877,
+        "ink": 65575,
+        "edgeCoverage": 0.999985751738288
+      },
+      "advanceDifference": 0.00009472656256548362,
+      "svgTextLength": 1236.6080322265625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "PT Sans",
+      "popularity": 44,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/ptsans/v18/jizaRExUiTo99u79P0U.ttf",
+      "sha256": "fd416bbea21b05983676b0336d56efd9c782e5ff715ce1d1d542cee20cfbca11",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.918041973266257,
+        "ink": 41418,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9180416375974444,
+        "ink": 41418,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000042480468778194336,
+      "svgTextLength": 927.5521850585938,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Bodoni Moda",
+      "popularity": 45,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/bodonimoda/v28/aFT67PxzY382XsXX63LUYL6GYFcan6NJrKp-VPjfJMShrpsGFUt8oU7awIA.ttf",
+      "sha256": "7bf8604bdeb63fe00278935c1a7e8595de56dfc053ab43581ca848ffd5ad11ba",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8876441432399804,
+        "ink": 37678,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8876231740225189,
+        "ink": 37678,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00012500000002546585,
+      "svgTextLength": 1008.608154296875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "DM Mono",
+      "popularity": 45,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/dmmono/v16/aFTU7PB1QTsUX8KYhh0.ttf",
+      "sha256": "c97fcd822f825e9e731867b650a39ee678b609bead29385e320171b573ec0910",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9185782392048467,
+        "ink": 50528,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9185613764421255,
+        "ink": 50527,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00041503906254547474,
+      "svgTextLength": 1228.8004150390625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Saira",
+      "popularity": 45,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/saira/v23/memWYa2wxmKQyPMrZX79wwYZQMhsyuShhKMjjbU9uXuA71rCosg.ttf",
+      "sha256": "933a6bcc6b58e4d9840f37216ab10fd6cb13e61e4db88fa88680b5e0158cd815",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.91887957629739,
+        "ink": 44576,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9188816027908273,
+        "ink": 44576,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00009472656245179678,
+      "svgTextLength": 977.5357666015625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Zen Kaku Gothic New",
+      "popularity": 45,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/zenkakugothicnew/v19/gNMYW2drQpDw0GjzrVNFf_valaDBcznOkjs.ttf",
+      "sha256": "67f17ccc7a7f5a26f799feb9cf647fe509648f9943ecaadb745615504f9666d4",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8884518706282887,
+        "ink": 34021,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8884444408448341,
+        "ink": 34020,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.0000737304687845608,
+      "svgTextLength": 945.1519775390625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Arvo",
+      "popularity": 46,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/arvo/v23/tDbD2oWUg0MKmSA.ttf",
+      "sha256": "47c25cfa05c6f0e25b8bf235a41747a6006e34a0442285797425da35c2995564",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9224397370876807,
+        "ink": 55155,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9224383834319637,
+        "ink": 55155,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 1020.9375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Cormorant Garamond",
+      "popularity": 46,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_v86GnM.ttf",
+      "sha256": "6d37a86241a25d63f8fe6018b4c083449886b7165c1acb15edd0f574f690ecf7",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.849584968050475,
+        "ink": 21434,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8495927840464514,
+        "ink": 21433,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00004931640626182343,
+      "svgTextLength": 851.26416015625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Crimson Text",
+      "popularity": 46,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/crimsontext/v19/wlp2gwHKFkZgtmSR3NB0oRJvaA.ttf",
+      "sha256": "72c4209c94de3e6ac6f4f2256ae604174102bbed26ec2a14948024cb86f5c10f",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8941290473742172,
+        "ink": 32230,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8941301331813911,
+        "ink": 32230,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 849.1875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Black Ops One",
+      "popularity": 47,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/blackopsone/v21/qWcsB6-ypo7xBdr6Xshe96H3WDw.ttf",
+      "sha256": "bd8a70e63df108745316c6ad277874cbe139bbb90cbcaf705810ecc089fe59f8",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9501136020730243,
+        "ink": 93622,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9501136020730243,
+        "ink": 93622,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 1157.6875,
+      "strict": true,
+      "pass": true
+    },
+    {
+      "family": "Overpass",
+      "popularity": 47,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/overpass/v19/qFda35WCmI96Ajtm83upeyoaX6QPnlo6_PPrOQ.ttf",
+      "sha256": "bf262ab6f1e241f1942963655b32f5dadbf309e4be8930607f5cbf20ce8a7863",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9230259457420773,
+        "ink": 46888,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9230258799005342,
+        "ink": 46887,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00008154296870088729,
+      "svgTextLength": 965.5679321289062,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Teko",
+      "popularity": 47,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/teko/v23/LYjYdG7kmE0gV69VVPPdFl06VN8XG7Sy.ttf",
+      "sha256": "111cb8a4203f62dd7b672299dce955597b8f8cd15f66f8de1bc240950be06e7d",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9230718443570121,
+        "ink": 39872,
+        "edgeCoverage": 0.9999763408805924
+      },
+      "native": {
+        "iou": 0.9230716533740239,
+        "ink": 39872,
+        "edgeCoverage": 0.9999763408805924
+      },
+      "advanceDifference": 0.00004101562501546141,
+      "svgTextLength": 610.8800048828125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Baloo 2",
+      "popularity": 48,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/baloo2/v23/wXK0E3kTposypRydzVT08TS3JnAmtdgazapv.ttf",
+      "sha256": "1b11c3c65465e3c87a2c1699ecf10fa7a3da9fb7e4ac50a1ae275781ff65eacc",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9065054085549316,
+        "ink": 38300,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9065047272409884,
+        "ink": 38300,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00007763671874272404,
+      "svgTextLength": 902.6559448242188,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Space Grotesk",
+      "popularity": 48,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj7oUUsj.ttf",
+      "sha256": "ec926d5065eaca49a48f96e312bbae0bbc5733c24215cf5dfabbdccee926fef7",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9041391420149022,
+        "ink": 47001,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9041336459058549,
+        "ink": 47001,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000005859375050931703,
+      "svgTextLength": 1024.8319091796875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Space Mono",
+      "popularity": 48,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/spacemono/v17/i7dPIFZifjKcF5UAWdDRUEY.ttf",
+      "sha256": "829aad32ab9525358de2a7ebc718d05a6b335e67421aad5e1e09cd1fa796af4e",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9208553038884146,
+        "ink": 50485,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9208519969466089,
+        "ink": 50486,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.0005117187499763531,
+      "svgTextLength": 1253.37548828125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Abel",
+      "popularity": 49,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/abel/v18/MwQ5bhbm2POE6Vg.ttf",
+      "sha256": "093228fe43f67196e7ef40dca4e4815c258ca8dd13356ecad14f8f4d8f08b636",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8935264675539613,
+        "ink": 33315,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8935292209793846,
+        "ink": 33315,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 829.875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Anek Telugu",
+      "popularity": 49,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/anektelugu/v13/LhWLMVrUNvsddMtYGCx4FcVWOjlwE1WgXdoJ-5XHMl2DkooGK7i13y--oE0.ttf",
+      "sha256": "14807f6e13ab32edac6765645d1be877cc4fc10751ffb565cf9df1bda771f765",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9076409397362231,
+        "ink": 40450,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9076401977020042,
+        "ink": 40450,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00008837890629820322,
+      "svgTextLength": 877.1200561523438,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Maven Pro",
+      "popularity": 49,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/mavenpro/v40/7Auup_AqnyWWAxW2Wk3swUz56MS91Eww8SX25nA.ttf",
+      "sha256": "0ddcc1a305d092a905fb0f4aa5b98decf73fecc7f0017c404094e64574e321f1",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9111977366311738,
+        "ink": 38923,
+        "edgeCoverage": 0.9999760484778808
+      },
+      "native": {
+        "iou": 0.9111978298660076,
+        "ink": 38923,
+        "edgeCoverage": 0.9999760484778808
+      },
+      "advanceDifference": 0.000003906249958163244,
+      "svgTextLength": 985.2799682617188,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Faustina",
+      "popularity": 50,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/faustina/v23/XLY4IZPxYpJfTbZAFXWzNT2SO8wpWHlsgoEvGQ.ttf",
+      "sha256": "d52552f7a0320a648f454558a1f19185daf680cddc70193b531234b328e9ce4b",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9060713796799417,
+        "ink": 41001,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9060726695818936,
+        "ink": 41001,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00009033203127728484,
+      "svgTextLength": 863.9361572265625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "IBM Plex Mono",
+      "popularity": 51,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n5ig.ttf",
+      "sha256": "5cbc4288c3489acb668caf9bb59fcab8767f961575ad74c1366c40bc43a8cde3",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9134286630806417,
+        "ink": 47534,
+        "edgeCoverage": 0.9999804965576424
+      },
+      "native": {
+        "iou": 0.9134289871888761,
+        "ink": 47534,
+        "edgeCoverage": 0.9999804965576424
+      },
+      "advanceDifference": 0.00041503906254547474,
+      "svgTextLength": 1228.8004150390625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "IBM Plex Sans Arabic",
+      "popularity": 51,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3CZRtWPQCuHme67tEYUIx3Kh0PHR9N6bs6.ttf",
+      "sha256": "02609c5ef845ef511676c8badb24d1fc8b4aed3dc3b9d8bbdab22c14431b7c16",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9001562271245733,
+        "ink": 44836,
+        "edgeCoverage": 0.9999792125722363
+      },
+      "native": {
+        "iou": 0.9001544773302953,
+        "ink": 44836,
+        "edgeCoverage": 0.9999792125722363
+      },
+      "advanceDifference": 0.00004345703121089173,
+      "svgTextLength": 969.1520385742188,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Questrial",
+      "popularity": 52,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/questrial/v19/QdVUSTchPBm7nuUeVf7EuQ.ttf",
+      "sha256": "079b4c19873476fecc96fe97235dfabd375ec8471e110838e24d321c1f7b663d",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9149623021155154,
+        "ink": 42602,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.914959799530601,
+        "ink": 42601,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00013818359377637535,
+      "svgTextLength": 960.320068359375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Satisfy",
+      "popularity": 52,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/satisfy/v22/rP2Hp2yn6lkG50LoOZQ.ttf",
+      "sha256": "d394db8f27c568545da4dc2cbb798c04d9c70cea9beb434039dcf3651a4cde7b",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8937717256762812,
+        "ink": 43876,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.893770562340768,
+        "ink": 43876,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 797.625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "popularity": 53,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/bevietnampro/v12/QdVPSTAyLFyeg_IDWvOJmVES_Eww.ttf",
+      "sha256": "4ad53eac036092be79a34b5fa0aa32d0ebb3c7e5df4bc058764f5614fbf148a0",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9209580612479793,
+        "ink": 56325,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9209581789984671,
+        "ink": 56325,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00011328124992360245,
+      "svgTextLength": 1064.3199462890625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Fira Sans",
+      "popularity": 53,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/firasans/v18/va9E4kDNxMZdWfMOD5VfkA.ttf",
+      "sha256": "848a44b912bc756fe5b1be7a0a82e58b38da321ce29970d69d38dd864790c8c5",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9155086727669138,
+        "ink": 46695,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9154989258472783,
+        "ink": 46694,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000060546875033651304,
+      "svgTextLength": 941.6959228515625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Great Vibes",
+      "popularity": 54,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/greatvibes/v21/RWmMoKWR9v4ksMfaWd_JN-XC.ttf",
+      "sha256": "9d76b8c67f5289c310114c935c5c3831fc3c25bc2bb888a28210c1659d701b9e",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8330506090038052,
+        "ink": 28528,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.833050100686479,
+        "ink": 28528,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000006835937483629095,
+      "svgTextLength": 741.0560302734375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Karla",
+      "popularity": 54,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/karla/v33/qkBIXvYC6trAT55ZBi1ueQVIjQTD-JqqFA.ttf",
+      "sha256": "312f8ebaede0db3bb202ee6b116cbe0d467e109b69b93b1e8ff869fc76a210d1",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.908477943571592,
+        "ink": 40263,
+        "edgeCoverage": 0.9999770642201835
+      },
+      "native": {
+        "iou": 0.9084819467490037,
+        "ink": 40261,
+        "edgeCoverage": 0.9999770642201835
+      },
+      "advanceDifference": 0.00007910156250545697,
+      "svgTextLength": 959.6160888671875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Lexend Deca",
+      "popularity": 54,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/lexenddeca/v25/K2FifZFYk-dHSE0UPPuwQ7CrD94i-NCKm-U48M1ArA.ttf",
+      "sha256": "4be3cea8b9bd9b97d36df5252fc2b732e214268aa838df086f79ab300d294abe",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9285314179405838,
+        "ink": 58651,
+        "edgeCoverage": 0.9999678001030397
+      },
+      "native": {
+        "iou": 0.9285404074314372,
+        "ink": 58651,
+        "edgeCoverage": 0.9999678001030397
+      },
+      "advanceDifference": 0.00009374999990541255,
+      "svgTextLength": 1043.26416015625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Bricolage Grotesque",
+      "popularity": 55,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/bricolagegrotesque/v10/3y9U6as8bTXq_nANBjzKo3IeZx8z6up5BeSl5jBNz_19PpbpMXuECpwUxJBOm_OJWiaaD30YfKfjZZoLvRviyM0.ttf",
+      "sha256": "b56db40c26850f83ba2ebffa1f7faa01e5ee4e55ac63decee1433de520a38483",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9113957520326289,
+        "ink": 49468,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9113991879201476,
+        "ink": 49467,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000026855468718167685,
+      "svgTextLength": 1000.1279296875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "M PLUS 1p",
+      "popularity": 55,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/mplus1p/v33/e3tjeuShHdiFyPFzBRro-A.ttf",
+      "sha256": "e0a6455bb9446e25223583e1b63f8933bb48336716ef6ad82e47691d59298a7c",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9023277509593395,
+        "ink": 42611,
+        "edgeCoverage": 0.9999782504676149
+      },
+      "native": {
+        "iou": 0.9028753035422111,
+        "ink": 42613,
+        "edgeCoverage": 0.9999782504676149
+      },
+      "advanceDifference": 0.0000019531250927684596,
+      "svgTextLength": 1063.488037109375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Marcellus",
+      "popularity": 55,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/marcellus/v14/wEO_EBrOk8hQLDvIAF8FUQ.ttf",
+      "sha256": "2f6fa616f76102d81c4a935c3a8cd547a8db9de679ad9fda9cfd42f16e7f0743",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8939283778081606,
+        "ink": 39729,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8939270420676867,
+        "ink": 39729,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 984.15625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Titillium Web",
+      "popularity": 55,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/titilliumweb/v19/NaPecZTIAOhVxoMyOr9n_E7fRMQ.ttf",
+      "sha256": "c5722c5d8e6d69a520af1f0de180017a14209bd36cab538f2a340d30540c63dd",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9032519668488513,
+        "ink": 40368,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9031293244163778,
+        "ink": 40363,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00018017578122453415,
+      "svgTextLength": 904.0641479492188,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Asap",
+      "popularity": 56,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/asap/v34/KFOOCniXp96a4Tc2DaTeuDAoKsE617JFc49knOIYdjTYkqUsLg.ttf",
+      "sha256": "dab49217373c8ce2b44c04901136dbc6e220d819ade35ccc5528b71451dff8c2",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9127286806496587,
+        "ink": 45271,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9127253786996897,
+        "ink": 45271,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00015869140622726263,
+      "svgTextLength": 938.2398071289062,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Libre Baskerville",
+      "popularity": 56,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/librebaskerville/v24/kmKUZrc3Hgbbcjq75U4uslyuy4kn0olVQ-LglH6T17uj8Q4SCQ.ttf",
+      "sha256": "f5bc4341f15de5e877d8d95b6b14b33e9a3da1f8fef4ed0700ed407f096cffb6",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9103665331728273,
+        "ink": 53187,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9103657513542888,
+        "ink": 53187,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00007226562502182787,
+      "svgTextLength": 1101.43994140625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Anton",
+      "popularity": 57,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/anton/v27/1Ptgg87LROyAm0K0.ttf",
+      "sha256": "fd9301f2837c99df2be07cc7f0be66e9470f5354d8fcf1606027c67fcd637a53",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.951555137224999,
+        "ink": 101289,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9515551744577423,
+        "ink": 101289,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 828.59375,
+      "strict": true,
+      "pass": true
+    },
+    {
+      "family": "Cormorant",
+      "popularity": 57,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/cormorant/v24/H4c2BXOCl9bbnla_nHIA47NMUjsNbCVrFhFTQ7Q.ttf",
+      "sha256": "55e68134d1481798fe19ca114b414a9ad181a54576e1aef9ffa2862245fdbc5c",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8411490921290049,
+        "ink": 21287,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8411497411706212,
+        "ink": 21287,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00014599609380638867,
+      "svgTextLength": 849.088134765625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Instrument Serif",
+      "popularity": 58,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-2zI.ttf",
+      "sha256": "a99e3db50076202713812ed541feeb23ffeebb61db1fa6b1cf48fe590d37ef18",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8597746594184599,
+        "ink": 29751,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8597474286052815,
+        "ink": 29751,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00002392578130638867,
+      "svgTextLength": 698.3679809570312,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Lilita One",
+      "popularity": 58,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/lilitaone/v17/i7dPIFZ9Zz-WBtRtedDbUEY.ttf",
+      "sha256": "26ad0d77404141ff7af714353cdf23c980841829dd270fc26e6c2dfcf654bd6d",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9596099496310552,
+        "ink": 81324,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9596910310053861,
+        "ink": 81307,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00003515624996452971,
+      "svgTextLength": 898.6239624023438,
+      "strict": true,
+      "pass": true
+    },
+    {
+      "family": "Noto Serif TC",
+      "popularity": 58,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/notoseriftc/v37/XLYzIZb5bJNDGYxLBibeHZ0BnHwmuanx8cUaGX9aMOpD.ttf",
+      "sha256": "2aa67c20b8cc8b929cc2ace9c0896cee033abbdfe11fe65306a5caede1cdc6ac",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8845878783886514,
+        "ink": 39655,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8846072840573719,
+        "ink": 39656,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00005664062496180122,
+      "svgTextLength": 1029.1839599609375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Abril Fatface",
+      "popularity": 59,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/abrilfatface/v25/zOL64pLDlL1D99S8g8PtiKchm-A.ttf",
+      "sha256": "c426e1328c73a1d1c1c36809ead3353b487ae71d3b387ac8daca2d4b6d9124c0",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9334118960889257,
+        "ink": 66762,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9335634301547246,
+        "ink": 66743,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000012695312534560799,
+      "svgTextLength": 977.471923828125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Fjalla One",
+      "popularity": 59,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/fjallaone/v16/Yq6R-LCAWCX3-6Ky7FAFnOY.ttf",
+      "sha256": "ec886264b469ac0299bbfbf05b6f8310c446b1331bb263f7bc2d7479874692ad",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9361933955738136,
+        "ink": 69247,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9361886279784936,
+        "ink": 69247,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 802.625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Frank Ruhl Libre",
+      "popularity": 59,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/frankruhllibre/v23/j8_96_fAw7jrcalD7oKYNX0QfAnPcbzNEEB7OoicBw7FYVqQ.ttf",
+      "sha256": "89478e290c257456eb61d846bea77ab06d944f09c7f84000c4fd8cdedde6845a",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8948817683180486,
+        "ink": 37963,
+        "edgeCoverage": 0.9999757039772589
+      },
+      "native": {
+        "iou": 0.8948830248860664,
+        "ink": 37962,
+        "edgeCoverage": 0.9999757039772589
+      },
+      "advanceDifference": 0.00005273437500363798,
+      "svgTextLength": 935.6800537109375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Exo",
+      "popularity": 60,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/exo/v25/4UaZrEtFpBI4f1ZSIK9d4LjJ4lM3CwM.ttf",
+      "sha256": "7911736b5fc4093e10c2f66acd14a0ae76f9bd518b5a7612113d835e3bb3d610",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9087369345102677,
+        "ink": 43140,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9087283382428416,
+        "ink": 43140,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00015185546874363354,
+      "svgTextLength": 976.0641479492188,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Heebo",
+      "popularity": 60,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/heebo/v28/NGSpv5_NC0k9P_v6ZUCbLRAHxK1EiSyccg.ttf",
+      "sha256": "c3e828690d20e344b2a0c9bcd3d64b21d62d65d465c21dd6117dd33fb5fe2532",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9256045911949872,
+        "ink": 49271,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9256051714212022,
+        "ink": 49271,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 964.84375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Varela Round",
+      "popularity": 60,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/varelaround/v21/w8gdH283Tvk__Lua32TysjIvoA.ttf",
+      "sha256": "c019bb59836fcb0293f8372468c2b574b9bfb35994d3d9f0eda33dcc390ff22e",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9181841679437743,
+        "ink": 50818,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9181829352819251,
+        "ink": 50818,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00008007812493815436,
+      "svgTextLength": 1041.60009765625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "IBM Plex Serif",
+      "popularity": 61,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/ibmplexserif/v20/jizDREVNn1dOx-zrZ2X3pZvkThUY.ttf",
+      "sha256": "f465fe7b08b7668e2255d26bb85fdd56cfdd5fc86e1f8fd73f48254e3c287a49",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9096404032791722,
+        "ink": 43407,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9096382066445265,
+        "ink": 43405,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00015283203129001777,
+      "svgTextLength": 995.584228515625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Noto Sans SC",
+      "popularity": 61,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/notosanssc/v41/k3kCo84MPvpLmixcA63oeAL7Iqp5IZJF9bmaG9_FnYw.ttf",
+      "sha256": "450625c8d46ab3df97b7904ded955ec2746d17ec76740cb1e91d1ba63a0f89af",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9164911828556085,
+        "ink": 48668,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.916490363504929,
+        "ink": 48668,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00015576171870179678,
+      "svgTextLength": 964.544189453125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Spectral",
+      "popularity": 61,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/spectral/v15/rnCr-xNNww_2s0amA-M-.ttf",
+      "sha256": "a25b5c20bf44dacb3e1ed67a461b390ef5057cabc4b300d65fa9fa33e8bd590c",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9014328032265908,
+        "ink": 37930,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.901397355301996,
+        "ink": 37929,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000018554687471805664,
+      "svgTextLength": 956.864013671875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Permanent Marker",
+      "popularity": 62,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/permanentmarker/v16/Fh4uPib9Iyv2ucM6pGQMWimMp004Hao.ttf",
+      "sha256": "a73712ce4f3b32d3c7a1a657d56c6aaf50c719b7fa7fe0541905fe77f5a9906c",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9499916414426292,
+        "ink": 81050,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9499869916753196,
+        "ink": 81050,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 1049.625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Zilla Slab",
+      "popularity": 62,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/zillaslab/v12/dFa6ZfeM_74wlPZtksIFWj0.ttf",
+      "sha256": "42b900cc08813c9afbb961639ba4191507a9f97dbfcd046a783ab59808c8e35d",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9031098568017788,
+        "ink": 38486,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9031128974547693,
+        "ink": 38486,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000006835937483629095,
+      "svgTextLength": 912.1919555664062,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Atkinson Hyperlegible",
+      "popularity": 63,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/atkinsonhyperlegible/v12/9Bt23C1KxNDXMspQ1lPyU89-1h6ONRlW45GE5Q.ttf",
+      "sha256": "daa4fc7275d21266748afad0563d8f57e075933686ca6995f06ed8619e99e9e4",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.916308799049378,
+        "ink": 46652,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9163057772168706,
+        "ink": 46653,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000060546875033651304,
+      "svgTextLength": 962.1759033203125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Noto Serif SC",
+      "popularity": 63,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/notoserifsc/v36/H4cyBXePl9DZ0Xe7gG9cyOj7uK2-n-D2rd4FY7SCqyWv.ttf",
+      "sha256": "a513b97fa1503422d78ee1f40415db736926e2d0d8d99701bdcede8cf6f6058e",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8845878783886514,
+        "ink": 39655,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8846072840573719,
+        "ink": 39656,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00005664062496180122,
+      "svgTextLength": 1029.1839599609375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Zeyada",
+      "popularity": 63,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/zeyada/v22/11hAGpPTxVPUbgZDNA.ttf",
+      "sha256": "31c8ea8afc8ae1501f1d9262ece00e51308b8f2e94381b44f04701e38632ed70",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8334322699885612,
+        "ink": 19647,
+        "edgeCoverage": 0.9999552992713782
+      },
+      "native": {
+        "iou": 0.8334525258412329,
+        "ink": 19648,
+        "edgeCoverage": 0.9999552992713782
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 767.25,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Alegreya Sans",
+      "popularity": 64,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/alegreyasans/v28/5aUz9_-1phKLFgshYDvh6Vwt3V0.ttf",
+      "sha256": "a94abe0d90d3851cd4854e5d5e9ed6e2f69442f0636b05e1771593aa82500c73",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9060103211454144,
+        "ink": 33540,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9060123613009317,
+        "ink": 33540,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00004101562501546141,
+      "svgTextLength": 803.7760620117188,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Zen Maru Gothic",
+      "popularity": 64,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/zenmarugothic/v20/o-0SIpIxzW5b-RxT-6A8jWAtCp-k7Q.ttf",
+      "sha256": "fea6d7937b375090353e9df58987b784bb807ca8aa2e28d9c0c018f13ee21221",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8889248741683459,
+        "ink": 33713,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8889209819815115,
+        "ink": 33713,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.0000737304687845608,
+      "svgTextLength": 945.1519775390625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Amiri",
+      "popularity": 65,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/amiri/v30/J7aRnpd8CGxBHqUp.ttf",
+      "sha256": "7f19c4a5dc77b0ef435b430d750759170def15d6e3801006e0704dadc7f220e3",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8792384936195573,
+        "ink": 31096,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8792350087104382,
+        "ink": 31095,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.0002182617187145297,
+      "svgTextLength": 892.415771484375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Indie Flower",
+      "popularity": 66,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/indieflower/v24/m8JVjfNVeKWVnh3QMuKkFcZlbg.ttf",
+      "sha256": "a33e8d2bcba4341d07bf2dc165a3af90984c99e38b7dd7dfcbd9bf1a13597f83",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8832703656100168,
+        "ink": 28843,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8832709130306841,
+        "ink": 28844,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 899.75,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Lobster Two",
+      "popularity": 66,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/lobstertwo/v22/BngMUXZGTXPUvIoyV6yN59fK.ttf",
+      "sha256": "4d775b0dcbede4e7363db94430ac600b05c57b75238df184fd9bad1cda36c4cb",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9121944556062478,
+        "ink": 47661,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9121941291052271,
+        "ink": 47661,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00004638671873635758,
+      "svgTextLength": 810.4961547851562,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Baskervville",
+      "popularity": 67,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/baskervville/v20/YA9Br0yU4l_XOrogbkun3kQ6vLFYXmpq8sRsYuDrugM.ttf",
+      "sha256": "c9aa0baaae5610231c3ba1ba89469411d77a9d98d8cd967e9ad204deab78d004",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8786837483703787,
+        "ink": 31377,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8786789659679012,
+        "ink": 31377,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00002929687502728484,
+      "svgTextLength": 935.0399169921875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "LINE Seed JP",
+      "popularity": 67,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/lineseedjp/v6/MwQxbh7r89it6QsEXfZb-jMfjQ.ttf",
+      "sha256": "c3b52edc6b0278d0ad1b49cc3d42b814553dd4dcff96d89767d0db4fd548acf3",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.908080314754203,
+        "ink": 54209,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9080707637797241,
+        "ink": 54209,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00017089843754547474,
+      "svgTextLength": 1130.3040771484375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Oleo Script",
+      "popularity": 67,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/oleoscript/v15/rax5HieDvtMOe0iICsUccBha.ttf",
+      "sha256": "42fc704eb21c1369a22d8e98213b7d68e29fc4a8e41e02b795b6b22a133e6bf2",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9283664922340924,
+        "ink": 57723,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9283445393760235,
+        "ink": 57720,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000018554687471805664,
+      "svgTextLength": 821.823974609375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "EB Garamond",
+      "popularity": 68,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/ebgaramond/v33/SlGDmQSNjdsmc35JDF1K5E55YMjF_7DPuGi-6_RUAw.ttf",
+      "sha256": "934aa932b4bc1a75d883f7c3d4d5bbc8278e5e7fcc96d5440bbffd61050cf958",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.868682410723511,
+        "ink": 30271,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8686810919120068,
+        "ink": 30271,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00010400390624454303,
+      "svgTextLength": 858.81591796875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Kalam",
+      "popularity": 68,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/kalam/v18/YA9dr0Wd4kDdMuhW.ttf",
+      "sha256": "f20e9de66ca054e1d1376b3c811d2240b1b5ef831474bda9fbbaf28d67e67902",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9120290309558743,
+        "ink": 42674,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9122904929788144,
+        "ink": 42635,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.0000737304687845608,
+      "svgTextLength": 940.4158325195312,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "News Cycle",
+      "popularity": 68,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/newscycle/v26/CSR64z1Qlv-GDxkbKVQ_TOc.ttf",
+      "sha256": "de176609099d73eabbd9aa22908d9f9cd6e168702cef8b0149d2babdfb2788dd",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8989361500226334,
+        "ink": 36615,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8985652924632817,
+        "ink": 36603,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 861.4375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Literata",
+      "popularity": 69,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/literata/v40/or3PQ6P12-iJxAIgLa78DkrbXsDgk0oVDaDPYLanFLHpPf2TbBG_F_Y.ttf",
+      "sha256": "1d6eafdc620333fcc3d573c115fc62ea78d0965d1f72a8f549fc9660fef556b3",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9081625641052293,
+        "ink": 49912,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9081548494429478,
+        "ink": 49914,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00021240234377728484,
+      "svgTextLength": 988.3518676757812,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Shippori Mincho",
+      "popularity": 69,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/shipporimincho/v17/VdGGAZweH5EbgHY6YExcZfDoj0BA2w.ttf",
+      "sha256": "9a360402da3d962ebf905ee771f738394e3656403c31fcb13e862e50ff7b0755",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8810376858432355,
+        "ink": 37529,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8810639586324392,
+        "ink": 37530,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000002441406195430318,
+      "svgTextLength": 1016.9600219726562,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Luckiest Guy",
+      "popularity": 70,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/luckiestguy/v25/_gP_1RrxsjcxVyin9l9n_j2RSg.ttf",
+      "sha256": "bde64ad70289579762149264eeaad6f2bf19b542eca5d62ca9fb0d9cb04a47b2",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9648758712747438,
+        "ink": 111265,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9648766234180716,
+        "ink": 111265,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 993.25,
+      "strict": true,
+      "pass": true
+    },
+    {
+      "family": "Playfair",
+      "popularity": 70,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/playfair/v10/0nkQC9D7PO4KhmUJ5_zTZ_4MYQXznAK-TUcZXKO3UMnW6VNpe4-SiiZ4b8h5G3GutPkUetgd.ttf",
+      "sha256": "1294a56f8da74c4390d648c0ac9cb2bda63ecf6ffcb73547685b934edf38584a",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8754052329588311,
+        "ink": 29985,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8754052615430389,
+        "ink": 29985,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00007245463712024502,
+      "svgTextLength": 913.0838623046875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Dancing Script",
+      "popularity": 71,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/dancingscript/v29/If2cXTr6YS-zF4S-kcSWSVi_sxjsohD9F50Ruu7BMSoHTQ.ttf",
+      "sha256": "cbf45d12702db573b174863d83fc137f29ac270240f289aa41942b36032d5201",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.846674608295097,
+        "ink": 30284,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8466553474432402,
+        "ink": 30285,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00005761718750818545,
+      "svgTextLength": 806.7200317382812,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Fira Code",
+      "popularity": 71,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/firacode/v27/uU9eCBsR6Z2vfE9aq3bL0fxyUs4tcw4W_D1sFVc.ttf",
+      "sha256": "edc273e94e72c8ee4279c8406f65373d96c518e3fea9cc3f121fed51283e0e70",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9141300092955059,
+        "ink": 45658,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9141202451489913,
+        "ink": 45657,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00041503906254547474,
+      "svgTextLength": 1228.8004150390625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Prata",
+      "popularity": 72,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/prata/v22/6xKhdSpbNNCT-vWI.ttf",
+      "sha256": "6bab61b8b8df3f5a24df69c742f6495060b36aec686f37e534ff91a3bffe40ad",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8961216456515635,
+        "ink": 46796,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8961212517564013,
+        "ink": 46795,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00002001953123453859,
+      "svgTextLength": 1029.632080078125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Hammersmith One",
+      "popularity": 73,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/hammersmithone/v18/qWcyB624q4L_C4jGQ9IK0O_dFlnbsg.ttf",
+      "sha256": "acab3eace9d46c693eb0fdb1b0131e558457afaff032f4e4d4a2e60e0a26a956",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9419082342022782,
+        "ink": 61846,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9419515040559511,
+        "ink": 61849,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 996.8125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Vollkorn",
+      "popularity": 74,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/vollkorn/v30/0ybgGDoxxrvAnPhYGzMlQLzuMasz6Df2MHGuGQ.ttf",
+      "sha256": "656470470dcf13b9c9a4b5d29603c73784329bfe104e7b2294c128909e161795",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9092667382542354,
+        "ink": 40629,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9092635127715825,
+        "ink": 40629,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000005859375050931703,
+      "svgTextLength": 923.263916015625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Delius",
+      "popularity": 75,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/delius/v21/PN_xRfK0pW_9e1rtYQ.ttf",
+      "sha256": "c4d314a4c529f3ad24fea8341846ff913ca787e6d34073ed8b43cded04c84f86",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8961437218941409,
+        "ink": 41544,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.896526641848471,
+        "ink": 41528,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00010351562502819434,
+      "svgTextLength": 967.8718872070312,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Golos Text",
+      "popularity": 75,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/golostext/v7/q5uXsoe9Lv5t7Meb31EcOR9UdVTNs822plVRRQ5c.ttf",
+      "sha256": "7c255885e99e7df35f846074e6b780ee166a725e565e3a67f760dd12f4e5b77a",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9197046379331941,
+        "ink": 52081,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.919695064002485,
+        "ink": 52081,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000029785156243633537,
+      "svgTextLength": 1016.5120239257812,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Noto Color Emoji",
+      "popularity": 75,
+      "weight": 400,
+      "sample": "🐈",
+      "url": "https://fonts.gstatic.com/s/notocoloremoji/v50/Yq6P-KqIXTD0t4D9z1ESnKM3-HpFab4.ttf",
+      "sha256": "4ef9eded85340042ca294f99d5102a7db26d690f6a5edb952395458ee3580600",
+      "hostAgreement": true,
+      "outlined": false,
+      "js": {
+        "iou": 0,
+        "ink": 0,
+        "edgeCoverage": 0
+      },
+      "native": {
+        "iou": 0,
+        "ink": 0,
+        "edgeCoverage": 0
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 79.6875,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "family": "Cairo",
+      "popularity": 76,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/cairo/v31/SLXgc1nY6HkvangtZmpQdkhzfH5lkSs2SgRjCAGMQ1z0hOA-W1Q.ttf",
+      "sha256": "7ecb9b6a465072bce7b0e2a6d2d0355add8151fa9f8f342b516b57b26a2914c6",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9129031684282543,
+        "ink": 41708,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9129064504617005,
+        "ink": 41708,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00005273437500363798,
+      "svgTextLength": 904.8320922851562,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Montserrat Alternates",
+      "popularity": 76,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/montserratalternates/v18/mFTvWacfw6zH4dthXcyms1lPpC8I_b0juU0J7A.ttf",
+      "sha256": "96f7585c5a6b46bd10fb660f52292c4e9bc6c296b19bdef6ba7c1a3c409b3ac1",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8952852049979537,
+        "ink": 41780,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8952853672357975,
+        "ink": 41780,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000019531250018189894,
+      "svgTextLength": 1053.1199951171875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Yellowtail",
+      "popularity": 76,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/yellowtail/v25/OZpGg_pnoDtINPfRIlLotlw.ttf",
+      "sha256": "01418091041e0e73525b18416e3f9db9d63be7f9c0443c16465743bf3a9db48b",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9102613093042305,
+        "ink": 44152,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9103036140830616,
+        "ink": 44155,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 748.34375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Red Hat Text",
+      "popularity": 77,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/redhattext/v19/RrQCbohi_ic6B3yVSzGBrMx6ZI_cy1A6Ok2ML7hwVrY.ttf",
+      "sha256": "dc3604a07966e266e221d3c5635a6cb5d6c9a15744a8b64c56ad1a0c1ffe5855",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8978880276152896,
+        "ink": 39498,
+        "edgeCoverage": 0.99995337995338
+      },
+      "native": {
+        "iou": 0.8978714036574,
+        "ink": 39498,
+        "edgeCoverage": 0.99995337995338
+      },
+      "advanceDifference": 0.00010205078126546141,
+      "svgTextLength": 974.5279541015625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Josefin Sans",
+      "popularity": 78,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/josefinsans/v34/Qw3PZQNVED7rKGKxtqIqX5E-AVSJrOCfjY46_DjQXME.ttf",
+      "sha256": "51db65928e13442537cf58237592cb49aad1ac5e24345e11283d7ed5723e6793",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9248896504966532,
+        "ink": 45409,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9248932321990814,
+        "ink": 45409,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00009033203127728484,
+      "svgTextLength": 993.0880737304688,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Noto Nastaliq Urdu",
+      "popularity": 78,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/notonastaliqurdu/v23/LhWNMUPbN-oZdNFcBy1-DJYsEoTq5pudQ9L940pGPkB3Qt_-DK0.ttf",
+      "sha256": "b6f46e3874b4b72b46aaf6a7cbf57b38664755caafd0824f1172743df3b232cb",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9116741661491748,
+        "ink": 47580,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9116736140159732,
+        "ink": 47579,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00002001953123453859,
+      "svgTextLength": 947.7119750976562,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Chivo",
+      "popularity": 79,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/chivo/v21/va9b4kzIxd1KFppkaRKvDRPJVDf_vB_ulw.ttf",
+      "sha256": "792a9376fb4dec24b88513a5849f8b66f1f222f12c982598be3551c4c027c2f0",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9130578839766692,
+        "ink": 54260,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9130564156356917,
+        "ink": 54260,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000036132812510913936,
+      "svgTextLength": 1025.280029296875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Google Sans Flex",
+      "popularity": 79,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/googlesansflex/v28/t5s6IQcYNIWbFgDgAAzZ34auoVyXkJCOvoOmPWNbN5hF8Ju1x5Vwd0N3l9sIcwowNJwGpVd4AZzz0v6lJ4qFXNZhGjLvDSkV4USKMo6qQzwliVdHAy8Bzg.ttf",
+      "sha256": "fb58d09549bb995e0b2b8a18d0df23b753eb16f193b2fc773a003c1f587ba871",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9192810113824752,
+        "ink": 48854,
+        "edgeCoverage": 0.9999808864848334
+      },
+      "native": {
+        "iou": 0.9192834641016674,
+        "ink": 48854,
+        "edgeCoverage": 0.9999808864848334
+      },
+      "advanceDifference": 0.0001088867187490905,
+      "svgTextLength": 970.8800659179688,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Kaushan Script",
+      "popularity": 80,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/kaushanscript/v19/vm8vdRfvXFLG3OLnsO15WYS5DF7_.ttf",
+      "sha256": "423a2aa7c70d3e00312dfe35d3f6ba44ab6bf062ad4480437fc65dcc5d596c6e",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9082237333147567,
+        "ink": 50765,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9082199785042849,
+        "ink": 50765,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000016601562492724042,
+      "svgTextLength": 883.7119750976562,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Noto Sans Mono",
+      "popularity": 80,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/notosansmono/v37/BngrUXNETWXI6LwhGYvaxZikqZqK6fBq6kPvUce2oAZcdthSBUsYck4-_FNJ49o.ttf",
+      "sha256": "bc58118562112a4c876e2771199b0f35aae07000e5fe1f4ac6d03496900981f4",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9193568383094097,
+        "ink": 50588,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9193566215444101,
+        "ink": 50588,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00041503906254547474,
+      "svgTextLength": 1228.8004150390625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Libre Caslon Text",
+      "popularity": 81,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/librecaslontext/v5/DdT878IGsGw1aF1JU10PUbTvNNaDMcq_.ttf",
+      "sha256": "689d2a36e4ad834c0638f9eb659bfd29456deb94ca23b58795d4ec83ceb7ae5c",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9062995185181214,
+        "ink": 48060,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.906290887755855,
+        "ink": 48060,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00012451171869543032,
+      "svgTextLength": 1034.17626953125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Alegreya",
+      "popularity": 82,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/alegreya/v41/4UacrEBBsBhlBjvfkQjt71kZfyBzPgNG9hUI_A.ttf",
+      "sha256": "2f355df26680f857b950e338995b2945df5d5345dd4334fd61c60600d666fbb6",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8983756908911976,
+        "ink": 34867,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8983734527738565,
+        "ink": 34867,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00007617187497999112,
+      "svgTextLength": 856.2560424804688,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Bungee",
+      "popularity": 82,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/bungee/v17/N0bU2SZBIuF2PU_ECg.ttf",
+      "sha256": "ff0ad5d7496a911460625f9052ea50b05e289065be71a1cb21c71896585224d2",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9690546373195669,
+        "ink": 131395,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.969025018569681,
+        "ink": 131395,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00001562500006002665,
+      "svgTextLength": 1208.5760498046875,
+      "strict": true,
+      "pass": true
+    },
+    {
+      "family": "Righteous",
+      "popularity": 83,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/righteous/v18/1cXxaUPXBpj2rGoU7C9mjw.ttf",
+      "sha256": "82e2ac84900128219615a1e3a986a1821409e727e2bdb67714b2dcfe4447b946",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9462509980920254,
+        "ink": 73314,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9462426250224218,
+        "ink": 73314,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 985.25,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Patua One",
+      "popularity": 84,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/patuaone/v22/ZXuke1cDvLCKLDcimxBI5A.ttf",
+      "sha256": "31778a9d3fddf0ea2511b451e852d43570786816ef88da0c1a150dd68f61b6ed",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9462436535630279,
+        "ink": 68122,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9464705014505503,
+        "ink": 68088,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00014941406254820322,
+      "svgTextLength": 908.9921264648438,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Russo One",
+      "popularity": 84,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/russoone/v18/Z9XUDmZRWg6M1LvRYsH-yA.ttf",
+      "sha256": "7a022de179a466ad9711d5f2848123c5cba6eedf22e51a8dc04ed6e5d64b205d",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.955099432795139,
+        "ink": 92718,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9550988994493946,
+        "ink": 92717,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00017578124993633537,
+      "svgTextLength": 1077.440185546875,
+      "strict": true,
+      "pass": true
+    },
+    {
+      "family": "Encode Sans",
+      "popularity": 85,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/encodesans/v23/LDIcapOFNxEwR-Bd1O9uYNmnUQomAgE25imKSbHhROjLsZBWTSrQGGHjZtU.ttf",
+      "sha256": "4f5f4b26042413f1a5d6966f182b8f38d32023abbe83c7e0c44ca6dad01c1927",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9029868570139515,
+        "ink": 43340,
+        "edgeCoverage": 0.9999785416934895
+      },
+      "native": {
+        "iou": 0.9029805608536732,
+        "ink": 43340,
+        "edgeCoverage": 0.9999785416934895
+      },
+      "advanceDifference": 0.00010107421871907718,
+      "svgTextLength": 931.8720092773438,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Geist Mono",
+      "popularity": 85,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/geistmono/v6/or3yQ6H-1_WfwkMZI_qYPLs1a-t7PU0AbeE9KJ5T.ttf",
+      "sha256": "7022da390e9b401ea35b722f8ed2376948e70add10954bc798839b4bfe17ef3f",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9208257985919438,
+        "ink": 53684,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9208273259219416,
+        "ink": 53684,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00041503906254547474,
+      "svgTextLength": 1228.8004150390625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Sawarabi Mincho",
+      "popularity": 85,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/sawarabimincho/v20/8QIRdiDaitzr7brc8ahpxt6GcIJTLQ.ttf",
+      "sha256": "2831f8c94452d44214c9ff3ebf6b60b1213de5bd2038857f25be6d79d841be58",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9051532098563346,
+        "ink": 46630,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9051512795142416,
+        "ink": 46630,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.0002119140624472493,
+      "svgTextLength": 1051.3922119140625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Cantarell",
+      "popularity": 86,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/cantarell/v18/B50NF7ZDq37KMUvlO01Jiw.ttf",
+      "sha256": "17f373800f102abc3adf8592d98a82f97bb9187ab74aa4ec65e1ee10597dcd43",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9091063187669485,
+        "ink": 42078,
+        "edgeCoverage": 0.9999777906098698
+      },
+      "native": {
+        "iou": 0.909111645375696,
+        "ink": 42079,
+        "edgeCoverage": 0.9999777906098698
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 1030.15625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Noto Sans Arabic",
+      "popularity": 87,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/notosansarabic/v33/nwpxtLGrOAZMl5nJ_wfgRg3DrWFZWsnVBJ_sS6tlqHHFlhQ5l3sQWIHPqzCfyGyvuw.ttf",
+      "sha256": "146b2193f4aee343a8da5e2295255b04db547d74339a12be51763b3a0081868d",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9149470931477512,
+        "ink": 47896,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9149533857997035,
+        "ink": 47896,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00016601562504092726,
+      "svgTextLength": 989.7601318359375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Rowdies",
+      "popularity": 87,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/rowdies/v19/ptRJTieMYPNBAK21zrc.ttf",
+      "sha256": "adc68322386dc7ec5242f522c6083e81eb305458e9ea57517dcf0757c363a70d",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9542934173702649,
+        "ink": 87458,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9542934506014059,
+        "ink": 87459,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00015136718752728484,
+      "svgTextLength": 1048.44775390625,
+      "strict": true,
+      "pass": true
+    },
+    {
+      "family": "Instrument Sans",
+      "popularity": 88,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/instrumentsans/v4/pximypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr-yp2JGEJOH9npSTF-Qf1.ttf",
+      "sha256": "01689ad055025ff1891607b077513c9389f73360d471dcffa036e326af179b00",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9095171012323017,
+        "ink": 46754,
+        "edgeCoverage": 0.9999801791802109
+      },
+      "native": {
+        "iou": 0.9095140421878832,
+        "ink": 46755,
+        "edgeCoverage": 0.9999801791802109
+      },
+      "advanceDifference": 0.000015136718729991117,
+      "svgTextLength": 989.3759765625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Share Tech Mono",
+      "popularity": 88,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/sharetechmono/v16/J7aHnp1uDWRBEqV98dVQztYldFc7pA.ttf",
+      "sha256": "5f6b57538a1a35469a038dc3073003cebc4c101ad7b3c219e9555a3b3c0a81d2",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9194837716155079,
+        "ink": 43059,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9194839494524707,
+        "ink": 43059,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00016601562492724042,
+      "svgTextLength": 1105.920166015625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "TikTok Sans",
+      "popularity": 88,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/tiktoksans/v8/70kbu7g-Lm8OXGnh_Ow1sUfFMmlnhbRF425wxXH-UGeud7XItbaHtxhggMrrmAvSNAHtMV6x5PpBL2J5Rgbj-Bo7COH1pA.ttf",
+      "sha256": "33b38c165970f5ef602106a48551e13fbb6c76bdd0e42fbc32357ad9d5acf450",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9048198450542969,
+        "ink": 48412,
+        "edgeCoverage": 0.9999615251433188
+      },
+      "native": {
+        "iou": 0.9048200614788022,
+        "ink": 48412,
+        "edgeCoverage": 0.9999615251433188
+      },
+      "advanceDifference": 0.00010009765628637979,
+      "svgTextLength": 1028.8638916015625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Nanum Gothic",
+      "popularity": 89,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/nanumgothic/v26/PN_3Rfi-oW3hYwmKDpxS7F_z_g.ttf",
+      "sha256": "370dbd31aa8abd8f8c057f7d41a71d38f2e71f070fa50a8cc20fecef88a9baab",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9005545136101681,
+        "ink": 40209,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9005469121310212,
+        "ink": 40209,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00003710937494361133,
+      "svgTextLength": 1008.511962890625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Pinyon Script",
+      "popularity": 89,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/pinyonscript/v24/6xKpdSJbL9-e9LuoeQiDRQR8aOI.ttf",
+      "sha256": "3683830e3bb3f1a2138b6098f8663ca5ceb66b1f397a4f30639aae139e344bb8",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.774479145719205,
+        "ink": 23809,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.774473471937374,
+        "ink": 23809,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 840.8125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "BIZ UDPGothic",
+      "popularity": 90,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/bizudpgothic/v16/hES36X5pHAIBjmS84VL0Bue83nU.ttf",
+      "sha256": "dc95d1d093b703ec3778d21650395e65524b8a149b49259178e97adb79840c68",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9172778080797416,
+        "ink": 59812,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9172754411241563,
+        "ink": 59812,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 1229.4375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Gilda Display",
+      "popularity": 90,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/gildadisplay/v20/t5tmIRoYMoaYG0WEOh7HwMeR7Tk.ttf",
+      "sha256": "ee1c6ab3c8a735157d040202f5b7d086e18fab60898c742b42b271c6aaa7295e",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8718919526726789,
+        "ink": 31029,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8718977800039609,
+        "ink": 31029,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.0001225585937163487,
+      "svgTextLength": 975.6801147460938,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Fredoka",
+      "popularity": 91,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/fredoka/v17/X7nP4b87HvSqjb_WIi2yDCRwoQ_k7367_B-i2yQag0-mac3O8SLMFg.ttf",
+      "sha256": "7fe52d17e4c5c80ec74c9b26cb635d593e72cfc30cc189dab7a0babece57e153",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9241511498268964,
+        "ink": 48367,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9241508931232089,
+        "ink": 48367,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.4479306640624827,
+      "svgTextLength": 987.8399047851562,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Host Grotesk",
+      "popularity": 91,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/hostgrotesk/v5/co3UmWBnlCJ3U42vbbfdwMjzqHAXOdFzqU5PuefOzhY.ttf",
+      "sha256": "a02988b295eeda1ea2d4e4f3e220c4c6e76b7c0b1e427a7b28caea76791d2afd",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9167341530750055,
+        "ink": 50843,
+        "edgeCoverage": 0.9999815297094623
+      },
+      "native": {
+        "iou": 0.916710394026192,
+        "ink": 50842,
+        "edgeCoverage": 0.9999815297094623
+      },
+      "advanceDifference": 0.000005859375050931703,
+      "svgTextLength": 1039.488037109375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Newsreader",
+      "popularity": 91,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/newsreader/v26/cY9qfjOCX1hbuyalUrK49dLac06G1ZGsZBtoBCzBDXXD9JVF438weI_ADA.ttf",
+      "sha256": "b8f5e0a8bdd6a12c722ca5635d9da87e77ccbb2d0172112e34e00c4e55f2cd5a",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.900611266795427,
+        "ink": 37270,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9006089688719455,
+        "ink": 37269,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00005566406252910383,
+      "svgTextLength": 934.719970703125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Old Standard TT",
+      "popularity": 91,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/oldstandardtt/v22/MwQubh3o1vLImiwAVvYawgcf2eVurQ.ttf",
+      "sha256": "cf759c9617e8d9a74ccc3fcdc8670a25d1e016e6e4cf55c378e79f70bf45520b",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8766158054881164,
+        "ink": 35485,
+        "edgeCoverage": 0.9999744572158366
+      },
+      "native": {
+        "iou": 0.8766461202467308,
+        "ink": 35488,
+        "edgeCoverage": 0.9999744572158366
+      },
+      "advanceDifference": 0.00005175781245725375,
+      "svgTextLength": 974.8479614257812,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Kumbh Sans",
+      "popularity": 92,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/kumbhsans/v27/c4mP1n92AsfhuCq6tVsaoIx1LQICk0boNoq0SjlDfnzKo-bF3mdQkZYA8Q.ttf",
+      "sha256": "eac9416910a1683e05b53212659d80600e66ca19736d82cd0f16904b29d41b78",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9175719123882944,
+        "ink": 46551,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9175722189860803,
+        "ink": 46551,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 1009.34375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Antonio",
+      "popularity": 93,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/antonio/v22/gNMbW3NwSYq_9WD34ngK5F8vR8T0PVxx8RtI.ttf",
+      "sha256": "ea4b6c9c4ec07de1b5fef158d25a2c1a6048521452a66879f3d9148221caf19d",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9260677880619269,
+        "ink": 60118,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9260677925871011,
+        "ink": 60118,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 772.21875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Radio Canada",
+      "popularity": 93,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/radiocanada/v26/XRX13ISXn0dBMcibU6jlAqr3ejLv5OLZYiYXik6db2P4jxxlsls-0nFMkQPI.ttf",
+      "sha256": "470afe42effc64a0d4421b67e28dc3e58e84126d73191c6d0b25d68e0355c7c5",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9253266202974976,
+        "ink": 50161,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9253273323467065,
+        "ink": 50160,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00014453125004365575,
+      "svgTextLength": 993.7281494140625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Fugaz One",
+      "popularity": 94,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/fugazone/v21/rax_HiWKp9EAITukFslMBA.ttf",
+      "sha256": "2032aa829b5c8b8876a7420cce1d0da2741b5210cc83068d88d4388ec18ed3a5",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9516553586199975,
+        "ink": 94516,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9516509712815815,
+        "ink": 94515,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00022070312502364686,
+      "svgTextLength": 1052.0318603515625,
+      "strict": true,
+      "pass": true
+    },
+    {
+      "family": "M PLUS Rounded 1c",
+      "popularity": 94,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/mplusrounded1c/v22/VdGEAYIAV6gnpUpoWwNkYvrugw9RuPWG.ttf",
+      "sha256": "86f9847b02207adec9963476146b606c302b56906cb41336e7f759346c3e35b3",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9050006823121252,
+        "ink": 41788,
+        "edgeCoverage": 0.9997117452715137
+      },
+      "native": {
+        "iou": 0.9068760753254435,
+        "ink": 41805,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00013916015620907274,
+      "svgTextLength": 1020.1600952148438,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Londrina Solid",
+      "popularity": 95,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/londrinasolid/v19/flUhRq6sw40kQEJxWNgkLuudGcNZ.ttf",
+      "sha256": "fc4a6bb7f4b5d71f1c36815ecccaf48462eea7e095f030d3cb3a3fdc79b4f04c",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9475744283131528,
+        "ink": 71092,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9475732143317933,
+        "ink": 71092,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00004443359375727596,
+      "svgTextLength": 811.6480102539062,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Kosugi Maru",
+      "popularity": 96,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/kosugimaru/v17/0nksC9PgP_wGh21A2KeqGiTq.ttf",
+      "sha256": "60fbe3d56146a9d3eca9ca8f6844932b5e7cd13f2f1d57e1bd426559fd49368d",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9393007558168978,
+        "ink": 49366,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9393012778980595,
+        "ink": 49366,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 1024,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Onest",
+      "popularity": 96,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/onest/v11/gNMZW3F-SZuj7zOT0IfSjTS16cPh9R-Zsg.ttf",
+      "sha256": "5d27bd7fe4b79e94bbe64e7eed75a2ab9921dd603b2cf02ceb9a19150de48f2c",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9131630674117852,
+        "ink": 49678,
+        "edgeCoverage": 0.9999812446078248
+      },
+      "native": {
+        "iou": 0.9131514727903769,
+        "ink": 49678,
+        "edgeCoverage": 0.9999812446078248
+      },
+      "advanceDifference": 0.00004931640626182343,
+      "svgTextLength": 1010.6240844726562,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Josefin Slab",
+      "popularity": 97,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/josefinslab/v29/lW-swjwOK3Ps5GSJlNNkMalNpiZe_ldbOR4W71msd3k.ttf",
+      "sha256": "4e8b71bd0fab4c1820a0f312032aa3c40140b153066412ef95880604a29fbc16",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8381393472965569,
+        "ink": 22484,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.838142359338399,
+        "ink": 22484,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000028808593697249307,
+      "svgTextLength": 914.5599975585938,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Quantico",
+      "popularity": 97,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/quantico/v19/rax-HiSdp9cPL3KIF4xs.ttf",
+      "sha256": "58b09af50dac31d29fbc25587f6756d43309789aa8acfa0945094108cb4a1d75",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9277265573552864,
+        "ink": 52760,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.927725858656787,
+        "ink": 52761,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00004101562501546141,
+      "svgTextLength": 1017.7919921875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Alex Brush",
+      "popularity": 98,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/alexbrush/v23/SZc83FzrJKuqFbwMKk6EtUI.ttf",
+      "sha256": "76f8b9418a5622a65e293238f73b99a2b2697bd2d482bb0ff0edb301b20b5186",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8088855025700983,
+        "ink": 24354,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8088973270731706,
+        "ink": 24354,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00004394531254092726,
+      "svgTextLength": 833.9200439453125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Paytone One",
+      "popularity": 98,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/paytoneone/v25/0nksC9P7MfYHj2oFtYm2CiTq.ttf",
+      "sha256": "449167d1db3b7190b7b4dbbe905fd564622c91df294d8794a53184147359a67f",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9564903070160574,
+        "ink": 89866,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.956489552938801,
+        "ink": 89866,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00014990234376455192,
+      "svgTextLength": 991.1681518554688,
+      "strict": true,
+      "pass": true
+    },
+    {
+      "family": "Tangerine",
+      "popularity": 98,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/tangerine/v18/IurY6Y5j_oScZZow4VOBDg.ttf",
+      "sha256": "bf122bc56965760a9d898341fa151db9bdde3aa0827bfe07373b52d943d03603",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.7656046821949126,
+        "ink": 11491,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.7656069829543551,
+        "ink": 11491,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00010791015620270628,
+      "svgTextLength": 605.2481079101562,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Creepster",
+      "popularity": 99,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/creepster/v13/AlZy_zVUqJz4yMrniH4hdQ.ttf",
+      "sha256": "f7ab5cc03cc3fb46c78414739b8469c1e344a46afe41f33f5d6649456d9d2a1f",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9530722159916775,
+        "ink": 82375,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9530748470792708,
+        "ink": 82377,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 796.1875,
+      "strict": true,
+      "pass": true
+    },
+    {
+      "family": "Gloria Hallelujah",
+      "popularity": 99,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/gloriahallelujah/v24/LYjYdHv3kUk9BMV96EIswT9DIbW-MLSy.ttf",
+      "sha256": "f93c7a304accc8b858973de006434a6fdb0492affeb7c51715aa329e31290fb5",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9212946826770031,
+        "ink": 52664,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9213006515603287,
+        "ink": 52665,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 1103.625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Shippori Mincho B1",
+      "popularity": 99,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/shipporiminchob1/v24/wXK2E2wCr44tulPdnn-xbIpJ9RgT9-nyjg.ttf",
+      "sha256": "9ee5a8d141ecb65fb5b2946240a077836d149eb0c4fbf141a934d08ae20fed14",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8818762377463983,
+        "ink": 37615,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8819051167771723,
+        "ink": 37615,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000002441406195430318,
+      "svgTextLength": 1016.9600219726562,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Biryani",
+      "popularity": 100,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/biryani/v15/hv-WlzNxIFoO84YdTUw.ttf",
+      "sha256": "00289e5448cec0f98928e2e75c82e10fb6dc9e30844763b73d18fe5cc462d734",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9257907368070406,
+        "ink": 55499,
+        "edgeCoverage": 0.9999829563853903
+      },
+      "native": {
+        "iou": 0.9257915804274085,
+        "ink": 55499,
+        "edgeCoverage": 0.9999829563853903
+      },
+      "advanceDifference": 0.00002832031248090061,
+      "svgTextLength": 1021.5040283203125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Chelsea Market",
+      "popularity": 100,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/chelseamarket/v14/BCawqZsHqfr89WNP_IApC8tzKBhl.ttf",
+      "sha256": "33a94b5e99a94ea1167f277c4e1284f62235f978c6323d177d68a4d7640ba3f4",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9324599204746683,
+        "ink": 70720,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9324588132225494,
+        "ink": 70720,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 1096.875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Antic Slab",
+      "popularity": 101,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/anticslab/v17/bWt97fPFfRzkCa9Jlp6IWcI.ttf",
+      "sha256": "1f5b51109fce14dcb8723c5eba6d3d6ad4649d7eea0ed0ef710652b91a27b95c",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8916121719191913,
+        "ink": 35414,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8919907705863466,
+        "ink": 35405,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00016015624998999556,
+      "svgTextLength": 1003.1358032226562,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Martel",
+      "popularity": 101,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/martel/v12/PN_xRfK9oXHga0XtYQ.ttf",
+      "sha256": "3575317e005288dab84cd2d5112d68eb829c317b4400de21df8556703500edd7",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.909749914325096,
+        "ink": 45621,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9097477953084961,
+        "ink": 45621,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000060546874919964466,
+      "svgTextLength": 1026.112060546875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Oxygen",
+      "popularity": 101,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/oxygen/v16/2sDfZG1Wl4Lcnbu6iQ.ttf",
+      "sha256": "8eb12af7c555ddc2f90cece6a14fc31f2ca15518f172f734bc350285fe4f7f3d",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9075489723303566,
+        "ink": 45737,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9079554328159223,
+        "ink": 45753,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 944.21875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Homemade Apple",
+      "popularity": 102,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/homemadeapple/v24/Qw3EZQFXECDrI2q789EKQZJob3x9.ttf",
+      "sha256": "9a97d4447953ab43ac279a8ea94a90749e809221586608b2ddd86b5159b5fa11",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9049192777962498,
+        "ink": 60958,
+        "edgeCoverage": 0.9999848367678055
+      },
+      "native": {
+        "iou": 0.9049146028358599,
+        "ink": 60959,
+        "edgeCoverage": 0.9999848367678055
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 1121.25,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Sawarabi Gothic",
+      "popularity": 102,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/sawarabigothic/v17/x3d4ckfVaqqa-BEj-I9mE65u3k3NBQ.ttf",
+      "sha256": "50880519c7814f353d58a521c6aa3a4c66f9ddb2c17d135f35d31b83885841c5",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9205276030111714,
+        "ink": 50025,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9205289748472935,
+        "ink": 50025,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00003515624996452971,
+      "svgTextLength": 1000.06396484375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Gabarito",
+      "popularity": 103,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/gabarito/v9/QGYwz_0dZAGKJJ4t3FFkc3Q8AkNP9Pj248K0Fg.ttf",
+      "sha256": "a936de73165607d73d690ca6861a7b1c79cf67b6e5bd590a7b4bdedd60662cd8",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9319648048127923,
+        "ink": 52393,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9319650684703539,
+        "ink": 52394,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00009863281252364686,
+      "svgTextLength": 942.0160522460938,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Gelasio",
+      "popularity": 103,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/gelasio/v14/cIfiMaFfvUQxTTqS3iKJkLGbI41wQL8Ilycs.ttf",
+      "sha256": "7884ef501e51508afee5a77b754325d21940cefaceea86cd679bf446295f088a",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.912339208759056,
+        "ink": 44398,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9123404094451032,
+        "ink": 44398,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 942.65625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Quattrocento Sans",
+      "popularity": 104,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/quattrocentosans/v22/va9c4lja2NVIDdIAAoMR5MfuElaRB3zO.ttf",
+      "sha256": "82f0997a85541f9824b0a0b00ea57f513f9c381331858022da05020953b131bb",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9056522080931615,
+        "ink": 36252,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9056503036674655,
+        "ink": 36251,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00012060546873726707,
+      "svgTextLength": 924.672119140625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Ubuntu Condensed",
+      "popularity": 104,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/ubuntucondensed/v17/u-4k0rCzjgs5J7oXnJcM_0kACGMtf-c.ttf",
+      "sha256": "fdbf2a46168cf401640763d12abe8cba46c1a8aad852454885ed5c9e1791457c",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9083366557822143,
+        "ink": 40573,
+        "edgeCoverage": 0.999976948433646
+      },
+      "native": {
+        "iou": 0.9083277103309388,
+        "ink": 40572,
+        "edgeCoverage": 0.999976948433646
+      },
+      "advanceDifference": 0.00002392578130638867,
+      "svgTextLength": 765.31201171875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Cormorant Infant",
+      "popularity": 105,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/cormorantinfant/v22/HhyCU44g9vKiM1sORYSiWeAsLN99xfs9KOOc_agJPrgvYOWT.ttf",
+      "sha256": "23938e36c9b2f237cd0e390e74994b6594c80c9e0ca42ab36931fc06e7b6a566",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8429218569190511,
+        "ink": 22942,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8429130384129206,
+        "ink": 22941,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.0000742187500009095,
+      "svgTextLength": 871.5521240234375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Noto Sans HK",
+      "popularity": 105,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/notosanshk/v36/nKKF-GM_FYFRJvXzVXaAPe97P1KHynJFP716qHB--oU.ttf",
+      "sha256": "7d5b9b82615fc05dc6f5b1a55686a8a9a56d7c439ada87152ec7b9be3c75d45b",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9164911828556085,
+        "ink": 48668,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.916490363504929,
+        "ink": 48668,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00015576171870179678,
+      "svgTextLength": 964.544189453125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Noto Sans Khmer",
+      "popularity": 105,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/notosanskhmer/v29/ijw3s5roRME5LLRxjsRb-gssOenAyendxrgV2c-Zw-9vbVUti_Z_dWgtWYuNAJz4.ttf",
+      "sha256": "a6b8a41682170ee0c8df82adb86650498c1a833c4ca00c1f043c81305680dbe8",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9148951807355935,
+        "ink": 47895,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9149007142638815,
+        "ink": 47895,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00016601562504092726,
+      "svgTextLength": 989.7601318359375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Krub",
+      "popularity": 106,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/krub/v11/sZlLdRyC6CRYXkY.ttf",
+      "sha256": "abc6f28418d242e8a6516a98018b432736e853ca134a7f3340c26051a0433d3e",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8852270603442013,
+        "ink": 39691,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8852095944134337,
+        "ink": 39691,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00009228515625636646,
+      "svgTextLength": 980.0321044921875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Nanum Pen Script",
+      "popularity": 107,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/nanumpenscript/v25/daaDSSYiLGqEal3MvdA_FOL_3FkN2z4.ttf",
+      "sha256": "df63ffbf55cda22ad9ebec0ab05946b311efc73d144c899ba3d2aabbb4c1062e",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8840493760893594,
+        "ink": 23534,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.884036687112439,
+        "ink": 23535,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000016601562492724042,
+      "svgTextLength": 712.1920166015625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Arsenal",
+      "popularity": 108,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/arsenal/v13/wXKrE3kQtZQ4pF3D118.ttf",
+      "sha256": "86c15dacb60f6e558efbb7e86710164137a71a10b30eb6f63fa3d3e2e37c3570",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8925713443816442,
+        "ink": 32710,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8925752908392132,
+        "ink": 32711,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00012060546873726707,
+      "svgTextLength": 845.632080078125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Barlow Semi Condensed",
+      "popularity": 108,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/barlowsemicondensed/v16/wlpvgxjLBV1hqnzfr-F8sEYMB0Yybp0mudRnfw.ttf",
+      "sha256": "9ff9499736c5fad7db00815aafc939b3df67bdee87ce62fb04257fe167c151fd",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8951659748825679,
+        "ink": 36781,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8951701420620561,
+        "ink": 36781,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.0000668945313009317,
+      "svgTextLength": 816.89599609375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Jua",
+      "popularity": 109,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/jua/v18/co3KmW9ljjAjcw.ttf",
+      "sha256": "0c44ba452204546ac2311f49240014b44149909959843de2d4ed52259b3d4134",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.944636204072844,
+        "ink": 62307,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9446327453639533,
+        "ink": 62305,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.0001225585937163487,
+      "svgTextLength": 995.7120971679688,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Reenie Beanie",
+      "popularity": 109,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/reeniebeanie/v22/z7NSdR76eDkaJKZJFkkjuvWxbP0.ttf",
+      "sha256": "f1fb0e13ec7cf2cc4d66723e70e7adcf1fd81c1b7d9218f0aada5ef7a5af7372",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8575539428424777,
+        "ink": 16127,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8575326202353908,
+        "ink": 16127,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00006103515625,
+      "svgTextLength": 775.9999389648438,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Epilogue",
+      "popularity": 110,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/epilogue/v20/O4ZMFGj5hxF0EhjimngomvnCCtqb30OXMDPiDA.ttf",
+      "sha256": "94677bbab183ee16bc0a5d5642e1db6e7e89ad76b19c9c43fca27c1b512680bf",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9104807967271468,
+        "ink": 51374,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9104796025833124,
+        "ink": 51374,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000021484375110958354,
+      "svgTextLength": 1039.583984375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Belleza",
+      "popularity": 111,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/belleza/v18/0nkoC9_pNeMfhX4BtcY.ttf",
+      "sha256": "5c28aacbdd080343ce561ae94d425d3846574a95f9c623b50733b4cc633d1f20",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8943994051992663,
+        "ink": 33873,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8943989457571915,
+        "ink": 33873,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00015136718752728484,
+      "svgTextLength": 888.3199462890625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Carlito",
+      "popularity": 111,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/carlito/v4/3Jn9SDPw3m-pk039PDA.ttf",
+      "sha256": "e28ce5d2a68adeace3985b208ff55149b3c8631489c3e01c7fd1035dbe1ea6fb",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9160679867947129,
+        "ink": 39984,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9160666208812474,
+        "ink": 39984,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 869.28125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Abhaya Libre",
+      "popularity": 112,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/abhayalibre/v18/e3tmeuGtX-Co5MNzeAOqinEgew.ttf",
+      "sha256": "60bd34845341cfa177f8a94dbc0f98bfe72dd6ed2e9a200cc9decaf9269d5658",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8777869387349888,
+        "ink": 28897,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8777871660785291,
+        "ink": 28897,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 844.0625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Besley",
+      "popularity": 113,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/besley/v22/PlIhFlO1MaNwaNGWUC92IOH_mtG4fbbBSdQ.ttf",
+      "sha256": "54d78f99e1d85715423e0c4535b5a479e18ae506a00dc5047454ab30a11bd61f",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.90770368658365,
+        "ink": 52018,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9077029427863262,
+        "ink": 52019,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.0001357421874672582,
+      "svgTextLength": 1092.192138671875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Chakra Petch",
+      "popularity": 113,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/chakrapetch/v13/cIf6MapbsEk7TDLdtEz1BwkmmA.ttf",
+      "sha256": "a5466b946c7decc8021748dcde8b25b8a5325539a341ba9fb59307815b28da5d",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9087136198243931,
+        "ink": 43404,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9087176363174129,
+        "ink": 43405,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00019531249995452526,
+      "svgTextLength": 973.440185546875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Ubuntu Mono",
+      "popularity": 113,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/ubuntumono/v19/KFOjCneDtsqEr0keqCMhbBc9.ttf",
+      "sha256": "9babd69591719e9b625ca68cac61457126c349f262d2d57a2b6eab293ab9e306",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9320199112418035,
+        "ink": 39565,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9320197216825762,
+        "ink": 39565,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 1024,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Averia Serif Libre",
+      "popularity": 114,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/averiaseriflibre/v19/neIWzD2ms4wxr6GvjeD0X88SHPyX2xY-pQ.ttf",
+      "sha256": "eb8ba665721a22b6c78a3aef008732972642efe91f4f38951d57a07d9215f7e1",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9162158384781061,
+        "ink": 46659,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9162083778144439,
+        "ink": 46657,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 972.09375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Signika Negative",
+      "popularity": 114,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/signikanegative/v26/E21x_cfngu7HiRpPX3ZpNE4kY5zKSPmJXkF0VDD2RAqnS73s.ttf",
+      "sha256": "6ac235e4efcec04f207754a72c768a17877028c9e601fc9bbca021eb98ac72cb",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9202075872215597,
+        "ink": 48503,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9202113722084649,
+        "ink": 48503,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00006445312499181455,
+      "svgTextLength": 908.416015625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Slabo 27px",
+      "popularity": 114,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/slabo27px/v16/mFT0WbgBwKPR_Z4hGN2qsxg.ttf",
+      "sha256": "b328319364e2895cf4e0bfe8b5d2718aad4a54c8642de0b7dd381048d60a03fe",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9081392017299971,
+        "ink": 38007,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9081396338008816,
+        "ink": 38007,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.0000723379629334886,
+      "svgTextLength": 822.5185546875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Radio Canada Big",
+      "popularity": 115,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/radiocanadabig/v3/LYjUdHrinEImAoQewU0hyTsPFra4Yp-6A-YRBF-RX6nNRY3p.ttf",
+      "sha256": "241035e852d83d77ca17750961599ea174c0a6c46cff60695a1fe14799072c4c",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9284169683219745,
+        "ink": 56475,
+        "edgeCoverage": 0.9999832355406538
+      },
+      "native": {
+        "iou": 0.9284374701277399,
+        "ink": 56477,
+        "edgeCoverage": 0.9999832355406538
+      },
+      "advanceDifference": 0.00007617187497999112,
+      "svgTextLength": 950.9759521484375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Tajawal",
+      "popularity": 115,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/tajawal/v12/Iura6YBj_oCad4k1rzY.ttf",
+      "sha256": "ce4e98e477f2a36cc7a28bee546f736d67090afaa32073ceef1b7b4cdd076f21",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.890014308830221,
+        "ink": 32965,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.890012595047961,
+        "ink": 32965,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000024902343739086064,
+      "svgTextLength": 875.1359252929688,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Lusitana",
+      "popularity": 116,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/lusitana/v14/CSR84z9ShvucWzsMKxha.ttf",
+      "sha256": "5cf01e854c735763272fa987df9de56488d3eecbc1fb5ff3554619f03562f59d",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9012219953871639,
+        "ink": 40435,
+        "edgeCoverage": 0.9999771991426878
+      },
+      "native": {
+        "iou": 0.9021689052025836,
+        "ink": 40462,
+        "edgeCoverage": 0.9999771991426878
+      },
+      "advanceDifference": 0.000007324218699977791,
+      "svgTextLength": 924.9920043945312,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Mona Sans",
+      "popularity": 116,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/monasans/v4/o-0mIpQmx24alC5A4PNB6Ryti20_6n1iPHjcz6L1SoM-jCpoiyD9A99d.ttf",
+      "sha256": "d5082b3b520cd7f5c69b8977ffc830566dc8a411bb9f026b72084a4dc043fa73",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.907949558758789,
+        "ink": 47375,
+        "edgeCoverage": 0.999980448128886
+      },
+      "native": {
+        "iou": 0.9079497386663166,
+        "ink": 47375,
+        "edgeCoverage": 0.999980448128886
+      },
+      "advanceDifference": 0.00007714843752637535,
+      "svgTextLength": 1003.5841674804688,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Pacifico",
+      "popularity": 116,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/pacifico/v23/FwZY7-Qmy14u9lezJ96A.ttf",
+      "sha256": "0adbdce4f5422e632945cc29001dc19f0bbda1336626ca7ea9c921d49bcc0bf4",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9318147307651116,
+        "ink": 74450,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9318188214041836,
+        "ink": 74450,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000047851562499090505,
+      "svgTextLength": 946.43212890625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Fira Mono",
+      "popularity": 117,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/firamono/v16/N0bX2SlFPv1weGeLZDtQIQ.ttf",
+      "sha256": "da844d7e07243308a5b668a89bf194693e440bc6a31f6f5c37d29542f914ceca",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9145858403051783,
+        "ink": 45501,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9145903559678097,
+        "ink": 45502,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00041503906254547474,
+      "svgTextLength": 1228.8004150390625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Noto Serif Display",
+      "popularity": 118,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/notoserifdisplay/v29/buERppa9f8_vkXaZLAgP0G5Wi6QmA1QaeYah2sovLCDq_ZgLyt3idQfktOG-PVpd4tgK.ttf",
+      "sha256": "9a162cc89a868b4b006c260d984ee22bbf8226d391ce539fb130a2d8dcf66f0a",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8944700751950593,
+        "ink": 37643,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8944760698587351,
+        "ink": 37644,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00006103515625,
+      "svgTextLength": 984.7040405273438,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "PT Sans Narrow",
+      "popularity": 118,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/ptsansnarrow/v19/BngRUXNadjH0qYEzV7ab-oWlsYCB.ttf",
+      "sha256": "9142474df124a37dbac593ae17ae50ee3beec0ea25bdb4e31404ac2637d3e3ed",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8933150773870503,
+        "ink": 34928,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8933023088480766,
+        "ink": 34928,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000013183593750909495,
+      "svgTextLength": 749.3119506835938,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Comfortaa",
+      "popularity": 119,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/comfortaa/v47/1Pt_g8LJRfWJmhDAuUsSQamb1W0lwk4S4WjMPrQ.ttf",
+      "sha256": "c5633dc8323c788158d456e461bacc78d251f713e33228527765a1f3fa84ec03",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9077416477462035,
+        "ink": 46440,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9077418094117115,
+        "ink": 46440,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00017089843754547474,
+      "svgTextLength": 1084.16015625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Goldman",
+      "popularity": 119,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/goldman/v21/pe0uMIWbN4JFplR2LDI.ttf",
+      "sha256": "3c73352d9ab40dc592fd5f2fc91dd55e686f8b8c48b67ffb74c5e0ff184f3b0b",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9391267051057397,
+        "ink": 64217,
+        "edgeCoverage": 0.9999706081180378
+      },
+      "native": {
+        "iou": 0.9391262476029606,
+        "ink": 64217,
+        "edgeCoverage": 0.9999706081180378
+      },
+      "advanceDifference": 0.00009374999990541255,
+      "svgTextLength": 1118.4639892578125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Unbounded",
+      "popularity": 119,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/unbounded/v12/Yq6F-LOTXCb04q32xlpat-6uR42XTqtG6xjx040.ttf",
+      "sha256": "b5decd19a5fc6c5942c6c52a258384dbf99af09d1f082430f285b4402a5fc267",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9384835257213004,
+        "ink": 85598,
+        "edgeCoverage": 0.9999888892592469
+      },
+      "native": {
+        "iou": 0.9384835363892938,
+        "ink": 85597,
+        "edgeCoverage": 0.9999888892592469
+      },
+      "advanceDifference": 0.00001562500006002665,
+      "svgTextLength": 1299.072021484375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Vidaloka",
+      "popularity": 119,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/vidaloka/v19/7cHrv4c3ipenMKlEass8.ttf",
+      "sha256": "7e32d4a33c46ea131b010d50a233e0da05c1d9cbac6b59469324c9176bbf5783",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9062987498547919,
+        "ink": 46216,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9062981074829589,
+        "ink": 46216,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 916.5625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Funnel Display",
+      "popularity": 120,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/funneldisplay/v3/B50bF7FGv37QNVWgE0ga--4PbZSRJXrOHcLHLoAYmmPXWA.ttf",
+      "sha256": "b17f16ce64a244901b3c31673519eafbd7d3e76577a7840bfdf8177570da5fc5",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9212813420852558,
+        "ink": 51554,
+        "edgeCoverage": 0.9999818567774008
+      },
+      "native": {
+        "iou": 0.9212781604078712,
+        "ink": 51554,
+        "edgeCoverage": 0.9999818567774008
+      },
+      "advanceDifference": 0.000018717447915150842,
+      "svgTextLength": 1013.4400024414062,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Funnel Sans",
+      "popularity": 120,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/funnelsans/v3/OpNfno8Dg9bX6Bsp3Wq69RB-VukSVv3aISFAlXmEfg.ttf",
+      "sha256": "d9cd65b22ca457dee2310777973cb3b77e55d28866cc574018a77cd593d5d0d6",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9186282212326525,
+        "ink": 48170,
+        "edgeCoverage": 0.9999806171499457
+      },
+      "native": {
+        "iou": 0.9186290155851398,
+        "ink": 48170,
+        "edgeCoverage": 0.9999806171499457
+      },
+      "advanceDifference": 0.00010172526037877105,
+      "svgTextLength": 963.7333984375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Volkhov",
+      "popularity": 121,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/volkhov/v18/SlGQmQieoJcKemNeQTI.ttf",
+      "sha256": "1bbd5efa96550957036cd16585284dd0ab6afabfac0d9f282d1b597111b80a84",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9224219179414078,
+        "ink": 56041,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9224176178022205,
+        "ink": 56041,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000024902343739086064,
+      "svgTextLength": 1003.4559326171875,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Anek Bangla",
+      "popularity": 122,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/anekbangla/v16/_gPW1R38qTExHg-17BhM6n66QhabMYB0fBKONtHhRSIUIre5mq3Ofm9ZIoc.ttf",
+      "sha256": "880d64c12a92327f397df3866990cc7fb0844bfd74c1ee3498caf7cd28b15656",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9068066049600684,
+        "ink": 40432,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9068065244471436,
+        "ink": 40432,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00001708984370907274,
+      "svgTextLength": 856.7681274414062,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Merienda",
+      "popularity": 122,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/merienda/v22/gNMaW3x8Qoy5_mf8uUkJGHtiYXjmKFy5enhoSQ.ttf",
+      "sha256": "a6426d51897ddc99a6f6485b94da88bb93cd4790e62a0251ab2be924196d9f24",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9170679385564505,
+        "ink": 55210,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9170663323230628,
+        "ink": 55209,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00002832031259458745,
+      "svgTextLength": 1055.23193359375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Italiana",
+      "popularity": 123,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/italiana/v21/QldNNTtLsx4E__B0XTmR.ttf",
+      "sha256": "9c88d08bd973f4986688acbce1ce27d5f6a94d4f2d40ed3eb486a01a60ad99f9",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.8521199973063726,
+        "ink": 23389,
+        "edgeCoverage": 0.9999618524452583
+      },
+      "native": {
+        "iou": 0.8522292124536238,
+        "ink": 23383,
+        "edgeCoverage": 0.9999618524452583
+      },
+      "advanceDifference": 0.0001220703125,
+      "svgTextLength": 931.1998901367188,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Ramabhadra",
+      "popularity": 124,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/ramabhadra/v17/EYq2maBOwqRW9P1SQ83LehM.ttf",
+      "sha256": "ca2fc2649bc9aa5f712c2d91a6a4fe89d326c46e217d073211c6afecabd79514",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9380235609031337,
+        "ink": 68868,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9380232313945536,
+        "ink": 68868,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.00005853492098140123,
+      "svgTextLength": 1021.9952392578125,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Rock Salt",
+      "popularity": 124,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/rocksalt/v24/MwQ0bhv11fWD6QsAVOZbsA.ttf",
+      "sha256": "c8256cee0caa59fc0b9542e2232ea932bed42f694dba317693702eb4be3faa5a",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9272469971518469,
+        "ink": 91500,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9272505651105356,
+        "ink": 91500,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 1352.5625,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Syncopate",
+      "popularity": 124,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/syncopate/v24/pe0sMIuPIYBCpEV5eFdyAg.ttf",
+      "sha256": "c15e610bacc736494e2dcdb9907b200e1e2ae9e6c22effb0db6ff3bc7e412860",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.895083822811867,
+        "ink": 47665,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.8950831695999952,
+        "ink": 47665,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 1479.09375,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Cousine",
+      "popularity": 125,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/cousine/v31/d6lIkaiiRdih4SpPzSM.ttf",
+      "sha256": "5bf551795cdae6f1c6e0d07a27b2df68d10542cd588eaea0758134f4154ed1fb",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9160962260588998,
+        "ink": 49206,
+        "edgeCoverage": 0.9999810235876805
+      },
+      "native": {
+        "iou": 0.9160962198642918,
+        "ink": 49206,
+        "edgeCoverage": 0.9999810235876805
+      },
+      "advanceDifference": 0,
+      "svgTextLength": 1229,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Mr Dafoe",
+      "popularity": 126,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/mrdafoe/v15/lJwE-pIzkS5NXuMMrGiq.ttf",
+      "sha256": "b4bf0768e8595fc599ff8d5dfb685e6842dd2f70b5166aa55f2d7adf5ee74f3e",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9044598450496361,
+        "ink": 52328,
+        "edgeCoverage": 1
+      },
+      "native": {
+        "iou": 0.9044912590356391,
+        "ink": 52333,
+        "edgeCoverage": 1
+      },
+      "advanceDifference": 0.000021972656213620212,
+      "svgTextLength": 822.5280151367188,
+      "strict": false,
+      "pass": true
+    },
+    {
+      "family": "Overpass Mono",
+      "popularity": 126,
+      "weight": 400,
+      "sample": "AV office Cat Care & Rescue 0123",
+      "url": "https://fonts.gstatic.com/s/overpassmono/v21/_Xm5-H86tzKDdAPa-KPQZ-AC_COcRycquHlL6EXUokzz.ttf",
+      "sha256": "6f28336016ade6fdd1a7e3220588742c373dd5366d116473c442268ac6f57e1a",
+      "hostAgreement": true,
+      "outlined": true,
+      "js": {
+        "iou": 0.9127919261821644,
+        "ink": 45474,
+        "edgeCoverage": 0.9999795199475711
+      },
+      "native": {
+        "iou": 0.9128037169092849,
+        "ink": 45474,
+        "edgeCoverage": 0.9999795199475711
+      },
+      "advanceDifference": 0.00002929687502728484,
+      "svgTextLength": 1261.56787109375,
+      "strict": false,
+      "pass": true
+    }
+  ]
+}

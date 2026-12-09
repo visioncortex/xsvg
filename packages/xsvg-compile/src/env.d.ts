@@ -1,5 +1,3 @@
-// opentype.js and svgpath ship no bundled types; we narrow the few APIs we use locally.
-declare module "opentype.js";
 declare module "svgpath";
 
 // The package targets Node without the DOM lib, which is where TypeScript happens to

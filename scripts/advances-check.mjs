@@ -8,7 +8,7 @@
 //   npm run check:advances
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
-import { compile } from "../packages/xsvg-compile/dist/index.js";
+import { loadFontDir as publicFontDir, compile } from "../packages/xsvg-compile/dist/index.js";
 import { advancesOf, loadFontDir } from "../packages/xsvg-compile/dist/fonts.js";
 
 const FONTS = resolve(import.meta.dirname, "../assets/fonts");
@@ -30,12 +30,12 @@ for (const [family, style] of [["Anton", "normal"], ["Arimo", "normal"], ["Arimo
     const tag = `${family} ${style} ${JSON.stringify(text)}`;
     assert.equal(adv.length, chars.length, `${tag}: one entry per character`);
     checks++;
-    ok(near(adv[adv.length - 1], font.getAdvanceWidth(text, size)), `${tag}: the last entry is the run's width`);
+    ok(near(adv[adv.length - 1], font.layout(text).advanceWidth * size / font.unitsPerEm), `${tag}: the last entry is the run's width`);
     for (let i = 0; i + 1 < chars.length; i++) {
       // where character i+1 begins = the prefix through it, less its own advance
       const prefix = chars.slice(0, i + 2).join("");
-      const own = (font.charToGlyph(chars[i + 1]).advanceWidth * size) / font.unitsPerEm;
-      ok(near(adv[i], font.getAdvanceWidth(prefix, size) - own), `${tag}: entry ${i} is the kerned origin of character ${i + 1}`);
+      const own = (font.glyphForCodePoint(chars[i + 1].codePointAt(0)).advanceWidth * size) / font.unitsPerEm;
+      ok(near(adv[i], font.layout(prefix).advanceWidth * size / font.unitsPerEm - own), `${tag}: entry ${i} is the kerned origin of character ${i + 1}`);
     }
     ok(adv.every((a) => Number.isFinite(a)), `${tag}: finite`);
   }
@@ -60,3 +60,8 @@ checks++;
 ok((out.match(/<path[\s>]/g) ?? []).length === 3, "the reference path and two outlined runs");
 
 console.log(`advances: ${checks} checks passed`);
+
+const face = publicFontDir(FONTS).resolve("Anton", "normal");
+assert.ok(face.getAdvanceWidth("cat", 32) > 0);
+assert.ok(face.charToGlyph("C").getBoundingBox().y2 > 0);
+assert.match(face.getPath("C", 0, 0, 32).toPathData(3), /^M/);
