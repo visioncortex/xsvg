@@ -7742,6 +7742,92 @@ const RUNS: &str =
     r##"skew<tspan fill="#f00">red</tspan> <tspan x:border-color="#00f">blue</tspan>"##;
 
 #[test]
+fn textpath_spacing_positions_the_ink_and_caret_from_the_same_advances() {
+    // Mono and BoxOutliner advance 5 units per scalar. The space occupies its
+    // own advance, and the final glyph has no trailing tracking.
+    for effect in ["rainbow", "skew", "ribbon"] {
+        for tracking in [-2., 3.] {
+            for body in ["A BC", r##"A <tspan fill="#f00">BC</tspan>"##] {
+                let src = tp(effect, body).replace(r#"font-size="10""#,
+                    &format!(r#"font-size="10" align="middle" letter-spacing="{tracking}" word-spacing="4""#));
+                let first = (300. - (20. + 3. * tracking + 4.)) / 2.;
+                let expected = [
+                    first,
+                    first + 5. + tracking,
+                    first + 14. + 2. * tracking,
+                    first + 19. + 3. * tracking,
+                    first + 24. + 3. * tracking,
+                ];
+                let stops = stops_at(&src, "<x:textpath").unwrap();
+                let xs: Vec<_> = stops.runs[0]
+                    .stops
+                    .iter()
+                    .map(|stop| stop.bottom.0)
+                    .collect();
+                for (x, want) in xs.iter().zip(expected) {
+                    assert!((x - want).abs() < 1e-8, "{effect}: {xs:?} vs {expected:?}");
+                }
+                assert_eq!(xs.len(), expected.len());
+
+                let out = compile_outlined(&src);
+                let doc = roxmltree::Document::parse(&out).unwrap();
+                let mut origins = Vec::new();
+                for node in doc
+                    .descendants()
+                    .filter(|n| n.has_tag_name("path") && !n.has_attribute("id"))
+                {
+                    let path =
+                        crate::kurbo::BezPath::from_svg(node.attribute("d").unwrap()).unwrap();
+                    origins.extend(path.elements().iter().filter_map(|el| match el {
+                        crate::kurbo::PathEl::MoveTo(p) => Some(p.x),
+                        _ => None,
+                    }));
+                }
+                assert_eq!(
+                    origins,
+                    [expected[0], expected[2], expected[3]],
+                    "{effect}: {out}"
+                );
+            }
+        }
+    }
+}
+
+#[test]
+fn textpath_live_spacing_and_straight_fallback_use_the_resolved_values() {
+    let tracked = |effect| {
+        tp(effect, "A B").replace("<x:textpath ", r#"<x:theme><x:font name="tracked" letter-spacing="2" word-spacing="4"/></x:theme><x:textpath x:font="tracked" align="end" "#)
+    };
+    for effect in ["follow", "rainbow"] {
+        let out = compile_test(&tracked(effect));
+        assert!(
+            out.contains(r#"letter-spacing="2" word-spacing="4""#),
+            "{out}"
+        );
+        if effect == "follow" {
+            assert!(out.contains(r#"startOffset="277""#), "{out}");
+        } else {
+            assert!(out.contains(r#"x="0" y="0""#), "{out}");
+        }
+    }
+    let stair = compile_test(&tracked("stair"));
+    assert!(stair.contains(r#"x="277 284 295""#), "{stair}");
+    assert!(!stair.contains("letter-spacing=") && !stair.contains("word-spacing="));
+}
+
+#[test]
+fn textpath_zero_spacing_preserves_normal_output() {
+    for effect in ["follow", "stair", "skew", "rainbow", "ribbon"] {
+        let src = tp(effect, RUNS);
+        let zero = src.replace(
+            "<x:textpath ",
+            r#"<x:textpath letter-spacing="0" word-spacing="normal" "#,
+        );
+        assert_eq!(compile_outlined(&src), compile_outlined(&zero), "{effect}");
+    }
+}
+
+#[test]
 fn textpath_outlines_each_paint_run_at_its_pen_position() {
     let out = compile_impl(
         &tp("skew", RUNS),

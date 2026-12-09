@@ -1270,15 +1270,7 @@ fn write_live_lines(
         }
         out.push_str(pos);
         out.push_str(stroke);
-        if style.letter_spacing != 0.0 {
-            out.push_str(&format!(
-                " letter-spacing=\"{}\"",
-                fmt(style.letter_spacing)
-            ));
-        }
-        if style.word_spacing != 0.0 {
-            out.push_str(&format!(" word-spacing=\"{}\"", fmt(style.word_spacing)));
-        }
+        push_spacing_attrs(out, style);
         out.push('>');
         for line in lines {
             emit_line(out, line, style, size, gx, m, emits, ctx);
@@ -1485,23 +1477,10 @@ fn trace_spaced(
     if ls == 0.0 && ws == 0.0 {
         return ctx.outline(text, style, size, x, baseline);
     }
-    let adv = ctx.outliner.advances(text, style, size)?;
-    let mut d = String::new();
-    let mut spacing = 0.0;
-    let mut buf = [0u8; 4];
-    for (i, ch) in text.chars().enumerate() {
-        let pen = x + if i == 0 { 0.0 } else { adv[i - 1] } + spacing;
-        if !ch.is_whitespace() {
-            if let Some(g) = ctx.outline(ch.encode_utf8(&mut buf), style, size, pen, baseline) {
-                d.push_str(&g);
-            }
-        }
-        spacing += ls;
-        if ch == ' ' {
-            spacing += ws;
-        }
-    }
-    (!d.is_empty()).then_some(d)
+    let mut advances = ctx.outliner.advances(text, style, size)?;
+    space_advances(text, &mut advances, ls, ws)?;
+    let pens = std::iter::once(x).chain(advances.iter().map(|a| x + a));
+    outline_at_pens(text, style, size, baseline, pens, false, ctx)
 }
 
 /// A line traced run by run: from the start edge (the left one, or the right

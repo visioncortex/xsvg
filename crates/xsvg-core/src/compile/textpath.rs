@@ -71,6 +71,7 @@ pub(super) fn emit_textpath(node: roxmltree::Node, out: &mut String, ctx: &Ctx) 
             let filter = lower_filter_attr(node, out, ctx, live_bbox);
             out.push_str("<text");
             push_font_attrs(out, &style, style.size, fill, ctx);
+            push_spacing_attrs(out, &style);
             out.push_str(&stroke);
             out.push_str(&pos);
             if let Some(f) = &filter {
@@ -95,20 +96,47 @@ pub(super) fn emit_textpath(node: roxmltree::Node, out: &mut String, ctx: &Ctx) 
 
     // "stair"/"follow" are live <text> by design — they never consult the outliner.
     if !matches!(fx.effect, "stair" | "follow") {
-        let flat = ctx.outline(&text, &style, style.size, 0.0, 0.0);
-        let advances = ctx.outliner.advances(&text, &style, style.size);
-        if (flat.is_none() || advances.is_none()) && ctx.force_outline.get() {
+        let spaced = style.letter_spacing != 0.0 || style.word_spacing != 0.0;
+        let advances = ctx
+            .outliner
+            .advances(&text, &style, style.size)
+            .and_then(|mut a| {
+                if spaced {
+                    space_advances(&text, &mut a, style.letter_spacing, style.word_spacing)?;
+                }
+                Some(a)
+            });
+        if advances.is_none() && ctx.force_outline.get() {
             ctx.record_miss(ToPathError::font(&style, "no font file to trace"));
         }
-        if let (Some(flat), Some(advances)) = (flat, advances) {
+        if let Some(advances) = advances {
             let advance = advances.last().copied().unwrap_or(0.0);
             // Refit is DISABLED (see §7.1): kurbo's fitter overshoots on dense
             // quantized glyph outlines (notches + hairline smears) and its Optimize
             // level dominates compile time. Polyline output at the graded tolerance
             // is the shipped form until a robust fitter lands.
-            let warp = |flat: &str| {
+            let trace = |run: &str, at: usize| {
+                let mut pens = std::iter::once(0.0)
+                    .chain(advances.iter().copied())
+                    .skip(at);
+                let flat = if spaced {
+                    outline_at_pens(
+                        run,
+                        &style,
+                        style.size,
+                        0.0,
+                        pens,
+                        style.letter_spacing == 0.0,
+                        ctx,
+                    )
+                } else {
+                    ctx.outline(run, &style, style.size, pens.next()?, 0.0)
+                };
+                if flat.is_none() && ctx.force_outline.get() {
+                    ctx.record_miss(ToPathError::font(&style, "no font file to trace"));
+                }
                 warp_text_on_path(
-                    flat,
+                    &flat?,
                     &path_d,
                     &fx,
                     advance,
@@ -120,9 +148,9 @@ pub(super) fn emit_textpath(node: roxmltree::Node, out: &mut String, ctx: &Ctx) 
             // string — kerning across a run boundary kept — and bent by the
             // same field, so the pieces meet as the single path would
             let pieces = if styled {
-                warp_runs(&runs.runs, &style, &advances, ctx, warp)
+                warp_runs(&runs.runs, trace)
             } else {
-                warp(&flat).map(|d| vec![(d, None)])
+                trace(&text, 0).map(|d| vec![(d, None)])
             };
             if let Some(pieces) = pieces {
                 if ctx.recording_stops() {
@@ -194,6 +222,7 @@ pub(super) fn emit_textpath(node: roxmltree::Node, out: &mut String, ctx: &Ctx) 
     let (x, y) = (attr_num(node, "x", 0.0), attr_num(node, "y", 0.0));
     out.push_str("<text");
     push_font_attrs(out, &style, style.size, fill, ctx);
+    push_spacing_attrs(out, &style);
     out.push_str(&format!(" x=\"{}\" y=\"{}\"", fmt(x), fmt(y)));
     out.push_str(&stroke);
     out.push_str(&pos);
@@ -350,21 +379,16 @@ fn push_runs(out: &mut String, runs: &PaintRuns, a: usize, b: usize, ctx: &Ctx) 
 /// whole string's `advances`, so the pieces sit exactly where one trace would
 /// put them) and bent by `warp`. Runs with nothing to draw (whitespace) are
 /// skipped; `None` when any trace or bake fails — the caller degrades.
-fn warp_runs<'r>(
-    runs: &'r [PaintRun],
-    style: &TextStyle,
-    advances: &[f64],
-    ctx: &Ctx,
-    warp: impl Fn(&str) -> Option<String>,
-) -> Option<Vec<(String, Option<&'r PaintRun>)>> {
+fn warp_runs(
+    runs: &[PaintRun],
+    trace: impl Fn(&str, usize) -> Option<String>,
+) -> Option<Vec<(String, Option<&PaintRun>)>> {
     let mut pieces = Vec::new();
     let mut at = 0usize;
     for r in runs {
         let n = r.text.chars().count();
         if !r.text.trim().is_empty() {
-            let x0 = if at == 0 { 0.0 } else { *advances.get(at - 1)? };
-            let flat = ctx.outline(&r.text, style, style.size, x0, 0.0)?;
-            pieces.push((warp(&flat)?, Some(r)));
+            pieces.push((trace(&r.text, at)?, Some(r)));
         }
         at += n;
     }

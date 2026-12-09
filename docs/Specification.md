@@ -959,6 +959,10 @@ attribute just **selects the field**: **skew** = the *displacement* field (§6.1
 the *path-follow* field (§6.13.2); **stair** = the displacement field applied **per-glyph** instead
 of per-point, on live `<text>` (§6.13.3).
 
+Letter and word spacing (§6.8) apply along the baseline before the path effect.
+Alignment and caret positions use the spaced advance. The live `follow` effect
+carries the spacing onto its SVG `<text>` element.
+
 **Surface.**
 ```xml
 <path id="wave" d="M0,40 C60,0 140,80 200,40" fill="none"/>

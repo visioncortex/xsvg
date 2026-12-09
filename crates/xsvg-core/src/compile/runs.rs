@@ -269,6 +269,79 @@ pub(super) fn push_font_attrs(
     ));
 }
 
+/// Tracking for live SVG text. Absolutely positioned glyphs already include it.
+pub(super) fn push_spacing_attrs(out: &mut String, style: &TextStyle) {
+    for (name, value) in [
+        ("letter-spacing", style.letter_spacing),
+        ("word-spacing", style.word_spacing),
+    ] {
+        if value != 0.0 {
+            out.push_str(&format!(" {name}=\"{}\"", fmt(value)));
+        }
+    }
+}
+
+/// Add spacing to the shaped run's cumulative advances. Each entry now locates
+/// the following character, except the last, which is the width without trailing tracking.
+pub(super) fn space_advances(
+    text: &str,
+    advances: &mut [f64],
+    tracking: f64,
+    word: f64,
+) -> Option<()> {
+    if advances.len() != text.chars().count() {
+        return None;
+    }
+    let mut offset = 0.0;
+    let len = advances.len();
+    for (i, (advance, ch)) in advances.iter_mut().zip(text.chars()).enumerate() {
+        if i + 1 < len {
+            offset += tracking;
+        }
+        if ch == ' ' {
+            offset += word;
+        }
+        *advance += offset;
+        if !advance.is_finite() {
+            return None;
+        }
+    }
+    Some(())
+}
+
+/// Trace glyphs at the pens of the shaped, spaced line, including when this
+/// text is just one painted span of that line.
+pub(super) fn outline_at_pens(
+    text: &str,
+    style: &TextStyle,
+    size: f64,
+    baseline: f64,
+    mut pens: impl Iterator<Item = f64>,
+    whole_words: bool,
+    ctx: &Ctx,
+) -> Option<String> {
+    let mut d = String::new();
+    let mut chars = text.char_indices().peekable();
+    while let Some((start, ch)) = chars.next() {
+        let pen = pens.next()?;
+        if ch.is_whitespace() {
+            continue;
+        }
+        // Word spacing only moves words apart. Shape each word intact so
+        // ligatures and contextual forms within it stay as the font drew them.
+        if whole_words {
+            while chars.next_if(|(_, c)| !c.is_whitespace()).is_some() {
+                pens.next()?;
+            }
+        }
+        let end = chars.peek().map_or(text.len(), |(i, _)| *i);
+        if let Some(g) = ctx.outline(&text[start..end], style, size, pen, baseline) {
+            d.push_str(&g);
+        }
+    }
+    (!d.is_empty()).then_some(d)
+}
+
 pub(super) fn style_from(node: roxmltree::Node, ctx: &Ctx) -> TextStyle {
     // The element's own cascade (query.rs): each property its own attribute, else
     // its own `<x:font>` token's (OVERRIDABLE defaults, §4.1), else the initial
