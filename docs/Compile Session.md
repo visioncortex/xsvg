@@ -307,3 +307,19 @@ which thread runs it.
   and nothing here precludes it; nothing on the roadmap needs it.
 - **No change to output.** Every byte the session emits is a byte the pure
   entries emit today. Faster, not different.
+
+## Standalone artboard export
+
+`extract_artboards(source, offsets, frame, transparent)` returns editable XSVG.
+Pass the source byte offsets of the selected top-level artboards, or the root
+offset for a drawing without artboards (the root offset is refused when the
+drawing has artboards). A frame sets the exported viewport in
+document coordinates. Omit it to preserve the document viewport. Cross-board
+references retain their targets and ancestor attributes under SVG definitions.
+Document metadata, themes and styles are preserved. Unreferenced definitions
+and unrelated artwork from omitted boards are dropped. References from
+stylesheets are retained conservatively.
+
+After embedding linked artwork, use `trim_xsvg_definitions` on authored XSVG or
+`trim_svg_definitions` on lowered SVG. Only the authored pass follows XSVG
+operands whose geometry the compiler bakes into the output.

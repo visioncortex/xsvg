@@ -34,11 +34,11 @@ pub use compile::{
     compile_fragment_spans_platform_impl, compile_impl, compile_keyed_impl, compile_linked_impl,
     compile_linked_keyed_impl, compile_platform_impl, compile_unit_linked_keyed_impl,
     compile_unit_platform_impl, compile_with, dependents_impl, dependents_multi_impl,
-    fragment_range_impl, measure_textbox_impl, node_spans_impl, text_layout_impl,
-    unit_dependents_impl, unit_range_impl, CaretStop, CaretStops, CompileSession, EditSpan,
-    FittedMesh, Host, MeshCache, MeshFits, MeshKey, MeshSwatch, NoKeys, NoMeshCache, NoResolver,
-    NodeKeys, Options, Platform, Resolver, StopRun, TextLayout, TextLayoutLine, TextLayoutPara,
-    TextboxSize, UnitSpan,
+    extract_artboards, fragment_range_impl, measure_textbox_impl, node_spans_impl,
+    text_layout_impl, trim_svg_definitions, trim_xsvg_definitions, unit_dependents_impl,
+    unit_range_impl, CaretStop, CaretStops, CompileSession, EditSpan, FittedMesh, Host, MeshCache,
+    MeshFits, MeshKey, MeshSwatch, NoKeys, NoMeshCache, NoResolver, NodeKeys, Options, Platform,
+    Resolver, StopRun, TextLayout, TextLayoutLine, TextLayoutPara, TextboxSize, UnitSpan,
 };
 // Document queries (xsvg-kit docs/Queries.md): what the compiler does with a node,
 // asked of a session's parse.

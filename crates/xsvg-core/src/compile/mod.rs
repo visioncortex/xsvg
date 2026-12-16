@@ -1923,6 +1923,8 @@ fn push_escaped(out: &mut String, s: &str, in_attr: bool) {
 mod tests;
 
 /// One parse per flush: the editor's compile session (docs/Compile Session.md).
+mod extract;
+pub use extract::{extract_artboards, trim_svg_definitions, trim_xsvg_definitions};
 mod session;
 use crate::MeasureCache;
 pub use session::{CompileSession, ParsedDocument};
