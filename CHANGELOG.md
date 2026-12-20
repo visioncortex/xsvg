@@ -8,7 +8,7 @@ the npm packages and every published crate — and releases together via `script
 
 ## [0.3.2] — 2026-12-20
 
-Offset text borders, standalone artboard export, fontkit glyph shaping in the JavaScript hosts, and fixes to spacing on paths, paragraph borders and metadata; variable-width strokes join the README's headline features.
+Offset text borders, standalone artboard export, fontkit glyph shaping in the JavaScript hosts, and fixes to spacing on paths, paragraph borders and metadata.
 
 ### Added
 
