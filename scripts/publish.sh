@@ -3,8 +3,7 @@
 # publish.sh — release xsvg in three parts:
 #
 #   1. rust     cargo-publish every publishable workspace crate, in dependency order
-#   2. npm      build + npm-publish the three @visioncortex packages (xsvg-fonts
-#               first: xsvg-viewer and xsvg-compile depend on it)
+#   2. npm      build + npm-publish the two @visioncortex packages
 #   3. release  attach the raw wasm binary to a GitHub release (via gh) — for
 #               non-npm consumers; the npm packages already bundle the same wasm
 #
@@ -152,8 +151,8 @@ publish_npm() {
   run npm run build:packages
 
   # Scoped packages default to private on the registry; --access public makes them open.
-  # xsvg-fonts goes first: the other two pin it at this same version.
-  for pkg in @visioncortex/xsvg-fonts @visioncortex/xsvg-viewer @visioncortex/xsvg-compile; do
+  # (@visioncortex/xsvg-fonts is a private workspace package both inline.)
+  for pkg in @visioncortex/xsvg-viewer @visioncortex/xsvg-compile; do
     step "npm publish $pkg"
     run npm publish -w "$pkg" --access public
   done

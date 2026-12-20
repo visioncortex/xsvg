@@ -1,5 +1,6 @@
 {
   "name": "@visioncortex/xsvg-fonts",
+  "private": true,
   "version": "0.3.1",
   "type": "module",
   "license": "MIT",
@@ -16,8 +17,5 @@
   },
   "dependencies": {
     "fontkit": "2.0.4"
-  },
-  "publishConfig": {
-    "access": "public"
   }
 }

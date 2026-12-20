@@ -37,7 +37,7 @@
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && node scripts/inline-fonts.mjs",
     "prepublishOnly": "npm run build"
   },
   "publishConfig": {
@@ -45,9 +45,10 @@
   },
   "dependencies": {
     "svgpath": "^2.6.0",
-    "@visioncortex/xsvg-fonts": "0.3.1"
+    "fontkit": "2.0.4"
   },
   "devDependencies": {
+    "@visioncortex/xsvg-fonts": "*",
     "@types/node": "^20.11.0",
     "typescript": "^5.6.3"
   }

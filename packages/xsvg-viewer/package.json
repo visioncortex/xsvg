@@ -60,7 +60,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@visioncortex/xsvg-fonts": "0.3.1"
+    "fontkit": "2.0.4"
   },
   "peerDependencies": {
     "@codemirror/lang-xml": "^6.0.0",
@@ -87,6 +87,7 @@
     }
   },
   "devDependencies": {
+    "@visioncortex/xsvg-fonts": "*",
     "@codemirror/lang-xml": "^6.1.0",
     "@codemirror/state": "^6.7.0",
     "@codemirror/view": "^6.43.5",
