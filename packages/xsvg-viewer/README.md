@@ -17,7 +17,6 @@
     <a href="https://github.com/visioncortex/xsvg/releases">Release</a>
   </h3>
 
-[![CI](https://img.shields.io/github/actions/workflow/status/visioncortex/xsvg/ci.yml?branch=main&label=ci)](https://github.com/visioncortex/xsvg/actions/workflows/ci.yml)
 [![xsvg-core on crates.io](https://img.shields.io/crates/v/xsvg-core.svg?label=crates.io&color=blue)](https://crates.io/crates/xsvg-core)
 [![xsvg-compile on npm](https://img.shields.io/npm/v/@visioncortex/xsvg-compile.svg?label=npm&color=blue)](https://www.npmjs.com/package/@visioncortex/xsvg-compile)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
