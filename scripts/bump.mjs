@@ -25,7 +25,11 @@ if (!version || !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(version)) {
   process.exit(1);
 }
 
-const NPM = ["packages/xsvg-viewer/package.json", "packages/xsvg-compile/package.json"];
+const NPM = [
+  "packages/xsvg-viewer/package.json",
+  "packages/xsvg-compile/package.json",
+  "packages/xsvg-fonts/package.json",
+];
 // Every workspace member, read from cargo itself, so a new crate cannot be missed.
 const CRATES = JSON.parse(
   execFileSync("cargo", ["metadata", "--no-deps", "--format-version", "1"], {
@@ -50,8 +54,14 @@ const edit = (rel, fn) => {
 
 console.log(`bump ${oldVersion} → ${version}`);
 
-// npm: the only top-level "version" key (dependency values aren't keyed "version").
-for (const p of NPM) edit(p, (s) => s.replace(/("version":\s*")[^"]*(")/, `$1${version}$2`));
+// npm: the only top-level "version" key (dependency values aren't keyed "version"),
+// plus the pin on the shared fonts package, which releases in lockstep.
+for (const p of NPM)
+  edit(p, (s) =>
+    s
+      .replace(/("version":\s*")[^"]*(")/, `$1${version}$2`)
+      .replace(/("@visioncortex\/xsvg-fonts":\s*")[^"]*(")/, `$1${version}$2`)
+  );
 
 // crates: the package version (only `version = "…"` at column 0), plus every
 // intra-workspace dep — an inline table carrying both a `path = "../…"` and a
