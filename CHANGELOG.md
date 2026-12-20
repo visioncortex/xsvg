@@ -6,6 +6,25 @@ the npm packages and every published crate — and releases together via `script
 
 ## [Unreleased]
 
+## [0.3.2] — 2026-12-20
+
+Offset text borders, standalone artboard export, fontkit glyph shaping in the JavaScript hosts, and fixes to spacing on paths, paragraph borders and metadata; variable-width strokes join the README's headline features.
+
+### Added
+
+- **Border offset on text boxes.** `x:border-offset` shifts a textbox's border from its glyphs, such as a tenth of an em below them, without moving the fill, wrapping or caret positions. ([4518fba](https://github.com/visioncortex/xsvg/commit/4518fba))
+- **Standalone artboard export.** `extract_artboards` returns selected artboards as editable XSVG with the definitions they reference, and `trim_xsvg_definitions` and `trim_svg_definitions` drop unreferenced definitions after embedding. ([a821652](https://github.com/visioncortex/xsvg/commit/a821652))
+
+### Changed
+
+- **JavaScript hosts shape glyphs with fontkit.** `@visioncortex/xsvg-viewer` and `@visioncortex/xsvg-compile` take glyph outlines and advances from one shared fontkit module, bundled into each, in place of opentype.js, so both depend on `fontkit` instead of `opentype.js`. ([e1502ae](https://github.com/visioncortex/xsvg/commit/e1502ae), [2b4e717](https://github.com/visioncortex/xsvg/commit/2b4e717))
+
+### Fixed
+
+- **Text on a path honours letter and word spacing.** Spacing applies along the baseline before the path effect, and `follow` carries it onto its `<text>`. ([68d18af](https://github.com/visioncortex/xsvg/commit/68d18af))
+- **A textbox's border reaches its paragraphs and lists.** A textbox border or stroke now paints the glyphs of every paragraph and list item, live or outlined, including `in="#rect"` boxes. ([4518fba](https://github.com/visioncortex/xsvg/commit/4518fba))
+- **Namespaced records in `<metadata>` are kept.** Foreign-namespace elements inside `<metadata>` pass through with their namespace and literal attribute values instead of being dropped. ([da96ba9](https://github.com/visioncortex/xsvg/commit/da96ba9))
+
 ## [0.3.1] — 2026-11-29
 
 Variable-width strokes, meshes that blend in sRGB and run bicubic colour smoothly, editor hooks for incremental transforms and edit scopes, and fixes to meshes, font metrics and the JS hosts' caches; `xsvg-gradient`'s `CoonsPatch` changes shape (see Changed).
@@ -322,7 +341,8 @@ Deprecated on npm because it was published with debug WebAssembly, so use 0.1.2 
 - **`@visioncortex/xsvg-compile`.** The Node package provides a browser-free `compile()`. ([49d6146](https://github.com/visioncortex/xsvg/commit/49d6146))
 - **Rust crates on crates.io.** `xsvg-gradient`, `xsvg-core`, `xsvg-cli` and `xsvg-wasm` are published. ([53464cb](https://github.com/visioncortex/xsvg/commit/53464cb))
 
-[Unreleased]: https://github.com/visioncortex/xsvg/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/visioncortex/xsvg/compare/v0.3.2...HEAD
+[0.3.2]: https://github.com/visioncortex/xsvg/releases/tag/v0.3.2
 [0.3.1]: https://github.com/visioncortex/xsvg/releases/tag/v0.3.1
 [0.3.0]: https://github.com/visioncortex/xsvg/releases/tag/v0.3.0
 [0.2.2]: https://github.com/visioncortex/xsvg/releases/tag/v0.2.2

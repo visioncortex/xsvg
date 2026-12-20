@@ -7,7 +7,7 @@
     <strong>eXtensible SVG — an XML graphics format that compiles to plain SVG</strong>
   </p>
 
-  <p>The text layout, live diagrams &amp; mesh gradients SVG never shipped.</p>
+  <p>The text layout, live diagrams, mesh gradients &amp; variable-width strokes SVG never shipped.</p>
 
   <h3>
     <a href="https://xsvg.visioncortex.org/docs/category/introduction/">Documentation</a>
@@ -32,7 +32,7 @@ opens anywhere an SVG does.
 
 The extensions add the things SVG never got — real text layout (wrapping, justification,
 shrink-to-fit, flow into any shape), envelope warps, boolean path algebra, offsets, re-routing
-connectors, gradient meshes, and a data-coordinate frame for charts. Every one of them **lowers
+connectors, gradient meshes, variable-width strokes, and a data-coordinate frame for charts. Every one of them **lowers
 to primitives SVG already renders**: `<path>`, `<text>`, `<image>`, gradients.
 
 It's **degradation-safe by construction.** The `x:` tags live in their own XML namespace, so a
@@ -153,6 +153,21 @@ texel-aligned PNG that the renderer's own bilinear filter reconstructs. Inkscape
 ```
 
 <img src="https://raw.githubusercontent.com/visioncortex/xsvg/main/assets/readme/mesh.png" alt="mesh gradients">
+
+### Variable-width strokes
+
+A stroke whose width changes along it — tapers, brush strokes, calligraphic swells — the one
+thing every design tool's width profile draws and SVG's single `stroke-width` can't. `x:w` gives
+a width per anchor; xsvg lowers the stroke to one filled outline under its own cap, join and
+miter settings, so it renders anywhere and overlaps itself without darkening. A viewer that
+ignores `x:w` still draws the ordinary stroke.
+
+```xml
+<path d="M20 40 C120 -10 180 110 300 40" x:w="2 30"
+      fill="none" stroke="#1657b5" stroke-linecap="round" stroke-linejoin="round"/>
+```
+
+<img src="https://raw.githubusercontent.com/visioncortex/xsvg/main/assets/readme/vstroke.png" alt="variable-width strokes — taper, brush, joins and caps">
 
 ### Diagrams — connectors & path algebra
 
